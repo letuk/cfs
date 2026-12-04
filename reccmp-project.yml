@@ -1,0 +1,6 @@
+targets:
+  COMBATFS:
+    filename: COMBATFS.EXE
+    source-root: src
+    hash:
+      sha256: 73c6b1494986114767b3731b138d41ac7909e1e68d9a170545bb2fe374f30607

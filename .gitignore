@@ -1,0 +1,8 @@
+/.uv-cache/
+/.venv/
+/build/
+/analysis/
+/original/
+/tools/
+/reccmp-user.yml
+/reccmp-build.yml
