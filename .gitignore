@@ -6,3 +6,4 @@
 /tools/
 /reccmp-user.yml
 /reccmp-build.yml
+__pycache__/

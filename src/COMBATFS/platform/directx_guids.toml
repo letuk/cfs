@@ -1,0 +1,32 @@
+# Original: COMBATFS.EXE [0x00419170, 0x0041a8a0)
+# Differences from the July 1998 x86 dxguid.lib in SDK declaration order.
+library_sha256 = "9527ecd17d5dc703c8c9aec374b8c2c9ce21d0e2e4a5c05361f0205a1f55c34a"
+count = 371
+exclude = [
+    "GUID_NTCallbacks",
+    "IID_IDirect3DRMMeshBuilder3",
+    "IID_IDirect3DRMFace2",
+    "IID_IDirect3DRM3",
+    "IID_IKsControl",
+    "GUID_DMUS_PROP_LegacyCaps",
+    "CLSID_DirectMusicCurveTrack",
+    "GUID_BandTrack_SetGMOnly",
+    "GUID_BandTrack_ConnectToDLSCollection",
+    "IID_IDirectMusicLoader",
+    "IID_IDirectMusicSegment",
+    "TID_D3DRMRightHanded",
+    "CLSID_CDirectXFile",
+]
+
+# The callback identifier occurs earlier in the retail DirectDraw group.
+[move_after]
+GUID_MotionCompCallbacks = "GUID_ColorControlCallbacks"
+
+# The retail values are verified. Their SDK symbol names are unknown.
+# Each entry follows the named SDK symbol in the original table.
+[insert_after]
+IID_IDirect3DRMMeshBuilder2 = "ff6b7f71-a40e-11d1-91f9-0000f8758e66" # 0x00419850
+IID_IDirect3DRM2 = "02e34065-c243-11d1-8ed8-00a0c967a482"            # 0x00419a40
+GUID_MotifTrack = "d2ac28a3-b39b-11d1-8704-00600893b1bd"           # 0x0041a310
+GUID_DefaultGMCollection = "68a04842-d13d-11d1-afa6-00aa0024d8b6"  # 0x0041a420
+IID_IDirectMusicObject = "de5e3a31-d31b-11d1-bc8b-00a0c922e6eb"   # 0x0041a450

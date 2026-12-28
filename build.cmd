@@ -1,32 +1,47 @@
 @echo off
 setlocal
-set "vc=%~dp0tools\vc5\DEVSTUDIO\VC"
-set "pdbtools=%~dp0tools\vc5\DEVSTUDIO\SHAREDIDE\BIN"
-if not exist "%vc%\BIN\CL.EXE" goto missing
-if not exist "%pdbtools%\MSPDB50.DLL" goto missing
-if not exist "%pdbtools%\MSDIS100.DLL" goto missing
-if not exist "%vc%\REDIST\MSVCP50.DLL" goto missing
-
-set "PATH=%vc%\BIN;%pdbtools%;%vc%\REDIST;%SystemRoot%\System32;%SystemRoot%"
-set "INCLUDE=%vc%\INCLUDE"
-set "LIB=%vc%\LIB"
-set "CL="
-set "_CL_="
-set "LINK="
-
-if not exist "%~dp0build" mkdir "%~dp0build"
-pushd "%~dp0build" || exit /b 1
-"%vc%\BIN\CL.EXE" /nologo /W3 /O2 /MD /Z7 /c /Foentry.obj "%~dp0src\entry.cpp" || goto failed
-"%vc%\BIN\LINK.EXE" /nologo /machine:i386 /subsystem:windows,4.0 /base:0x400000 /incremental:no /opt:ref /debug /pdb:COMBATFS.pdb /map:COMBATFS.map /out:COMBATFS.EXE entry.obj kernel32.lib || goto failed
-if not exist COMBATFS.EXE goto failed
-if not exist COMBATFS.pdb goto failed
-popd
+cd /d "%~dp0" || exit /b 1
+if not "%~2"=="" goto usage
+if /i "%~1"=="clean" goto clean
+if /i "%~1"=="rebuild" call :clean
+if /i "%~1"=="rebuild" if errorlevel 1 exit /b 1
+call scripts\build\environment.cmd || exit /b 1
+if /i "%~1"=="SIM1" goto sim
+if /i "%~1"=="MAIN" goto main
+if /i "%~1"=="COMBATFS" goto exe
+if not "%~1"=="" if /i not "%~1"=="rebuild" goto usage
+:exe
+call :module COMBATFS COMBATFS.EXE || exit /b 1
+if /i "%~1"=="COMBATFS" exit /b 0
+:sim
+call :module SIM1 SIM1.sim || exit /b 1
+if /i "%~1"=="SIM1" exit /b 0
+:main
+call :module MAIN MAIN.DLL || exit /b 1
 exit /b 0
 
+:module
+if not exist "build\%1" mkdir "build\%1"
+pushd "build\%1" || exit /b 1
+"..\..\.venv\Scripts\python.exe" ..\..\scripts\build\dependencies.py %1 || goto failed
+set "force="
+if not exist %1.pdb set "force=/A"
+if not exist %1.map set "force=/A"
+nmake /nologo %force% /f ..\..\scripts\build\%1.mak || goto failed
+if not exist %2 goto failed
+if not exist %1.pdb goto failed
+popd
+exit /b 0
 :failed
 popd
 exit /b 1
 
-:missing
-echo Visual C++ 5.0 is missing. See README.md for extraction instructions. 1>&2
+:clean
+set "shell=powershell.exe"
+where pwsh.exe >nul 2>nul && set "shell=pwsh.exe"
+%shell% -NoProfile -File "%~dp0scripts\build\clean.ps1"
+exit /b %errorlevel%
+
+:usage
+echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|clean^|rebuild] 1>&2
 exit /b 1

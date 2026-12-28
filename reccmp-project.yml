@@ -1,6 +1,16 @@
 targets:
   COMBATFS:
     filename: COMBATFS.EXE
-    source-root: src
+    source-root: src/COMBATFS
     hash:
       sha256: 73c6b1494986114767b3731b138d41ac7909e1e68d9a170545bb2fe374f30607
+  SIM1:
+    filename: SIM1.sim
+    source-root: src/sim/SIM1
+    hash:
+      sha256: 85c4f0f411f74b46407f009f296ca74d139e99bbf9978aef1773ef0541e7aa75
+  MAIN:
+    filename: MAIN.DLL
+    source-root: src/modules/MAIN
+    hash:
+      sha256: 17f1c764646c213d17133c9e7bd7877857293779ae71d2e2254d057796e7f26d

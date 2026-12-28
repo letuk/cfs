@@ -1,0 +1,48 @@
+# Project layout
+
+Each retail binary owns one source tree, a makefile, an output directory
+and a reccmp target. Source groups follow subsystem ownership. The file
+and directory names are reconstructions unless supported by build evidence.
+
+| Area | Responsibility |
+| --- | --- |
+| [include/fs6](../include/fs6) | Shared x86 data layouts, callback signatures and compile-time ABI checks |
+| [src/COMBATFS](../src/COMBATFS) | Host application, built-in API implementation, loader and private services |
+| [src/sim/SIM1](../src/sim/SIM1) | Simulation module, flight dynamics, engine and fuel models |
+| [src/modules/MAIN](../src/modules/MAIN) | Menu commands, settings dialogs, clock, weather, logbook and navigation radios |
+| [scripts/build](../scripts/build) | VC5 environment, module makefiles and dependency scanning |
+| [scripts/analysis](../scripts/analysis) | Ghidra export, PDB extraction, PE inspection and library identification |
+| [scripts/comparison](../scripts/comparison) | Annotation audits, byte comparison and single-unit matching |
+
+## ABI boundary
+
+Include `<fs6/fs6link.h>` for the six-word FS6LINK prefix, DLGTBL and
+ModuleImport. Include `<fs6/fs6api.h>` for the complete 864-byte FS6API
+table. The host supplies the function pointers at runtime. The SDK has
+no library or startup code. Compile clients for x86 with VC5 /Gz. Public
+headers can depend on the platform SDK and other public headers only.
+
+The host owns the [table initializer](../src/COMBATFS/modules/builtin_api.cpp)
+and the [module registry](../src/COMBATFS/modules/modules.h). RecordArray
+and loader bookkeeping remain private. Provider headers retain declaration
+sets where they affect VC5 scheduling. SIM1 uses the PDB-derived GLOBAL
+layout to check the offsets of its partial state view.
+
+Place private headers next to their sources. Use quoted local includes within
+a subsystem and module-relative includes such as `"memory/record_array.h"`
+across subsystems. Never reach into another binary's private source tree.
+
+## Adding a module
+
+1. Place the original under `original/Combat Flight Simulator/` in its
+   installation location. Record the filename, SHA-256 and module source
+   root in [reccmp-project.yml](../reccmp-project.yml).
+2. Add sources under `src/` in the corresponding module directory.
+   Retain path evidence in the module notes. Share only verified interfaces.
+3. Create a makefile in `scripts/build/` following SIM1.mak. Set SOURCE
+   relative to the module output directory. List one object per line in
+   link order. Each compiled unit needs a unique stem within its module.
+4. Register the target in [build.cmd](../build.cmd) and [report.ps1](../report.ps1).
+   Include its original directory in discovery. Document results in `docs/modules/`.
+5. Check the focused build, the default build and the before/after scores
+   of all existing modules. Verify shared ABI changes in both C and C++.

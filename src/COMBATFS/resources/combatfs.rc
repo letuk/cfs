@@ -1,0 +1,49 @@
+// German resources from COMBATFS.EXE. The icon precedes the cursors so
+// RC assigns image IDs 1 through 5 to the icon and 6 through 8 to the cursors.
+#include <winver.h>
+
+LANGUAGE 7, 1
+
+101 ICON "combatfs.ico"
+102 CURSOR "hand.cur"
+103 CURSOR "increase.cur"
+104 CURSOR "decrease.cur"
+
+// Keep the spelling, spacing and line break of the retail messages.
+STRINGTABLE
+BEGIN
+    5    "english.fll"
+    7    "Ihr Computer hat nicht genügend Speicherplatz um den Combat Flight Simulator zu öffnen. Der Combat Flight Simulator wird beendet."
+    8    "Ihr Computer verfügt über sehr wenig Speicherplatz. Es ist möglich, dass einige Combat Flight Simulator Anwendungen nicht oder fehlerhaft funktionieren.\nMöchten Sie Combat Flight Simulator trotzdem laden ?"
+    9    "Ihr Computer hat keinen Speicherplatz mehr zur Verfüng stehen. Combat Flight Simulator wird deshalb beendet."
+    1500 "Bitte legen Sie die Microsoft® Combat Flight Simulator-CD ein"
+    1501 "COMBATFS"
+    1502 "MSCFS Legen Sie die CD ein"
+END
+
+1 VERSIONINFO
+ FILEVERSION 1,0,0,5020
+ PRODUCTVERSION 1,0,0,5020
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0
+ FILEOS VOS_DOS_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040704B0"
+        BEGIN
+            VALUE "CompanyName", "Microsoft Corporation\0"
+            VALUE "FileDescription", "Einsatzsimulatormodul\0"
+            VALUE "FileVersion", "1.0.5020\0"
+            VALUE "LegalCopyright", "Copyright © 1983-1998 Microsoft Corporation. Alle Rechte vorbehalten.\0"
+            VALUE "ProductName", "Microsoft Combat Flight Simulator\0"
+            VALUE "ProductVersion", "1.0.5020\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0407, 1200
+    END
+END

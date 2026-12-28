@@ -1,0 +1,62 @@
+#include "module/linkage.h"
+
+// GLOBAL: MAIN 0x2094b000
+__declspec(dllexport) MainImports ImportTable = {
+    { 1, 0 }, { 2, 0 }, { 23, 0 }, { 21, 0 }, { 38, 0 }, { 29, 0 }, { 24, 0 },
+    { 41, 0 }, { 4, 0 }, { 16, 0 }, { 7, 0 }, { 6, 0 }, { 37, 0 }, { 18, 0 },
+    { 44, 0 }, { 13, 0 }, { 14, 0 }, { 26, 0 }, { 35, 0 }, { 17, 0 }, { 15, 0 },
+    { 9, 0 }, { 39, 0 }, { 20, 0 }, { 27, 0 }, { 10, 0 }, { 0, 0 }
+};
+
+// GLOBAL: MAIN 0x2094b0d8
+__declspec(dllexport) MainLinkage Linkage = {
+    { 3, ModuleInit, ModuleDeinit, 0, 0, 0 },
+    RunFrame,
+    LimitLatitude,
+    HandleCommand,
+    UpdateFrameTiming,
+    StartMain,
+    ShutdownMain,
+    DisableMenus,
+    EnableMenus,
+    ComputeBearing,
+    UpdateTimeZone,
+    GetNavDeviation,
+    FindVorStation,
+    GetDmeReading,
+    CheckSearchArea,
+    StartSmoke,
+    DrawSmoke,
+    StopSmoke,
+    RecordFlightTime,
+    UpdateCloudTextures,
+    DrawClouds,
+    DrawSky,
+    UpdateDaylight,
+    AdvanceClock,
+    UpdateClockReadout,
+    DrawEfis,
+    LoadPreferences,
+    SavePreferences,
+    ResetPreferences,
+    DrawAxisIndicator,
+    ShowNextChecklist,
+    ShowChecklist,
+    ToggleOverlayMenu,
+    ShowClockDialog,
+    SetTimeOfDay,
+    FormatClock,
+    ShowWeatherDialog,
+    ApplyWeatherPreset,
+    SelectAircraft,
+    ApplyPerformanceMode,
+    GetDisplayDialog,
+    LoadHardwarePage,
+    CloseHardwarePage,
+    LoadDisplayDialog,
+    StoreDisplayDialog,
+    BeginDisplaySettings,
+    EndDisplaySettings,
+    GetPerformanceMode,
+    SetClock
+};

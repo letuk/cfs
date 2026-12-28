@@ -1,23 +1,39 @@
+param([ValidateSet('COMBATFS', 'SIM1', 'MAIN')][string]$Target)
+
 $ErrorActionPreference = 'Stop'
 $reccmp = Join-Path $PSScriptRoot '.venv/Scripts'
 $build = Join-Path $PSScriptRoot 'build'
+$reports = Join-Path $build 'reports'
 $original = Join-Path $PSScriptRoot 'original/Combat Flight Simulator'
 
-if (!(Test-Path -LiteralPath (Join-Path $build 'COMBATFS.EXE') -PathType Leaf) -or
-    !(Test-Path -LiteralPath (Join-Path $build 'COMBATFS.pdb') -PathType Leaf)) {
-    throw 'Build COMBATFS.EXE and COMBATFS.pdb with build.cmd first.'
+$targets = [ordered]@{ COMBATFS = 'COMBATFS.EXE'; SIM1 = 'SIM1.sim'; MAIN = 'MAIN.DLL' }
+$selected = if ($Target) { $Target.ToUpperInvariant() } else { $targets.Keys }
+foreach ($name in $selected) {
+    foreach ($file in $targets[$name], "$name.pdb") {
+        if (!(Test-Path -LiteralPath (Join-Path $build "$name/$file") -PathType Leaf)) {
+            throw "Missing $file. Run build.cmd first."
+        }
+    }
 }
 
-& "$reccmp/reccmp-project.exe" -C $PSScriptRoot detect --what original --search-path $original
+& "$reccmp/reccmp-project.exe" -C $PSScriptRoot detect --what original --search-path $original (Join-Path $original 'sim') (Join-Path $original 'modules')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-& "$reccmp/reccmp-project.exe" -C $build detect --what recompiled --search-path $build
+$paths = foreach ($name in $targets.Keys) {
+    $path = Join-Path $build $name
+    if (Test-Path -LiteralPath $path -PathType Container) { $path }
+}
+& "$reccmp/reccmp-project.exe" -C $build detect --what recompiled --search-path $paths
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+New-Item -ItemType Directory -Force -Path $reports | Out-Null
 Push-Location $build
 try {
-    & "$reccmp/reccmp-reccmp.exe" --target COMBATFS --html COMBATFS.html --json COMBATFS.json
-    $result = $LASTEXITCODE
+    foreach ($name in $selected) {
+        & "$reccmp/reccmp-reccmp.exe" --target $name --html "reports/$name.html" --json "reports/$name.json"
+        $result = $LASTEXITCODE
+        if ($result -ne 0) { break }
+    }
 } finally {
     Pop-Location
 }

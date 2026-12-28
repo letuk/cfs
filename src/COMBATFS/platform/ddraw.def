@@ -1,0 +1,13 @@
+; Export name table prefix through the last DirectDraw import used by COMBATFS.
+; Verified against DDRAW.DLL in both Dxmini.cab and Directx.cab (IE 4.01).
+; VC5 LIB resolves the x86 decorated names from its own DDRAW.LIB.
+LIBRARY DDRAW.dll
+EXPORTS
+    DDHAL32_VidMemAlloc
+    DDHAL32_VidMemFree
+    DDInternalLock
+    DDInternalUnlock
+    DSoundHelp
+    DirectDrawCreate
+    DirectDrawCreateClipper
+    DirectDrawEnumerateA
