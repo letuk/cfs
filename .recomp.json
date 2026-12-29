@@ -1,0 +1,28 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Microsoft Combat Flight Simulator",
+  "wikidata": "Q20010139",
+  "system": "PC (Windows)",
+  "type": "decomp",
+  "original": {
+    "revision": "1.0.5020",
+    "sha1": "f61a31a915e154286c99912d5de74d92e0bcadc3",
+    "crc32": "531c769c",
+    "size": 132096,
+    "files": [
+      { "name": "sim/SIM1.sim", "sha1": "4a5a52a3ad285af5f4e223424f83e2181157a93a", "crc32": "fb7ac90a", "size": 147968 },
+      { "name": "modules/MAIN.DLL", "sha1": "79f1f080a608aa52fb915bd136270e2ed73e38eb", "crc32": "127e4093", "size": 465408 },
+      { "name": "modules/FE.DLL", "sha1": "92dfa5fc99e03da7e697c5bc1e7a41c336a58710", "crc32": "42c0dad2", "size": 76288 },
+      { "name": "modules/NUMERIC.DLL", "sha1": "a6cca779d76056a74b3ab3c1b305f4bbc90b97cd", "crc32": "153783d2", "size": 23040 },
+      { "name": "modules/FLIGHT.DLL", "sha1": "b191a0c91b5c57c3a7f8a2dd75aa64df5984e331", "crc32": "588a917a", "size": 49664 }
+    ]
+  },
+  "project": "Combat Flight Simulator reconstruction",
+  "status": "in-progress",
+  "targets": ["Windows"],
+  "toolchain": ["Visual C++ 5.0", "reccmp"],
+  "approach": "Matching decompilation to C, C++ and MASM, compared per function with reccmp",
+  "started": "2026-12-04",
+  "maintainers": [{ "name": "letuk", "link": "https://github.com/letuk" }],
+  "notes": "Work covers COMBATFS.EXE, SIM1.sim, MAIN.DLL, FE.DLL, NUMERIC.DLL and FLIGHT.DLL. The rebuilt binaries are incomplete and serve for comparison. original.sha1 is the hash of COMBATFS.EXE. The repository contains no original game resources; the build extracts them from the user's own installation."
+}
