@@ -1,5 +1,5 @@
-#include "module/assembler.h"
-#include "facilities/station_search.h"
+#include "reference/module/import_thunks.h"
+#include "reference/facilities/station_search.h"
 #include <math.h>
 
 // Flag of VorRecord and VorResult. Bits 0 to 6 are the VOR_* flags of MAIN.DLL.

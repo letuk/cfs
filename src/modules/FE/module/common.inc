@@ -4,12 +4,12 @@
 .MODEL FLAT, STDCALL
 OPTION CASEMAP:NONE
 
-INCLUDE macros.inc
-INCLUDE structures.inc
-INCLUDE surface_definitions.inc
-INCLUDE database_definitions.inc
-INCLUDE facility_definitions.inc
-INCLUDE services.inc
+INCLUDE module\macros.inc
+INCLUDE database\structures.inc
+INCLUDE database\surface_definitions.inc
+INCLUDE database\database_definitions.inc
+INCLUDE facilities\facility_definitions.inc
+INCLUDE module\services.inc
 
 InitializeCriticalSection PROTO :DWORD
 DeleteCriticalSection PROTO :DWORD

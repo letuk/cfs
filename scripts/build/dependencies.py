@@ -112,7 +112,7 @@ if __name__ == "__main__":
                     (makefile.name, "common.mak", "environment.cmd", "dependencies.py"))
         rules.append(f"{compilation.stem}.obj: " + " \\\n    ".join(deps))
         if unit.suffix == ".asm":
-            rules.append(f"\tml $(AFLAGS) /I{os.path.relpath(unit.parent)} /Fo$@ {os.path.relpath(unit)}")
+            rules.append(f"\tml $(AFLAGS) /Fo$@ {os.path.relpath(unit)}")
         else:
             rules.append(f"\tcl $(CFLAGS) /Fo$@ {os.path.relpath(compilation)}")
     Path("dependencies.mak").write_text("\n".join(rules) + "\n")

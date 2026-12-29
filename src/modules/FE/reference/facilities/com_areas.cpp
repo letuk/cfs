@@ -1,5 +1,5 @@
-#include "module/assembler.h"
-#include "facilities/station_search.h"
+#include "reference/module/import_thunks.h"
+#include "reference/facilities/station_search.h"
 
 #pragma pack(push, 1)
 // Record of the communication section: an area and its data. Coordinates are the

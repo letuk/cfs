@@ -1,6 +1,6 @@
 ; Performance boosters. This is an object of its own in retail.
 
-INCLUDE common.inc
+INCLUDE module\common.inc
 
 PUBLIC g_boosters, g_boostersSize, g_currentBooster, g_boosterIndex, g_boosterCount
 PUBLIC g_boosterCachePath, g_boosterInfoPath, g_shortSourcePath, g_boosterInfoFile

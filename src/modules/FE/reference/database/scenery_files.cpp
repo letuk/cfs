@@ -1,4 +1,4 @@
-#include "module/assembler.h"
+#include "reference/module/import_thunks.h"
 #include "database/database.h"
 
 #pragma pack(push, 1)

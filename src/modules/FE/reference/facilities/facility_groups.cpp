@@ -1,5 +1,5 @@
-#include "module/assembler.h"
-#include "facilities/facility_groups.h"
+#include "reference/module/import_thunks.h"
+#include "reference/facilities/facility_groups.h"
 
 // Position of the next group, kept apart from g_recordPosition because the caller
 // reads the facilities of a group between two groups.

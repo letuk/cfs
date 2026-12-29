@@ -27,10 +27,11 @@
 - Write parts that were separate assembler in the original as `.asm` sources for MASM. This requires evidence beyond a low match, for example results in flags or registers, jumps into other procedures, repeated macro sequences or an object of its own. Record the evidence in the module documentation. Compiled code stays C or C++, however hard it is to match.
 - Write source that can be maintained, never raw disassembly. Use descriptive labels and names for locals, `PROC USES` and `LOCAL`, typed `STRUCT` operands instead of displacements, named constants instead of magic numbers and macros for repeated sequences. If the meaning of a value is unknown, keep it and say so in a comment.
 - Separate logical blocks with blank lines and comment their purpose, units and quirks, not single instructions. Document register inputs and results in registers or flags in front of the procedure.
+- Assembler is a regular part of the module, not an option. Put it into the directory of its subsystem next to the C or C++ sources, not into a separate assembler directory.
 - Follow the retail objects: one `.asm` file per object, with one `.inc` file per subsystem in address order. Keep shared macros, structures and constants in common includes and define each of them once.
 - Annotate with `; FUNCTION: <module> 0x...` directly in front of `PROC` and `; GLOBAL: <module> 0x...` directly in front of data. Do not annotate the same address in C or C++ as well.
 - Reproduce the retail encodings exactly. The assembled code has to stay identical while the source is made readable, so check it after each step. The rules against machine-code bytes and dummy operations apply here too.
-- Keep a readable C or C++ version of the same functions as documentation. Mark it with `// Original:` only and build it as a separate reference image, not into the module.
+- Keep a readable C or C++ version of the same functions as documentation. Put it into the `reference` directory of the module, mark it with `// Original:` only and build it as a separate reference image, not into the module.
 
 # Tooling
 - Use reccmp to generate html reports

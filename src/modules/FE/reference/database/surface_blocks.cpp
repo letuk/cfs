@@ -1,4 +1,4 @@
-#include "database/surface.h"
+#include "reference/database/surface.h"
 
 enum {
     // Neighbors with the same seed. A blended surface softens its other borders.

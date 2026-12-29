@@ -1,6 +1,6 @@
 ; Decompression of texture files. This is an object of its own in retail.
 
-INCLUDE common.inc
+INCLUDE module\common.inc
 
 ; Each 9-bit code selects a string. Every second code joins the last pair
 ; in the dictionary. Runs of pixels can span several strings.

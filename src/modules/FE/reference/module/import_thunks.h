@@ -1,5 +1,5 @@
-#ifndef FE_ASSEMBLER_H
-#define FE_ASSEMBLER_H
+#ifndef FE_IMPORT_THUNKS_H
+#define FE_IMPORT_THUNKS_H
 
 // Include first. The hand-written assembler objects of retail declare the KERNEL32
 // functions without dllimport and call them through the thunks of the import library

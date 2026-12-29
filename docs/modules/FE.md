@@ -7,16 +7,19 @@ library. The retail module is an x86 PE DLL based at `0x20730000` with module ID
 18. Its COFF timestamp is 1998-10-02 22:23:44 UTC. It exports the 72-byte
 `ImportTable` (0x20740000) and the 176-byte `Linkage` (0x20740048).
 
-| Directory | Contents |
-| --- | --- |
-| module | Entry point, tables, startup, services of other modules |
-| database | World areas, scenery files, BGL records, surface grid and bounds |
-| facilities | NDB, VOR and COM searches, magnetic variation, exclusions, library objects |
-| boosters | Booster list and the timer that starts and stops them |
-| textures | Texture files and the decompression of headerless textures |
-| library | Scenery library dialogs, reading and writing of world files, path helpers |
-| index | Names and facility records stored in BGL files |
-| assembler | MASM sources of the hand-written part |
+The module consists of assembler and C. Both are required parts of the build:
+
+| Directory | Language | Contents |
+| --- | --- | --- |
+| module | C, assembler | Entry point, tables, startup, common assembler includes |
+| database | Assembler | World areas, scenery files, BGL records, surface grid and bounds |
+| facilities | Assembler | NDB, VOR and COM searches, magnetic variation, exclusions, library objects |
+| boosters | Assembler | Booster list and the timer that starts and stops them |
+| textures | C, assembler | Texture files (C), decompression of headerless textures (assembler) |
+| library | C | Scenery library dialogs, reading and writing of world files, path helpers |
+| index | C | Names and facility records stored in BGL files |
+| resources | RC | Resource script |
+| reference | C++, C | [Readable version](#readable-reference) of the assembler. Not part of FE.DLL |
 
 ## Current comparison
 
@@ -46,16 +49,17 @@ The code from 0x20731020 to 0x20736b12 was assembler in the original. The eviden
 
 Alignment and padding show three objects:
 
-| Source in src/modules/FE/assembler | Code | Contents |
+| Source in src/modules/FE | Code | Contents |
 | --- | --- | --- |
-| scenery_database.asm | 0x20731020 | Database, grid, searches. Includes one file per subsystem |
-| booster_cache.asm | 0x20736070 | Boosters |
-| texture_strings.asm | 0x20736820 | Texture decompression |
+| database/scenery_database.asm | 0x20731020 | Startup, database, grid, searches. Includes the `.inc` files of module, database and facilities |
+| boosters/booster_cache.asm | 0x20736070 | Boosters |
+| textures/texture_strings.asm | 0x20736820 | Texture decompression |
 
-`common.inc` is the common head, `macros.inc` has the call macros, `structures.inc`
-the shared structures and `services.inc` the callback tables. The three
-`*_definitions.inc` files hold records and constants of the subsystems. File names, the split into
-includes, macros, labels and comments are reconstructions.
+`module/common.inc` is the common head, `module/macros.inc` has the call macros,
+`module/services.inc` the callback tables and `database/structures.inc` the shared
+structures. The three `*_definitions.inc` files hold records and constants of the
+subsystems. File names, the split into includes, macros, labels and comments are
+reconstructions.
 
 MASM 6.11 reproduces all encodings. MASM 8.00 differs in three `cmp` instructions
 between byte registers. This suggests an original assembler older than 8.00. It was
@@ -68,9 +72,9 @@ assembled with `/Zd`, because MASM 6.11 writes wrong procedure sizes with `/Zi`.
 
 ### Readable reference
 
-The directories database, facilities, boosters and textures also contain a C++ version
-of the assembler procedures. It documents the behavior and does not belong to the
-rebuilt FE.DLL. `build.cmd FE_reference` links it with the compiled part to
+The directory reference contains a C++ version of the assembler procedures, with the
+same subdirectories. It documents the behavior and does not belong to the rebuilt
+FE.DLL. `build.cmd FE_reference` links it with the compiled part to
 `build/FE_reference/FE.DLL`, so that it stays complete and buildable.
 
 An x86 emulator ran both versions with random world files, positions and buffers and
@@ -97,7 +101,7 @@ The module links with `/opt:ref` like MAIN.
 The assembler objects call the critical section functions through the import
 jumps at 0x2073e3c0 to 0x2073e3d2, the compiled objects through the import table.
 The linker creates the four jumps in another order than retail. In the reference
-`module/assembler.h` selects the same form.
+`reference/module/import_thunks.h` selects the same form.
 
 Retail returns no value at the end of some non-void functions, which only the C
 compiler accepts. The compiled units are C.

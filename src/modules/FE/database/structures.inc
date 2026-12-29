@@ -1,5 +1,5 @@
-; Structures of the scenery database. The layouts agree with database/database.h,
-; database/surface.h, boosters/boosters.h and include/fs6/global.h. All are packed.
+; Structures of the scenery database. The layouts agree with database/database.h and
+; include/fs6/global.h. All are packed.
 
 SIF48 STRUCT
     pad DW ?

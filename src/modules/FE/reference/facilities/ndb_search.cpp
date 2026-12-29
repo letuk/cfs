@@ -1,5 +1,5 @@
-#include "module/assembler.h"
-#include "station_search.h"
+#include "reference/module/import_thunks.h"
+#include "reference/facilities/station_search.h"
 
 #pragma pack(push, 1)
 struct NdbRecord {

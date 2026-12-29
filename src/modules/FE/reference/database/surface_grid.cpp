@@ -1,5 +1,5 @@
-#include "module/assembler.h"
-#include "database/surface.h"
+#include "reference/module/import_thunks.h"
+#include "reference/database/surface.h"
 
 enum { MAXIMUM_CELLS = 45 * 45, REDUCED_RADIUS = 21 };
 

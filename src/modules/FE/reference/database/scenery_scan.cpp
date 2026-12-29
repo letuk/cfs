@@ -1,5 +1,5 @@
-#include "module/assembler.h"
-#include "database/surface.h"
+#include "reference/module/import_thunks.h"
+#include "reference/database/surface.h"
 
 // Bits of GLOBAL::fe_mode.
 enum ScanMode {
