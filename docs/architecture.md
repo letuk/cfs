@@ -20,6 +20,7 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/modules/ACONTAIN](../src/modules/ACONTAIN) | Installed aircraft, their visual models and the preview in dialogs. C source |
 | [src/modules/ADVDRV](../src/modules/ADVDRV) | Interpreter for adventures, lessons and challenges. C source |
 | [src/modules/ANALYSIS](../src/modules/ANALYSIS) | Recording and graphs of landings, courses and maneuvers. MASM and C source |
+| [src/modules/BGL_EDIT](../src/modules/BGL_EDIT) | Layout tool for objects, runways and buildings in scenery files |
 | [src/gauges/BF109e](../src/gauges/BF109e) | Instruments of the Bf 109 E panel |
 | [src/gauges/FW190a](../src/gauges/FW190a) | Instruments of the Fw 190 A panel |
 | [src/gauges/P47d](../src/gauges/P47d) | Instruments of the P-47 D panel |

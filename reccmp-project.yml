@@ -74,6 +74,11 @@ targets:
       - build/ANALYSIS/assembler.csv
     hash:
       sha256: f145a71b46e48cb9a796b8710b0c4b4182d0663f59e844af0eb34ec90256278d
+  BGL_EDIT:
+    filename: BGL_EDIT.DLL
+    source-root: src/modules/BGL_EDIT
+    hash:
+      sha256: 8e814b811b91465e737dad8be68580b92edc569029c6fb488dacf421b1b03eed
   BF109E:
     filename: BF109e.gau
     source-root: src/gauges

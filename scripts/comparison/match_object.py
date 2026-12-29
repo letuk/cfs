@@ -413,6 +413,11 @@ def main():
         compiled = list(obj.functions())
         wanted = {address: name for address, (name, path) in annotations(args.target)[0].items()
                   if path.resolve() == unit}
+        if not wanted:
+            # An experiment outside the module: compare the functions it has in common with it.
+            names = {plain_name(f[0]) for f in compiled}
+            wanted = {address: name for address, (name, path) in annotations(args.target)[0].items()
+                      if name in names}
         for entry, name in sorted(wanted.items()):
             if args.function and entry not in args.function:
                 continue
