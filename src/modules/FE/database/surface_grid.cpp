@@ -4,29 +4,28 @@
 enum { MAXIMUM_CELLS = 45 * 45, REDUCED_RADIUS = 21 };
 
 // Area of the last seed that was stored in the grid.
-// GLOBAL: FE 0x20740944
+// Retail: 0x20740944
 unsigned g_drawnArea;
 // 0 if the scan bounds had to be reduced to the size of the grid. Not read.
-// GLOBAL: FE 0x20740a81
+// Retail: 0x20740a81
 unsigned short g_gridComplete;
-// GLOBAL: FE 0x20740a87
+// Retail: 0x20740a87
 long g_gridCenterLatitude;
-// GLOBAL: FE 0x20740a8b
+// Retail: 0x20740a8b
 unsigned long g_gridCenterLongitude;
-// GLOBAL: FE 0x20740a8f
+// Retail: 0x20740a8f
 int g_columnsPerTurn;
-// GLOBAL: FE 0x20740abe
+// Retail: 0x20740abe
 int g_gridNorth;
-// GLOBAL: FE 0x20740ac2
+// Retail: 0x20740ac2
 int g_gridSouth;
-// GLOBAL: FE 0x20740ac6
+// Retail: 0x20740ac6
 int g_gridEast;
-// GLOBAL: FE 0x20740aca
+// Retail: 0x20740aca
 int g_gridWest;
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731f20
-// FUNCTION: FE 0x20731f20
 void SetGridDetail(unsigned short bits)
 {
     EnterCriticalSection(&g_databaseLock);
@@ -40,7 +39,6 @@ void SetGridDetail(unsigned short bits)
 // elsewhere, unless GLOBAL::fe_mode disables the ground.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731f8d
-// FUNCTION: FE 0x20731f8d
 void BeginScan()
 {
     BeginSearch();
@@ -71,7 +69,6 @@ void BeginScan()
 // that does not fit into the grid is replaced by the cells around its center.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073205b
-// FUNCTION: FE 0x2073205b
 void ComputeGridBounds()
 {
     BOUNDBOX* bounds = &ImportTable.global.state->far_scan_bound;
@@ -112,7 +109,6 @@ void ComputeGridBounds()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732f88
-// FUNCTION: FE 0x20732f88
 GridCell* GetGridCell(int row, int column)
 {
     return &g_grid[g_gridColumns * row + column];

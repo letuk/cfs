@@ -23,39 +23,39 @@ typedef char CheckTextureString[sizeof(TextureString) == 8 ? 1 : -1];
 typedef enum RunState { RUN_CONTROL, RUN_LITERAL, RUN_REPEAT } RunState;
 
 #pragma pack(push, 1)
-// GLOBAL: FE 0x20741e20
+// Retail: 0x20741e20
 static AFILE* s_file;
-// GLOBAL: FE 0x20741e24
+// Retail: 0x20741e24
 static unsigned char* s_output;
-// GLOBAL: FE 0x20741e2a
+// Retail: 0x20741e2a
 static unsigned long s_bytesRead;
-// GLOBAL: FE 0x20741e2e
+// Retail: 0x20741e2e
 static unsigned long s_filePosition;
-// GLOBAL: FE 0x20741e32
+// Retail: 0x20741e32
 static unsigned char* s_input;
 // Unused bits of the byte at s_input.
-// GLOBAL: FE 0x20741e36
+// Retail: 0x20741e36
 static int s_bitsLeft;
-// GLOBAL: FE 0x20741e3a
+// Retail: 0x20741e3a
 static unsigned s_bytesLeft;
 // Up to two bytes of the previous block precede the next one.
-// GLOBAL: FE 0x20741e3e
+// Retail: 0x20741e3e
 static unsigned char s_buffer[BUFFER_SIZE + 2];
-// GLOBAL: FE 0x20741f40
+// Retail: 0x20741f40
 static TextureString s_strings[CODE_COUNT];
-// GLOBAL: FE 0x20742f40
+// Retail: 0x20742f40
 static unsigned short s_lastString;
 // First code of a pair, -1 before it.
-// GLOBAL: FE 0x20742f42
+// Retail: 0x20742f42
 static int s_firstCode;
 // Cleared with the strings and not used otherwise.
-// GLOBAL: FE 0x20742f46
+// Retail: 0x20742f46
 static unsigned char s_unknown2f46;
-// GLOBAL: FE 0x20742f4f
+// Retail: 0x20742f4f
 static unsigned char s_unknown2f4f;
-// GLOBAL: FE 0x20742f50
+// Retail: 0x20742f50
 static unsigned char s_runState;
-// GLOBAL: FE 0x20742f51
+// Retail: 0x20742f51
 static unsigned char s_runLength;
 #pragma pack(pop)
 
@@ -68,7 +68,6 @@ static const TextureString* NextTextureString(void);
 // behind the last pixel.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20736820
-// FUNCTION: FE 0x20736820
 void* DecompressTexture(void* pixels, AFILE* file)
 {
     s_output = pixels;
@@ -90,7 +89,6 @@ void* DecompressTexture(void* pixels, AFILE* file)
 // bytes as in retail.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207368db
-// FUNCTION: FE 0x207368db
 static void ExpandTexture(void)
 {
     const TextureString* string;
@@ -127,7 +125,6 @@ static void ExpandTexture(void)
 // Returns the next code or -1 at the end. Retail sets the carry flag at the end.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20736951
-// FUNCTION: FE 0x20736951
 static int ReadTextureCode(void)
 {
     unsigned code;
@@ -162,7 +159,6 @@ static int ReadTextureCode(void)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20736a23
-// FUNCTION: FE 0x20736a23
 static void InitializeTextureStrings(void)
 {
     int i;
@@ -191,7 +187,6 @@ static void AppendTextureString(unsigned char* output, const TextureString* stri
 // Returns NULL at the end, retail -1.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20736a61
-// FUNCTION: FE 0x20736a61
 static const TextureString* NextTextureString(void)
 {
     const int code = ReadTextureCode();

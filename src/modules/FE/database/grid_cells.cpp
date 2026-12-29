@@ -3,7 +3,7 @@
 // Northern borders of the latitude cells at 8 grid bits in 1/128 meters. A cell is
 // as high as it is wide: from the border b the next one is 20037500 * cos(b / r)
 // away with r = 128 * 40007000 / (2 * pi).
-// GLOBAL: FE 0x20740f3c
+// Retail: 0x20740f3c
 static long g_latitudeBands[257] = {
     0, 20037500, 40068945, 60082234, 80065312, 100006202, 119893045, 139714131, 159457934,
     179113149, 198668715, 218113851, 237438080, 256631258, 275683592, 294585667, 313328461, 331903361,
@@ -40,7 +40,6 @@ static long g_latitudeBands[257] = {
 // linearly for more than 8 bits.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073324a
-// FUNCTION: FE 0x2073324a
 int LatitudeToCell(const long* latitude, unsigned short bits)
 {
     const bool south = *latitude < 0;
@@ -67,7 +66,6 @@ int LatitudeToCell(const long* latitude, unsigned short bits)
 // Latitude of the border between cell index - 1 and cell index.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207332b6
-// FUNCTION: FE 0x207332b6
 void CellToLatitude(short index, unsigned short bits, SIF48* latitude)
 {
     const unsigned short cell = index < 0 ? -index : index;
@@ -87,7 +85,6 @@ void CellToLatitude(short index, unsigned short bits, SIF48* latitude)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20733348
-// FUNCTION: FE 0x20733348
 unsigned LongitudeToCell(const unsigned long* longitude, unsigned short bits)
 {
     return (*longitude >> 16) >> ((16 - bits) & 0x1f);
@@ -95,7 +92,6 @@ unsigned LongitudeToCell(const unsigned long* longitude, unsigned short bits)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20733369
-// FUNCTION: FE 0x20733369
 void CellToLongitude(unsigned short index, unsigned short bits, ANGL48* longitude)
 {
     longitude->hi = (unsigned long)index << ((16 - bits) & 0x1f) << 16;
@@ -105,7 +101,6 @@ void CellToLongitude(unsigned short index, unsigned short bits, ANGL48* longitud
 // Bounds of the square with the given radius in meters around a position.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20733397
-// FUNCTION: FE 0x20733397
 void SetSearchBounds(const LATLONALT* position, int radius, BOUNDBOX* bounds)
 {
     SIF48 distance;

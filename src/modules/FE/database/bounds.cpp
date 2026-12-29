@@ -41,7 +41,6 @@ static inline bool RangesMeet(unsigned long east, unsigned long west, unsigned l
 // gets a leftover difference. No caller is known.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732e2a
-// FUNCTION: FE 0x20732e2a
 int BoundsOverlap(const BOUNDBOX* a, const BOUNDBOX* b)
 {
     return BoundsIntersect(a, b);
@@ -50,7 +49,6 @@ int BoundsOverlap(const BOUNDBOX* a, const BOUNDBOX* b)
 // EBX: a, EDI: b, the carry flag is set if they do not meet.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732e42
-// FUNCTION: FE 0x20732e42
 bool BoundsIntersect(const BOUNDBOX* a, const BOUNDBOX* b)
 {
     if (a->N - b->S < 0 || a->S - b->N >= 0)
@@ -61,7 +59,6 @@ bool BoundsIntersect(const BOUNDBOX* a, const BOUNDBOX* b)
 // EBX: bounds, the carry flag is set if they do not meet.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732e6d
-// FUNCTION: FE 0x20732e6d
 bool Bounds24InScanBounds(const void* bounds)
 {
     const MapBounds24& area = *(const MapBounds24*)bounds;
@@ -75,7 +72,6 @@ bool Bounds24InScanBounds(const void* bounds)
 // ESI: file, the carry flag is set if it is outside.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732ed0
-// FUNCTION: FE 0x20732ed0
 bool FileInScanBounds(const SceneryFile* file)
 {
     return BoundsIntersect(&ImportTable.global.state->far_scan_bound, &file->bounds);
@@ -83,7 +79,6 @@ bool FileInScanBounds(const SceneryFile* file)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732eea
-// FUNCTION: FE 0x20732eea
 int BoundsContain(const BOUNDBOX* bounds, const MapPoint* point)
 {
     return PointInBounds(bounds, point) ? 1 : 0;
@@ -92,7 +87,6 @@ int BoundsContain(const BOUNDBOX* bounds, const MapPoint* point)
 // ESI: bounds, EDI: point, the carry flag is set if it is outside.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732f10
-// FUNCTION: FE 0x20732f10
 bool PointInBounds(const BOUNDBOX* bounds, const MapPoint* point)
 {
     if (bounds->N - point->latitude < 0 || point->latitude - bounds->S < 0)
@@ -103,7 +97,6 @@ bool PointInBounds(const BOUNDBOX* bounds, const MapPoint* point)
 // ESI: bounds, EDI: point, the carry flag is set if it is outside.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732f2e
-// FUNCTION: FE 0x20732f2e
 bool Point24InBounds(const BOUNDBOX* bounds, const void* point)
 {
     const MapPoint24& position = *(const MapPoint24*)point;

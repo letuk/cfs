@@ -12,10 +12,13 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\build.cmd SIM1` | Build only the simulator module |
 | `.\build.cmd MAIN` | Build only the command and dialog module |
 | `.\build.cmd FE` | Build only the scenery database module |
+| `.\build.cmd FE_reference` | Build FE with the [C++ version](modules/FE.md#readable-reference) of its assembler part |
 | `.\build.cmd clean` | Remove the contents of build, including reports |
 | `.\build.cmd rebuild` | Clean and build all targets |
 | `.\report.ps1` | Generate HTML and JSON comparisons for all targets |
 | `.\report.ps1 -Target SIM1` | Generate only the SIM1 comparison |
+
+`report.ps1` has no report for FE_reference.
 
 Each module builds in `build/<target>/` using the pinned Python environment
 and VC5 NMAKE. The dependency scanner follows project includes and generates

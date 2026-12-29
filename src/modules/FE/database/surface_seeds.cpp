@@ -34,23 +34,23 @@ enum { SEED_SINGLE = 4, SEED_RANGE = 5, SCAN_LIMIT = 15 };
 
 // 1 while a range that crosses both edges of a wrapped grid has its western part
 // left to read.
-// GLOBAL: FE 0x20740a85
+// Retail: 0x20740a85
 unsigned short g_rangeSplit;
-// GLOBAL: FE 0x20740a93
+// Retail: 0x20740a93
 SurfaceSeed g_seed;
-// GLOBAL: FE 0x20740ace
+// Retail: 0x20740ace
 int g_seedRow;
 // Column of the current seed, -1 for a range.
-// GLOBAL: FE 0x20740ad6
+// Retail: 0x20740ad6
 int g_seedColumn;
 // Grid bounds in cells of the seed level.
-// GLOBAL: FE 0x20740ade
+// Retail: 0x20740ade
 int g_seedNorth;
-// GLOBAL: FE 0x20740ae2
+// Retail: 0x20740ae2
 int g_seedSouth;
-// GLOBAL: FE 0x20740ae6
+// Retail: 0x20740ae6
 int g_seedEast;
-// GLOBAL: FE 0x20740aea
+// Retail: 0x20740aea
 int g_seedWest;
 
 static bool ClipSeedRange(int first, int last);
@@ -59,7 +59,6 @@ static void StoreCell(GridCell* cell);
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207322d2
-// FUNCTION: FE 0x207322d2
 void BeginSeedScan()
 {
     g_objectPosition = -1;
@@ -72,7 +71,6 @@ void BeginSeedScan()
 // EAX holds the first column, EDX the last one.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732313
-// FUNCTION: FE 0x20732313
 static void SkipSeedRange(int first, int last)
 {
     g_objectPosition += (last - first + 1) * sizeof(SurfaceSeed) + sizeof(SeedRange);
@@ -83,7 +81,6 @@ static void SkipSeedRange(int first, int last)
 // caller can continue later. Retail returns the result in the carry and zero flags.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732327
-// FUNCTION: FE 0x20732327
 SeedScanResult ReadSeeds()
 {
     bool nextRow = g_objectPosition == -1;
@@ -155,7 +152,6 @@ SeedScanResult ReadSeeds()
 // if nothing is visible.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207324d7
-// FUNCTION: FE 0x207324d7
 static bool ClipSeedRange(int first, int last)
 {
     const int west = g_seedWest;
@@ -195,7 +191,6 @@ static bool ClipSeedRange(int first, int last)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073253b
-// FUNCTION: FE 0x2073253b
 void StoreSeeds()
 {
     const int mask = (1 << (g_seedShift & 0x1f)) - 1;
@@ -221,7 +216,6 @@ void StoreSeeds()
 // numbers within one seed.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207325cf
-// FUNCTION: FE 0x207325cf
 static void StoreSeed(int mask)
 {
     unsigned east = g_gridEast;
@@ -266,7 +260,6 @@ enum {
 // the cell.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073269d
-// FUNCTION: FE 0x2073269d
 static void StoreCell(GridCell* cell)
 {
     if (g_areaIndex != g_drawnArea) {

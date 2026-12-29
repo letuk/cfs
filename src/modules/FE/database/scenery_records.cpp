@@ -4,7 +4,6 @@ enum { RECORD_END = 0, RECORD_REDIRECT = 20 };
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207321f5
-// FUNCTION: FE 0x207321f5
 unsigned char ReadSceneryRecord(int* position, int size)
 {
     FS6API* api = ImportTable.api.link;
@@ -21,7 +20,6 @@ unsigned char ReadSceneryRecord(int* position, int size)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207322b4
-// FUNCTION: FE 0x207322b4
 unsigned char ReadLatitudeBand()
 {
     return ReadSceneryRecord(&g_bandPosition, 9);
@@ -29,7 +27,6 @@ unsigned char ReadLatitudeBand()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207322c3
-// FUNCTION: FE 0x207322c3
 unsigned char ReadScanLatitudeBand()
 {
     return ReadSceneryRecord(&g_scanBandPosition, 9);
@@ -55,7 +52,6 @@ struct ObjectRecord {
 // Types 7 to 9 and 10 to 12 have the layouts of 4 to 6. The size comes in EAX.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732ddd
-// FUNCTION: FE 0x20732ddd
 int GetObjectSize(int* header)
 {
     const ObjectRecord& object = (const ObjectRecord&)g_record;

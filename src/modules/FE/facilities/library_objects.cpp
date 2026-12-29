@@ -47,7 +47,6 @@ static bool FileHasLibraryId(const SceneryFile* file, const GUID* id)
 // then, and a second call with next set reads the object without a new search.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20735982
-// FUNCTION: FE 0x20735982
 int ReadLibraryObject(const GUID* id, void* buffer, unsigned short next, unsigned capacity, unsigned long* size)
 {
     FS6API* api = ImportTable.api.link;
@@ -111,7 +110,6 @@ int ReadLibraryObject(const GUID* id, void* buffer, unsigned short next, unsigne
 // Reads the header of the next library object of all scenery files.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20735c56
-// FUNCTION: FE 0x20735c56
 int NextLibraryObject(void* header, int first)
 {
     FS6API* api = ImportTable.api.link;

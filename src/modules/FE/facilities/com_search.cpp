@@ -12,7 +12,7 @@ struct ComHeader {
 };
 #pragma pack(pop)
 
-// GLOBAL: FE 0x20740a11
+// Retail: 0x20740a11
 unsigned g_comSignal;
 
 void ConsiderComStation();
@@ -26,7 +26,6 @@ static inline void* ComResult()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207344c9
-// FUNCTION: FE 0x207344c9
 int FindComStation(unsigned short frequency, const LATLONALT* position, void** record)
 {
     EnterCriticalSection(&g_databaseLock);
@@ -57,7 +56,6 @@ int FindComStation(unsigned short frequency, const LATLONALT* position, void** r
 // Retail is hand-written assembly. The converter reads the range and the
 // low size byte as altitude immediately following the two coordinates.
 // Original: FE.DLL 0x2073468f
-// FUNCTION: FE 0x2073468f
 void ConsiderComStation()
 {
     const ComHeader& station = (const ComHeader&)g_record;

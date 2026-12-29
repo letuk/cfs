@@ -16,6 +16,7 @@ library. The retail module is an x86 PE DLL based at `0x20730000` with module ID
 | textures | Texture files and the decompression of headerless textures |
 | library | Scenery library dialogs, reading and writing of world files, path helpers |
 | index | Names and facility records stored in BGL files |
+| assembler | MASM sources of the hand-written part |
 
 ## Current comparison
 
@@ -24,22 +25,66 @@ jumps, the others are functions.
 
 | Kind | Entries | reccmp 100% |
 | --- | ---: | ---: |
-| Compiled by VC5 | 160 | 153 |
-| Hand-written assembler | 113 | 1 |
+| Compiled by VC5 | 160 | 155 |
+| Assembled by MASM | 113 | 113 |
 | Import jumps | 4 | not scored |
 
-The overall accuracy is 65.19%. The compiled part reaches 99.59%, the assembler
-part 16.47%. VC5 cannot reproduce the register use of the assembler functions
-(0x20731020 to 0x20736b20). Their sources describe the same behavior in readable
-C++. They were written from the disassembly, but **no emulator comparison with
-retail has been made yet**. Until then their equivalence is unproven.
+The overall accuracy is 99.84%. The code and the initialized data of the three
+assembler objects are identical to retail apart from the addresses.
 
-A manual review against the disassembly found these remaining differences:
+## Assembler part
+
+The code from 0x20731020 to 0x20736b12 was assembler in the original. The evidence:
+
+- Procedures return results in flags or in registers that the caller of a compiled
+  function cannot rely on. Callers and callees agree on this across the whole part.
+- `IsPointExcluded` and four other procedures jump into or enter other procedures.
+- Every call of another module uses the same sequence to align the stack. It writes
+  below ESP and is not a known VC5 output.
+- Prologues have the form that MASM generates for `PROC USES` and `LOCAL`.
+- The variables are packed without alignment.
+
+Alignment and padding show three objects:
+
+| Source in src/modules/FE/assembler | Code | Contents |
+| --- | --- | --- |
+| scenery_database.asm | 0x20731020 | Database, grid, searches. Includes one file per subsystem |
+| booster_cache.asm | 0x20736070 | Boosters |
+| texture_strings.asm | 0x20736820 | Texture decompression |
+
+`common.inc` is the common head, `macros.inc` has the call macros, `structures.inc`
+the shared structures and `services.inc` the callback tables. The three
+`*_definitions.inc` files hold records and constants of the subsystems. File names, the split into
+includes, macros, labels and comments are reconstructions.
+
+MASM 6.11 reproduces all encodings. MASM 8.00 differs in three `cmp` instructions
+between byte registers. This suggests an original assembler older than 8.00. It was
+probably not 6.11 itself: that version aligns its sections to 4 bytes, retail aligns
+these objects to 16. Therefore the variables start 8 bytes earlier than in retail.
+
+reccmp reads annotations from C and C++ only. `assembler_symbols.py` converts those of
+the assembler sources to `build/FE/assembler.csv` before each report. The sources are
+assembled with `/Zd`, because MASM 6.11 writes wrong procedure sizes with `/Zi`.
+
+### Readable reference
+
+The directories database, facilities, boosters and textures also contain a C++ version
+of the assembler procedures. It documents the behavior and does not belong to the
+rebuilt FE.DLL. `build.cmd FE_reference` links it with the compiled part to
+`build/FE_reference/FE.DLL`, so that it stays complete and buildable.
+
+An x86 emulator ran both versions with random world files, positions and buffers and
+compared results, output buffers and shared variables. After two corrections, 90 runs
+gave no difference. They executed about 89% of the retail instructions of this part.
+Not covered are the texture decompression, `IsObjectExcluded` and the loader of object
+exclusions, parts of `LimitVorRange` and the small buffer path of `NextComArea`.
+
+Known differences of the reference:
 
 - `StopBooster` clears the started flag in two steps, retail with one atomic `xchg`.
 - `NextComArea` writes to the caller's buffer where retail uses a leftover register
   and shifts the registers of its caller.
-- `BoundsOverlap` returns the comparison, retail a leftover value in EAX.
+- `BoundsOverlap` returns the comparison, retail only sets the carry flag.
 - `GetStationSignal`, `GetObjectDistance` and `SetSearchBounds` keep intermediate
   values in locals, retail in shared scratch variables. The block routines of the
   surface grid use separate variables instead of `g_seedSouth` and `g_seedWest`.
@@ -47,17 +92,15 @@ A manual review against the disassembly found these remaining differences:
 
 ## Build
 
-The module links with `/opt:ref` like MAIN. `StopBoosters` (0x20736434) has no
-caller in retail and is requested with `/include`.
+The module links with `/opt:ref` like MAIN.
 
 The assembler objects call the critical section functions through the import
 jumps at 0x2073e3c0 to 0x2073e3d2, the compiled objects through the import table.
-`module/assembler.h` selects the first form for the reconstructed assembler
-units. The linker then creates the four jumps, in another order than retail.
+The linker creates the four jumps in another order than retail. In the reference
+`module/assembler.h` selects the same form.
 
 Retail returns no value at the end of some non-void functions, which only the C
-compiler accepts. The compiled units are C, the reconstructed assembler is C++
-except for the startup and the texture decompression.
+compiler accepts. The compiled units are C.
 
 ## Formats
 
@@ -118,8 +161,6 @@ Library:
 | --- | --- | ---: | --- |
 | FreeWorldList | `0x20736f50` | 85.71% | Initial loads and register allocation |
 | FreeAreaRows | `0x20737bd0` | 82.93% | Initial loads and register allocation |
-| BoosterCachePathField | `0x20738f00` | 90.00% | Matches as an object, differs only in the report |
-| BoosterSourcePathField | `0x20738f50` | 90.00% | Matches as an object, differs only in the report |
 | AreaPathExists | `0x2073c1c0` | 98.80% | One zero store uses a register |
 | ReadFacilityNameIndex | `0x2073ca60` | 94.76% | Load order and one operand order |
 | ReadFacilityRecords | `0x2073cd20` | 92.83% | Operand order in address calculations |

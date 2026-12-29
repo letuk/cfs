@@ -2,6 +2,9 @@
 #include "library/library.h"
 #include <math.h>
 
+// GLOBAL: FE 0x20745cf0
+int g_indexedFileCount;
+
 typedef struct FileCursor {
     int area;
     unsigned file;

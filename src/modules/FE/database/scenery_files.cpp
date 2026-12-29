@@ -25,7 +25,7 @@ enum {
 };
 
 // Size of the exclusion list in bytes.
-// GLOBAL: FE 0x20740a21
+// Retail: 0x20740a21
 int g_exclusionsSize;
 
 // Reconstruction helper for the common end of the two functions below.
@@ -39,7 +39,6 @@ static bool SelectFile(SceneryArea* area)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20733412
-// FUNCTION: FE 0x20733412
 bool NextSceneryFile()
 {
     if (g_areaIndex >= g_areaCount)
@@ -58,7 +57,6 @@ bool NextSceneryFile()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073346a
-// FUNCTION: FE 0x2073346a
 bool SelectSceneryFile()
 {
     if (g_areaIndex >= g_areaCount)
@@ -166,7 +164,6 @@ static bool AppendSceneryFile(SceneryArea* area, char* name)
 // area is unknown or inactive or if the file belongs to another world set.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207334b8
-// FUNCTION: FE 0x207334b8
 int AddSceneryFile(unsigned area, char* name)
 {
     FS6API* api = ImportTable.api.link;
@@ -193,7 +190,6 @@ int AddSceneryFile(unsigned area, char* name)
 // next one.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20733a96
-// FUNCTION: FE 0x20733a96
 void RemoveSceneryFile(unsigned area, char* name)
 {
     FS6API* api = ImportTable.api.link;
@@ -226,7 +222,6 @@ void RemoveSceneryFile(unsigned area, char* name)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20733bf5
-// FUNCTION: FE 0x20733bf5
 int FindAreaByPath(char* path)
 {
     const SceneryArea* area = g_areas;

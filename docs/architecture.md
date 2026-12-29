@@ -10,7 +10,7 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/COMBATFS](../src/COMBATFS) | Host application, built-in API implementation, loader and private services |
 | [src/sim/SIM1](../src/sim/SIM1) | Simulation module, flight dynamics, engine and fuel models |
 | [src/modules/MAIN](../src/modules/MAIN) | Menu commands, settings dialogs, clock, weather, logbook and navigation radios |
-| [src/modules/FE](../src/modules/FE) | Scenery database, station and facility search, boosters, texture files and the scenery library dialogs |
+| [src/modules/FE](../src/modules/FE) | Scenery database, station and facility search, boosters, texture files and the scenery library dialogs. Partly MASM source |
 | [scripts/build](../scripts/build) | VC5 environment, module makefiles and dependency scanning |
 | [scripts/analysis](../scripts/analysis) | Ghidra export, PDB extraction, PE inspection and library identification |
 | [scripts/comparison](../scripts/comparison) | Annotation audits, byte comparison and single-unit matching |

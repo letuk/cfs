@@ -3,14 +3,13 @@
 
 // Position of the next group, kept apart from g_recordPosition because the caller
 // reads the facilities of a group between two groups.
-// GLOBAL: FE 0x20740a63
+// Retail: 0x20740a63
 int g_facilityGroupPosition;
 
 // Returns the next group of facilities from all scenery files. The record starts
 // with the values for BeginFacilityGroup. UpdateDatabase restarts the search.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073563f
-// FUNCTION: FE 0x2073563f
 int NextFacilityGroup(void** record, unsigned long* size)
 {
     FS6API* api = ImportTable.api.link;
@@ -59,7 +58,6 @@ int NextFacilityGroup(void** record, unsigned long* size)
 // Selects the group whose facilities NextFacility returns.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207357ca
-// FUNCTION: FE 0x207357ca
 void BeginFacilityGroup(int position, unsigned area, unsigned file)
 {
     EnterCriticalSection(&g_databaseLock);
@@ -72,7 +70,6 @@ void BeginFacilityGroup(int position, unsigned area, unsigned file)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073583c
-// FUNCTION: FE 0x2073583c
 int NextFacility(void** record, unsigned long* size)
 {
     FS6API* api = ImportTable.api.link;

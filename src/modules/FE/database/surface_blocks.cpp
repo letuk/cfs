@@ -21,7 +21,7 @@ enum {
 
 // Height of the 256 cells between equator and pole at 8 grid bits, in meters: the
 // differences of g_latitudeBands / 128.
-// GLOBAL: FE 0x20741340
+// Retail: 0x20741340
 unsigned long g_latitudeBandHeights[257] = {
     156542, 156495, 156353, 156117, 155788, 155365, 154852, 154248, 153556, 152777, 151915, 150970,
     149946, 148846, 147672, 146428, 145116, 143740, 142304, 140811, 139264, 137667, 136024, 134338,
@@ -47,47 +47,47 @@ unsigned long g_latitudeBandHeights[257] = {
     595, 581, 566, 552, 539
 };
 // First of the 256 latitude cells that takes twice as many columns per texture.
-// GLOBAL: FE 0x20741744
+// Retail: 0x20741744
 short g_scaleLimits[SCALE_LEVELS] = { 54, 84, 112, 144, 160, 0x7fff };
 
 // Seed of the block that is being emitted.
-// GLOBAL: FE 0x20740a9a
+// Retail: 0x20740a9a
 SurfaceSeed g_blockSeed;
 // Cells whose numbers differ in these bits belong to different texture tiles.
-// GLOBAL: FE 0x20740aa1
+// Retail: 0x20740aa1
 unsigned short g_tileMask;
-// GLOBAL: FE 0x20740aa3
+// Retail: 0x20740aa3
 unsigned short g_scaleBits;
-// GLOBAL: FE 0x20740aa5
+// Retail: 0x20740aa5
 unsigned char g_rowVerticalBorders;
-// GLOBAL: FE 0x20740aa6
+// Retail: 0x20740aa6
 unsigned char g_rowSideBorders;
-// GLOBAL: FE 0x20740aa7
+// Retail: 0x20740aa7
 unsigned char g_blockCorners;
-// GLOBAL: FE 0x20740aa8
+// Retail: 0x20740aa8
 unsigned char g_blockBorders;
-// GLOBAL: FE 0x20740aa9
+// Retail: 0x20740aa9
 unsigned char g_rowWestBorder;
-// GLOBAL: FE 0x20740aaa
+// Retail: 0x20740aaa
 int g_columnLimit;
-// GLOBAL: FE 0x20740aae
+// Retail: 0x20740aae
 int g_rowLimit;
-// GLOBAL: FE 0x20740ab2
+// Retail: 0x20740ab2
 short g_blockTileRow;
-// GLOBAL: FE 0x20740ab4
+// Retail: 0x20740ab4
 short g_blockTileColumn;
-// GLOBAL: FE 0x20740ab6
+// Retail: 0x20740ab6
 int g_blockColumns;
-// GLOBAL: FE 0x20740aba
+// Retail: 0x20740aba
 int g_blockRows;
 // Retail keeps the first cell of the block in the variables of the seed bounds
 // g_seedSouth (0x20740ae2) and g_seedWest (0x20740aea).
 static int g_blockRow;
 static int g_blockColumn;
 
-// GLOBAL: FE 0x20740a43
+// Retail: 0x20740a43
 SIF48 g_commandLatitude;
-// GLOBAL: FE 0x20740a4b
+// Retail: 0x20740a4b
 ANGL48 g_commandLongitude;
 
 static void MeasureBlock();
@@ -107,7 +107,6 @@ static unsigned long ComputeGridScale();
 // EBX: cell, ESI: row, EDI: column.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732755
-// FUNCTION: FE 0x20732755
 void EmitBlock(GridCell* cell, int row, int column)
 {
     const GLOBAL* state = ImportTable.global.state;
@@ -155,7 +154,6 @@ void EmitBlock(GridCell* cell, int row, int column)
 // first cell and stays within one texture tile.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732828
-// FUNCTION: FE 0x20732828
 static void MeasureBlock()
 {
     const int shift = (g_gridBits - 8) & 0x1f;
@@ -195,7 +193,6 @@ static void MeasureBlock()
 // ESI holds the row, the zero flag the result.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073291b
-// FUNCTION: FE 0x2073291b
 static bool InOtherTileRow(int row)
 {
     int tile = (row + g_gridSouth) >> ((g_gridBits - 8) & 0x1f);
@@ -206,7 +203,6 @@ static bool InOtherTileRow(int row)
 // grid count as equal.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732942
-// FUNCTION: FE 0x20732942
 static void ComputeBlockCorners()
 {
     if (g_blockSeed.kind != SURFACE_BLENDED)
@@ -236,7 +232,6 @@ static void ComputeBlockCorners()
 // count is returned in ECX and the west and east borders in AL.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732a2b
-// FUNCTION: FE 0x20732a2b
 static int MeasureRow(int row, int column, unsigned char* borders)
 {
     const int shift = (g_gridBits - 8) & 0x1f;
@@ -262,7 +257,6 @@ static int MeasureRow(int row, int column, unsigned char* borders)
 // ESI: row, EDI: column, the result is returned in CL.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732aa8
-// FUNCTION: FE 0x20732aa8
 static unsigned char GetVerticalBorders(int row, int column)
 {
     unsigned char borders = 0;
@@ -279,7 +273,6 @@ static unsigned char GetVerticalBorders(int row, int column)
 // ESI: row, EDI: column, the result is returned in CL.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732ae7
-// FUNCTION: FE 0x20732ae7
 static unsigned char GetEastBorder(int row, int column)
 {
     if (g_blockSeed.kind == SURFACE_BLENDED &&
@@ -291,7 +284,6 @@ static unsigned char GetEastBorder(int row, int column)
 // ESI: row, EDI: column, the result is returned in CL.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732b09
-// FUNCTION: FE 0x20732b09
 static unsigned char GetWestBorder(int row, int column)
 {
     if (g_blockSeed.kind == SURFACE_BLENDED && (column - 1 < 0 || MatchesBlock(row, column - 1)))
@@ -303,7 +295,6 @@ static unsigned char GetWestBorder(int row, int column)
 // carry flag is set if it differs and EBX returns the cell.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732b25
-// FUNCTION: FE 0x20732b25
 static bool MatchesBlock(int row, int column)
 {
     const SurfaceSeed& seed = GetGridCell(row, column)->seed;
@@ -315,7 +306,6 @@ static bool MatchesBlock(int row, int column)
 // EBX: cell, ESI: row, EDI: column, the carry flag is set if the borders differ.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732b5b
-// FUNCTION: FE 0x20732b5b
 static bool MatchesRowBorders(const GridCell* cell, int row, int column)
 {
     return cell->seed.kind != SURFACE_BLENDED || GetVerticalBorders(row, column) == g_rowVerticalBorders;
@@ -323,7 +313,6 @@ static bool MatchesRowBorders(const GridCell* cell, int row, int column)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732b7a
-// FUNCTION: FE 0x20732b7a
 int WriteSurfaceCommand(SurfaceCommand* command)
 {
     command->origin = 0x5a;
@@ -388,7 +377,6 @@ int WriteSurfaceCommand(SurfaceCommand* command)
 // Texture scale for the latitude of the block. Also sets g_scaleBits.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732d78
-// FUNCTION: FE 0x20732d78
 static unsigned long ComputeGridScale()
 {
     int row = g_gridSouth + g_blockRow;

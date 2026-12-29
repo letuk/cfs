@@ -1,12 +1,12 @@
 #include "database/database.h"
 
-// GLOBAL: FE 0x20740a25
+// Retail: 0x20740a25
 unsigned short g_exclusionFlag;
 
-// GLOBAL: FE 0x20740a27
+// Retail: 0x20740a27
 MapPoint g_exclusionPoint;
 
-// GLOBAL: FE 0x20740a2f
+// Retail: 0x20740a2f
 BOUNDBOX g_exclusionBounds;
 
 // Reconstruction helper for the common tail at 0x207354b6. Retail starts
@@ -33,7 +33,6 @@ static bool ExcludedByEarlierArea(unsigned short flag, long latitude, unsigned l
 // AX flag, EDI point, carry set on exclusion.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207354a7
-// FUNCTION: FE 0x207354a7
 bool IsPointExcluded(unsigned short flag, const MapPoint* point)
 {
     return ExcludedByEarlierArea(flag, point->latitude, point->longitude);
@@ -42,7 +41,6 @@ bool IsPointExcluded(unsigned short flag, const MapPoint* point)
 // AX flag, EDI packed station, carry set on exclusion.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207354af
-// FUNCTION: FE 0x207354af
 bool IsStationExcluded(unsigned short flag, const StationPosition* station)
 {
     return ExcludedByEarlierArea(flag, station->latitude, station->longitude);
@@ -51,7 +49,6 @@ bool IsStationExcluded(unsigned short flag, const StationPosition* station)
 // BL type, carry set on exclusion.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073555b
-// FUNCTION: FE 0x2073555b
 bool IsObjectExcluded(unsigned char type)
 {
     const MapPoint* point = (const MapPoint*)g_record.data;

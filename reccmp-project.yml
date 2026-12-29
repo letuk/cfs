@@ -17,5 +17,7 @@ targets:
   FE:
     filename: FE.DLL
     source-root: src/modules/FE
+    data-sources:
+      - build/FE/assembler.csv
     hash:
       sha256: d57b19a48e5dc96b068684d193859e4a2fa6c87fde53a0074b8383d01fbd2689

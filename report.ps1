@@ -16,6 +16,12 @@ foreach ($name in $selected) {
     }
 }
 
+# reccmp reads annotations from C and C++ only.
+if (Test-Path -LiteralPath (Join-Path $build 'FE') -PathType Container) {
+    & "$reccmp/python.exe" (Join-Path $PSScriptRoot 'scripts/comparison/assembler_symbols.py') FE (Join-Path $PSScriptRoot 'src/modules/FE') (Join-Path $build 'FE/assembler.csv')
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+
 & "$reccmp/reccmp-project.exe" -C $PSScriptRoot detect --what original --search-path $original (Join-Path $original 'sim') (Join-Path $original 'modules')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 

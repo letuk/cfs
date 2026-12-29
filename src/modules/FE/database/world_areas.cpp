@@ -27,27 +27,27 @@ typedef char CheckWorldTables[offsetof(WorldTables, boosterOffset) == 0x0c && si
 
 enum { AREA_CAPACITY_STEP = 10 };
 
-// GLOBAL: FE 0x207401c1
+// Retail: 0x207401c1
 void* g_areaSearch;
-// GLOBAL: FE 0x207401c5
+// Retail: 0x207401c5
 FINDDATA g_areaSearchResult;
-// GLOBAL: FE 0x20740307
+// Retail: 0x20740307
 AFILE* g_worldFile;
-// GLOBAL: FE 0x2074030b
+// Retail: 0x2074030b
 WorldTables g_worldTables;
-// GLOBAL: FE 0x20740329
+// Retail: 0x20740329
 unsigned char g_areaActive;
-// GLOBAL: FE 0x2074033a
+// Retail: 0x2074033a
 char g_areaDirectory[260];
-// GLOBAL: FE 0x2074043e
+// Retail: 0x2074043e
 char g_splitDrive[256];
-// GLOBAL: FE 0x2074053e
+// Retail: 0x2074053e
 char g_splitDirectory[256];
-// GLOBAL: FE 0x2074063e
+// Retail: 0x2074063e
 char g_splitName[256];
-// GLOBAL: FE 0x2074093e
+// Retail: 0x2074093e
 FILETYPE g_splitType;
-// GLOBAL: FE 0x20740bb6
+// Retail: 0x20740bb6
 char g_areaFiles[900];
 
 static void FindAreaFiles();
@@ -56,7 +56,6 @@ static void RemoveAreaCharacter();
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207312fb
-// FUNCTION: FE 0x207312fb
 void CloseDatabaseFile()
 {
     if (g_databaseFile) {
@@ -67,7 +66,6 @@ void CloseDatabaseFile()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073133a
-// FUNCTION: FE 0x2073133a
 void ReleaseGrid()
 {
     if (g_grid) {
@@ -104,7 +102,6 @@ static void AddArea(bool active)
 // in CX.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731378
-// FUNCTION: FE 0x20731378
 static void LoadAreas(unsigned short position)
 {
     FS6API* api = ImportTable.api.link;
@@ -157,7 +154,6 @@ static void LoadAreas(unsigned short position)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073178d
-// FUNCTION: FE 0x2073178d
 static void FindAreaFiles()
 {
     FS6API* api = ImportTable.api.link;
@@ -171,7 +167,6 @@ static void FindAreaFiles()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073183a
-// FUNCTION: FE 0x2073183a
 void SeekWorldFile(short position)
 {
     ImportTable.api.link->file_position_set_abort(g_worldFile, position, POSITION_BEGINNING);
@@ -179,7 +174,6 @@ void SeekWorldFile(short position)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731879
-// FUNCTION: FE 0x20731879
 int ReadWorldByte()
 {
     unsigned char value;
@@ -191,7 +185,6 @@ int ReadWorldByte()
 // EDX holds the position, the result is returned in CX.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207318c2
-// FUNCTION: FE 0x207318c2
 static unsigned short ReadWorldWord(int position)
 {
     unsigned short value;
@@ -205,7 +198,6 @@ static unsigned short ReadWorldWord(int position)
 // which is 0 in the only call.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731932
-// FUNCTION: FE 0x20731932
 static void InsertAreaText(const char* text)
 {
     for (char* target = g_areaFiles; *text; ++text, ++target) {
@@ -223,7 +215,6 @@ static void InsertAreaText(const char* text)
 // Removes the first character of g_areaFiles. EDI holds the address.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731954
-// FUNCTION: FE 0x20731954
 static void RemoveAreaCharacter()
 {
     char* p = g_areaFiles;
@@ -237,7 +228,6 @@ static unsigned short ReadBoosterOffset();
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731974
-// FUNCTION: FE 0x20731974
 static void UpdateBoosters()
 {
     unsigned short position = ReadBoosterOffset();
@@ -266,7 +256,6 @@ static void OpenWorldFile()
 // Leaves the world file open. The offset is returned in CX.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207319eb
-// FUNCTION: FE 0x207319eb
 static unsigned short ReadBoosterOffset()
 {
     if (!g_worldFile)
@@ -276,7 +265,6 @@ static unsigned short ReadBoosterOffset()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731acc
-// FUNCTION: FE 0x20731acc
 static void LoadWorld()
 {
     FS6API* api = ImportTable.api.link;
@@ -302,7 +290,6 @@ static void LoadWorld()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731d04
-// FUNCTION: FE 0x20731d04
 void ReleaseAreas()
 {
     FS6API* api = ImportTable.api.link;
@@ -330,7 +317,6 @@ void ReleaseAreas()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731e17
-// FUNCTION: FE 0x20731e17
 void BeginSearch()
 {
     GLOBAL* state = ImportTable.global.state;
@@ -348,7 +334,6 @@ void BeginSearch()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731e79
-// FUNCTION: FE 0x20731e79
 void OpenSceneryFile()
 {
     FS6API* api = ImportTable.api.link;

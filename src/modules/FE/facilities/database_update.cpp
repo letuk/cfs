@@ -3,7 +3,6 @@
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207355eb
-// FUNCTION: FE 0x207355eb
 void UpdateDatabase()
 {
     EnterCriticalSection(&g_databaseLock);

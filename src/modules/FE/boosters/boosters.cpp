@@ -5,42 +5,42 @@ enum { BOOSTERS_ADDED = 5 };
 // Result of UtilityLinkage::message for the retry button.
 enum { MESSAGE_RETRY = 0x10 };
 
-// GLOBAL: FE 0x20741880
+// Retail: 0x20741880
 BoosterEntry* g_boosters;
 // Size of the list in bytes.
-// GLOBAL: FE 0x20741884
+// Retail: 0x20741884
 int g_boostersSize;
-// GLOBAL: FE 0x20741888
+// Retail: 0x20741888
 BoosterEntry* g_currentBooster;
-// GLOBAL: FE 0x2074188c
+// Retail: 0x2074188c
 int g_boosterIndex;
 // -1 while the list is loading.
-// GLOBAL: FE 0x20741890
+// Retail: 0x20741890
 int g_boosterCount = -1;
-// GLOBAL: FE 0x20741894
+// Retail: 0x20741894
 char g_boosterCachePath[256];
-// GLOBAL: FE 0x20741994
+// Retail: 0x20741994
 char g_boosterInfoPath[256];
-// GLOBAL: FE 0x20741a94
+// Retail: 0x20741a94
 char g_shortSourcePath[256];
-// GLOBAL: FE 0x20741b94
+// Retail: 0x20741b94
 AFILE* g_boosterInfoFile;
-// GLOBAL: FE 0x20741b98
+// Retail: 0x20741b98
 char g_boosterInfoName[8] = "bstinfo";
-// GLOBAL: FE 0x20741ba0
+// Retail: 0x20741ba0
 char g_boosterName[8] = "booster";
-// GLOBAL: FE 0x20741ba8
+// Retail: 0x20741ba8
 MapPoint g_boosterPosition;
-// GLOBAL: FE 0x20741bb0
+// Retail: 0x20741bb0
 unsigned long g_boosterTitleOffset;
-// GLOBAL: FE 0x20741bb4
+// Retail: 0x20741bb4
 char g_boosterTitle[60];
-// GLOBAL: FE 0x20741bf0
+// Retail: 0x20741bf0
 unsigned char g_boosterInfoByte;
-// GLOBAL: FE 0x20741bf1
+// Retail: 0x20741bf1
 unsigned long g_boosterBytesRead;
 // Set while the message about a missing cache directory is shown.
-// GLOBAL: FE 0x20741bf5
+// Retail: 0x20741bf5
 unsigned char g_boosterMessageShown;
 
 static BoosterEntry* NextBooster();
@@ -88,7 +88,6 @@ static bool FindBoosterSource(BoosterEntry* booster)
 // Starts and stops the boosters for the position of the aircraft once per second.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20736070
-// FUNCTION: FE 0x20736070
 void HandleBoosterTimer(unsigned value, unsigned data)
 {
     const GLOBAL* state = ImportTable.global.state;
@@ -128,7 +127,6 @@ void HandleBoosterTimer(unsigned value, unsigned data)
 // No caller is known.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20736434
-// FUNCTION: FE 0x20736434
 void StopBoosters()
 {
     int remaining = g_boosterCount;
@@ -149,7 +147,6 @@ static void ReadBoosters();
 // Reads the booster list at a position of the opened world file.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20736462
-// FUNCTION: FE 0x20736462
 BoosterEntry* LoadBoosters(short position)
 {
     const int size = BOOSTERS_ADDED * sizeof(BoosterEntry);
@@ -168,7 +165,6 @@ BoosterEntry* LoadBoosters(short position)
 // boosters.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207364e0
-// FUNCTION: FE 0x207364e0
 void ReloadBoosters(short position)
 {
     BoosterEntry* booster;
@@ -201,7 +197,6 @@ static void ReadBoosterPath(char* path, char* copy)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20736550
-// FUNCTION: FE 0x20736550
 static void ReadBoosters()
 {
     FS6API* api = ImportTable.api.link;
@@ -252,7 +247,6 @@ static void ReadBoosters()
 // The entry is returned in ESI, the carry flag is set at the end of the list.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073675b
-// FUNCTION: FE 0x2073675b
 static BoosterEntry* NextBooster()
 {
     if ((unsigned)++g_boosterIndex >= (unsigned)g_boosterCount)
@@ -263,7 +257,6 @@ static BoosterEntry* NextBooster()
 // The entry is returned in ESI.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073676e
-// FUNCTION: FE 0x2073676e
 static BoosterEntry* GetCurrentBooster()
 {
     g_currentBooster = &g_boosters[g_boosterIndex];
@@ -273,7 +266,6 @@ static BoosterEntry* GetCurrentBooster()
 // ESI holds the entry.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073678a
-// FUNCTION: FE 0x2073678a
 static void StopBooster(BoosterEntry* booster)
 {
     if (booster->started) {
@@ -284,7 +276,6 @@ static void StopBooster(BoosterEntry* booster)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207367ba
-// FUNCTION: FE 0x207367ba
 static unsigned short ReadWorldShort()
 {
     int low = ReadWorldByte();
@@ -294,7 +285,6 @@ static unsigned short ReadWorldShort()
 // CL holds the last character.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207367cd
-// FUNCTION: FE 0x207367cd
 static void SkipWorldText(unsigned char end)
 {
     while ((unsigned char)ReadWorldByte() != end)
@@ -303,7 +293,6 @@ static void SkipWorldText(unsigned char end)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207367d9
-// FUNCTION: FE 0x207367d9
 static unsigned char ReadBoosterInfoByte()
 {
     ImportTable.api.link->file_read(g_boosterInfoFile, &g_boosterInfoByte, 1, &g_boosterBytesRead);

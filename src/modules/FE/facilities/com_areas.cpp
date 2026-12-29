@@ -16,7 +16,7 @@ struct ComArea {
 typedef char CheckComArea[sizeof(ComArea) == 0x0b ? 1 : -1];
 
 // Record type NextComArea searches for.
-// GLOBAL: FE 0x20740a41
+// Retail: 0x20740a41
 unsigned char g_comAreaType;
 
 static void ReadComArea(void* buffer, int size);
@@ -27,7 +27,6 @@ static bool ComAreaInScanBounds();
 // ECX holds the size.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20735e09
-// FUNCTION: FE 0x20735e09
 static void ReadComArea(void* buffer, int size)
 {
     g_recordOffset += sizeof(ComArea);
@@ -36,7 +35,6 @@ static void ReadComArea(void* buffer, int size)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20735e4b
-// FUNCTION: FE 0x20735e4b
 static void SkipComArea()
 {
     g_recordPosition += ((const ComArea&)g_record).size + (int)sizeof(ComArea);
@@ -45,7 +43,6 @@ static void SkipComArea()
 // Retail returns the negated result in the carry flag.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20735e5c
-// FUNCTION: FE 0x20735e5c
 static bool ComAreaInScanBounds()
 {
     const ComArea& area = (const ComArea&)g_record;
@@ -66,7 +63,6 @@ static bool ComAreaInScanBounds()
 //
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20735eac
-// FUNCTION: FE 0x20735eac
 int NextComArea(unsigned short mode, void* buffer, unsigned capacity, unsigned* required)
 {
     const ComArea& area = (const ComArea&)g_record;

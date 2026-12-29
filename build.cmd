@@ -9,6 +9,7 @@ call scripts\build\environment.cmd || exit /b 1
 if /i "%~1"=="SIM1" goto sim
 if /i "%~1"=="MAIN" goto main
 if /i "%~1"=="FE" goto fe
+if /i "%~1"=="FE_reference" goto reference
 if /i "%~1"=="COMBATFS" goto exe
 if not "%~1"=="" if /i not "%~1"=="rebuild" goto usage
 :exe
@@ -22,6 +23,8 @@ call :module MAIN MAIN.DLL || exit /b 1
 if /i "%~1"=="MAIN" exit /b 0
 :fe
 call :module FE FE.DLL || exit /b 1
+:reference
+call :module FE_reference FE.DLL || exit /b 1
 exit /b 0
 
 :module
@@ -47,5 +50,5 @@ where pwsh.exe >nul 2>nul && set "shell=pwsh.exe"
 exit /b %errorlevel%
 
 :usage
-echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|FE^|clean^|rebuild] 1>&2
+echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|FE^|FE_reference^|clean^|rebuild] 1>&2
 exit /b 1

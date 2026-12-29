@@ -18,20 +18,19 @@ struct NdbResult {
 };
 #pragma pack(pop)
 
-// GLOBAL: FE 0x2074096e
+// Retail: 0x2074096e
 unsigned short g_stationFrequency;
-// GLOBAL: FE 0x20740970
+// Retail: 0x20740970
 unsigned char g_ndbExtension;
-// GLOBAL: FE 0x207409c8
+// Retail: 0x207409c8
 StationPosition g_stationPosition;
-// GLOBAL: FE 0x207409e0
+// Retail: 0x207409e0
 NdbResult g_ndbResult;
 
 void ConsiderNdbStation();
 
 // Retail is hand-written assembly. Only the signal is cleared on a miss.
 // Original: FE.DLL 0x20734250
-// FUNCTION: FE 0x20734250
 int FindNdbStation(unsigned short frequency, unsigned char extension, const LATLONALT* position, void* record)
 {
     EnterCriticalSection(&g_databaseLock);
@@ -52,7 +51,8 @@ int FindNdbStation(unsigned short frequency, unsigned char extension, const LATL
     }
     int result = 0;
     if (status == EndOfSearch) {
-        memcpy(record, &g_ndbResult, sizeof(g_ndbResult));
+        // The last two characters of the name do not reach the caller.
+        memcpy(record, &g_ndbResult, sizeof(g_ndbResult) - 2);
         result = g_ndbResult.signal;
     }
     LeaveCriticalSection(&g_databaseLock);
@@ -61,7 +61,6 @@ int FindNdbStation(unsigned short frequency, unsigned char extension, const LATL
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20734401
-// FUNCTION: FE 0x20734401
 void ConsiderNdbStation()
 {
     const NdbRecord& station = (const NdbRecord&)g_record;
@@ -77,7 +76,6 @@ void ConsiderNdbStation()
 // Retail is hand-written assembly. ESI points at the source, BL holds the
 // range and ESI returns the packed position without LATLONALT padding.
 // Original: FE.DLL 0x20734456
-// FUNCTION: FE 0x20734456
 StationPosition* DecodeStationPosition(const void* source, unsigned char range)
 {
     LATLONALT position;

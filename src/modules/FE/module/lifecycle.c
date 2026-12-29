@@ -10,18 +10,17 @@ enum { CHAIN_1_HZ = 3 };
 enum { UPDATE_EVERYTHING = 0x32 };
 
 // Name of the world file as it is stored in the configuration.
-// GLOBAL: FE 0x20741754
+// Retail: 0x20741754
 static char s_worldFile[256];
-// GLOBAL: FE 0x20741854
+// Retail: 0x20741854
 static char s_preferencesSection[] = "PREFS";
-// GLOBAL: FE 0x2074185a
+// Retail: 0x2074185a
 static char s_worldFileKey[] = "VIS_FILE";
-// GLOBAL: FE 0x20741863
+// Retail: 0x20741863
 static char s_worldFileSwitch[] = "VIS";
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20731020
-// FUNCTION: FE 0x20731020
 void ModuleInit(void)
 {
     GLOBAL* state = ImportTable.global.state;
@@ -46,7 +45,6 @@ void ModuleInit(void)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207311f3
-// FUNCTION: FE 0x207311f3
 void ModuleDeinit(void)
 {
     GLOBAL* state = ImportTable.global.state;

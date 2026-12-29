@@ -2,38 +2,17 @@ TARGET=FE
 IMAGE=FE.DLL
 SOURCE=..\..\src\modules\FE
 LINK_OPT=/opt:ref
-# StopBoosters is unreferenced assembler in retail and has to be requested.
-LDFLAGS=/dll /entry:DllMain@12 /base:0x20730000 /include:?StopBoosters@@YGXXZ
+LDFLAGS=/dll /entry:DllMain@12 /base:0x20730000
 LIBS=fe.res msvcrt.lib kernel32.lib
 LIB_DEPS=fe.res
 
-# Objects follow the retail address order of the subsystems.
+# Objects follow the retail address order. Three of them are assembler.
 OBJECTS= \
     linkage.obj \
     entry.obj \
-    lifecycle.obj \
-    world_areas.obj \
-    surface_grid.obj \
-    scenery_records.obj \
-    surface_seeds.obj \
-    surface_blocks.obj \
-    bounds.obj \
-    distances.obj \
-    grid_cells.obj \
-    scenery_files.obj \
-    scenery_scan.obj \
-    ndb_search.obj \
-    com_search.obj \
-    record_search.obj \
-    vor_search.obj \
-    magnetic_variation.obj \
-    exclusions.obj \
-    database_update.obj \
-    facility_groups.obj \
-    library_objects.obj \
-    com_areas.obj \
-    boosters.obj \
-    texture_decompression.obj \
+    scenery_database.obj \
+    booster_cache.obj \
+    texture_strings.obj \
     library_dialog.obj \
     layer_dialog.obj \
     area_dialog.obj \
@@ -44,8 +23,7 @@ OBJECTS= \
     world_file.obj \
     name_index.obj \
     facility_query.obj \
-    texture_file.obj \
-    database_state.obj
+    texture_file.obj
 
 !include ..\..\scripts\build\common.mak
 

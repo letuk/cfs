@@ -18,7 +18,6 @@ struct DynamicHeader {
 
 // Retail is hand-written assembly. EAX is left over from CloseDatabaseFile.
 // Original: FE.DLL 0x2073474d
-// FUNCTION: FE 0x2073474d
 void ResetSearches(unsigned short recordsOnly)
 {
     EnterCriticalSection(&g_databaseLock);
@@ -48,7 +47,6 @@ static bool DynamicRecordInBounds(const DynamicHeader& header)
 // Retail is hand-written assembly. Modes 2 and 3 change the world set
 // filter without disturbing the current iterator or either output.
 // Original: FE.DLL 0x207347c9
-// FUNCTION: FE 0x207347c9
 int NextSceneryRecord(unsigned short next, void** record, int* size)
 {
     EnterCriticalSection(&g_databaseLock);

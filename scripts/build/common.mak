@@ -1,6 +1,7 @@
 # Invoked from build\<target>. Private includes are scoped to this module.
 BUILD=..\..\scripts\build
 CFLAGS=/nologo /W3 /Gz /O2 /Ob1 /MD /Z7 $(MODULE_FLAGS) /I..\..\include /I$(SOURCE) /c
+AFLAGS=/nologo /c /coff /Cx /Zd /W2
 !IFNDEF LINK_OPT
 LINK_OPT=/opt:noref
 !ENDIF

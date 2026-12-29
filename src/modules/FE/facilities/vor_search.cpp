@@ -59,19 +59,19 @@ typedef char CheckVorRecords[sizeof(DmeRecord) == 0x11 && sizeof(VorRecord) == 0
 enum { VOR_RECORD_SIZE = offsetof(VorRecord, glideSlope), ILS_RECORD_SIZE = sizeof(VorRecord) };
 
 // Radians to angle units of the localizer direction.
-// GLOBAL: FE 0x2074012c
+// Retail: 0x2074012c
 double g_angleScale = 10428.041002255064;
 // Size of an entry in the frequency index: a record type and an offset.
-// GLOBAL: FE 0x20740134
+// Retail: 0x20740134
 unsigned char g_frequencyEntrySize = 5;
-// GLOBAL: FE 0x20740971
+// Retail: 0x20740971
 unsigned char g_frequencyIndex;
-// GLOBAL: FE 0x20740972
+// Retail: 0x20740972
 VorResult g_vorResult;
 // DME flags and position of the current record.
-// GLOBAL: FE 0x207409be
+// Retail: 0x207409be
 unsigned char g_dmeData[10];
-// GLOBAL: FE 0x20740a5f
+// Retail: 0x20740a5f
 int g_frequencyEntryPosition;
 
 static void ConsiderVorStation();
@@ -126,7 +126,6 @@ static void ReadVorBand()
 // none is in range.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20734a3e
-// FUNCTION: FE 0x20734a3e
 int FindVorStation(unsigned short frequency, const LATLONALT* position, void* record)
 {
     BOUNDBOX& bounds = ImportTable.global.state->far_scan_bound;
@@ -180,7 +179,6 @@ static bool BelowRangeLine(int h0, int slope, int d0)
 // AX holds the signal.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20734c7f
-// FUNCTION: FE 0x20734c7f
 static unsigned short LimitVorRange(unsigned short signal, unsigned short range)
 {
     const int height = g_vorOffset.height;
@@ -226,7 +224,6 @@ static unsigned short LimitVorRange(unsigned short signal, unsigned short range)
 // signal.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20734f3b
-// FUNCTION: FE 0x20734f3b
 static int LimitLocalizer(int signal)
 {
     const int distance = g_stationOffset.distance;
@@ -316,7 +313,6 @@ static void StoreVorResult(unsigned short signal)
 // the record.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20734fb9
-// FUNCTION: FE 0x20734fb9
 static void ConsiderVorStation()
 {
     const VorRecord& station = (const VorRecord&)g_record;
@@ -352,7 +348,6 @@ static void ConsiderVorStation()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207351d6
-// FUNCTION: FE 0x207351d6
 static void ReadDmeData()
 {
     const VorRecord& station = (const VorRecord&)g_record;
@@ -369,7 +364,6 @@ static void ReadDmeData()
 // BCD without the hundreds of megahertz. BX holds it, AX returns the index.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073521c
-// FUNCTION: FE 0x2073521c
 static unsigned char GetFrequencyIndex(unsigned short frequency)
 {
     const unsigned short value = (unsigned short)((frequency >> 12) * 1000 + (frequency >> 8 & 0xf) * 100 +

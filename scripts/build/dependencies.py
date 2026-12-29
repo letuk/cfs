@@ -8,12 +8,15 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 SDK = ROOT / "include"
 INCLUDE = re.compile(r'^\s*#\s*include\s*(?:"([^"]+)"|<(fs6/[^>]+)>)', re.M)
+ASSEMBLER_INCLUDE = re.compile(r"^\s*INCLUDE\s+(\S+)()", re.M | re.I)
+ASSEMBLER = (".asm", ".inc")
 
 
 @cache
 def includes(path):
     result = []
-    for local, public in INCLUDE.findall(path.read_text(encoding="utf-8")):
+    pattern = ASSEMBLER_INCLUDE if path.suffix in ASSEMBLER else INCLUDE
+    for local, public in pattern.findall(path.read_text(encoding="utf-8")):
         if public:
             header = SDK / public
         else:
@@ -89,7 +92,7 @@ if __name__ == "__main__":
     common = re.search(r"^COMMON_UNITS=(.+)$", manifest, re.M)
     common_units = common[1].split() if common else []
     for path in source.rglob("*"):
-        if path.suffix in (".c", ".cpp") and path.stem in objects + common_units:
+        if path.suffix in (".c", ".cpp", ".asm") and path.stem in objects + common_units:
             if path.stem in units:
                 raise ValueError(f"Duplicate object name: {path} and {units[path.stem]}")
             units[path.stem] = path
@@ -108,5 +111,8 @@ if __name__ == "__main__":
         deps.extend("$(BUILD)\\" + filename for filename in
                     (makefile.name, "common.mak", "environment.cmd", "dependencies.py"))
         rules.append(f"{compilation.stem}.obj: " + " \\\n    ".join(deps))
-        rules.append(f"\tcl $(CFLAGS) /Fo$@ {os.path.relpath(compilation)}")
+        if unit.suffix == ".asm":
+            rules.append(f"\tml $(AFLAGS) /I{os.path.relpath(unit.parent)} /Fo$@ {os.path.relpath(unit)}")
+        else:
+            rules.append(f"\tcl $(CFLAGS) /Fo$@ {os.path.relpath(compilation)}")
     Path("dependencies.mak").write_text("\n".join(rules) + "\n")

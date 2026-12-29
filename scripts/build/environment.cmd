@@ -11,7 +11,11 @@ if not exist "%vc%\MFC\LIB\MFCS42.LIB" goto missing
 if not exist "%vc%\MFC\LIB\MFC42.LIB" goto missing
 if not exist "%vc%\MFC\INCLUDE\AFXWIN.H" goto missing
 
-set "PATH=%vc%\BIN;%pdbtools%;%vc%\REDIST;%SystemRoot%\System32;%SystemRoot%"
+set "masm=%~dp0..\..\tools\masm"
+if not exist "%masm%\ML.EXE" goto missing_masm
+if not exist "%masm%\ML.ERR" goto missing_masm
+
+set "PATH=%vc%\BIN;%masm%;%pdbtools%;%vc%\REDIST;%SystemRoot%\System32;%SystemRoot%"
 set "INCLUDE=%vc%\INCLUDE;%vc%\MFC\INCLUDE"
 set "LIB=%vc%\LIB;%vc%\MFC\LIB"
 set "CL="
@@ -20,6 +24,10 @@ set "LINK="
 
 if not exist "%vc%\BIN\NMAKE.EXE" goto missing
 exit /b 0
+
+:missing_masm
+echo MASM 6.11 is missing. See docs/toolchain.md. 1>&2
+exit /b 1
 
 :missing
 echo Visual C++ 5.0 is missing. See docs/toolchain.md. 1>&2

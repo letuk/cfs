@@ -1,13 +1,12 @@
 #include "database/database.h"
 
 // Meters per unit of a station range.
-// GLOBAL: FE 0x20740135
+// Retail: 0x20740135
 unsigned short g_rangeUnit = 0x800;
 
 // ESI holds the station.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20732fa1
-// FUNCTION: FE 0x20732fa1
 int GetStationSignal(const StationPosition* station, unsigned short exclusionFlag, bool vor)
 {
     const LATLONALT* position = g_searchPosition;
@@ -46,7 +45,6 @@ int GetStationSignal(const StationPosition* station, unsigned short exclusionFla
 // returned in AL.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x207330f3
-// FUNCTION: FE 0x207330f3
 unsigned char GetObjectDistance()
 {
     const BOUNDBOX& bounds = ImportTable.global.state->far_scan_bound;

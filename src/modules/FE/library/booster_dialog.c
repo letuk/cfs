@@ -24,7 +24,7 @@ static BoosterDialog g_boosterDialog = {
 // GLOBAL: FE 0x20743170
 RecordTable g_boosterRows = {0, 0, 32, sizeof(BoosterRow)};
 // GLOBAL: FE 0x20744860
-static LibraryBooster g_record;
+static LibraryBooster g_boosterRecord;
 // GLOBAL: FE 0x20744c70
 static BoosterRow g_row;
 // GLOBAL: FE 0x20744cf0
@@ -35,10 +35,10 @@ static DialogField g_boosterFields[] = {
     {DIALOG_EDIT, offsetof(BoosterRow, sourcePath), DIALOG_CALLBACK, BoosterSourcePathField, 0},
     {DIALOG_EDIT, offsetof(BoosterRow, title), DIALOG_CALLBACK, BoosterTitleField, 0},
     {DIALOG_EDIT, offsetof(BoosterRow, description), DIALOG_CALLBACK, BoosterDescriptionField, 0},
-    {DIALOG_FLAG, offsetof(BoosterRow, option), DIALOG_CHOICE_CHAR, &g_record.unknown200, 0},
-    {DIALOG_VALUE, offsetof(BoosterRow, sizeError), DIALOG_VALUE_SHORT, &g_record.cacheSize, 0},
-    {DIALOG_INT, offsetof(BoosterRow, recommended), DIALOG_VALUE_SHORT, &g_record.recommendedSize, 0},
-    {DIALOG_CHOICE, offsetof(BoosterRow, flushPolicy), DIALOG_CHOICE_CHAR, &g_record.flushPolicy, 0}
+    {DIALOG_FLAG, offsetof(BoosterRow, option), DIALOG_CHOICE_CHAR, &g_boosterRecord.unknown200, 0},
+    {DIALOG_VALUE, offsetof(BoosterRow, sizeError), DIALOG_VALUE_SHORT, &g_boosterRecord.cacheSize, 0},
+    {DIALOG_INT, offsetof(BoosterRow, recommended), DIALOG_VALUE_SHORT, &g_boosterRecord.recommendedSize, 0},
+    {DIALOG_CHOICE, offsetof(BoosterRow, flushPolicy), DIALOG_CHOICE_CHAR, &g_boosterRecord.flushPolicy, 0}
 };
 
 // Original: FE.DLL 0x20738be0
@@ -102,7 +102,7 @@ static int LoadBoosterRows(void)
     ImportTable.api.link->table_delete_all(&g_boosterRows);
     for (; i < count; ++i, ++record) {
         BoosterRow* row;
-        if (ImportTable.api.link->memory_copy(&g_record, record, sizeof(g_record)))
+        if (ImportTable.api.link->memory_copy(&g_boosterRecord, record, sizeof(g_boosterRecord)))
             return -1;
         if (ImportTable.api.link->memory_alloc(5, 261, (void**)&g_row.sourcePath.text, 1))
             return -1;
@@ -135,7 +135,7 @@ static int SaveBoosterRows(void)
             return -1;
         ImportTable.utilities.link->readDialogFields(g_boosterFields, 8, &g_row, 0);
         record = ImportTable.api.link->table_create_entry(g_boosterTable);
-        if (ImportTable.api.link->memory_copy(record, &g_record, sizeof(g_record)))
+        if (ImportTable.api.link->memory_copy(record, &g_boosterRecord, sizeof(g_boosterRecord)))
             return -1;
     }
     return 0;
@@ -146,7 +146,7 @@ static int SaveBoosterRows(void)
 static int BoosterTitleField(void* control, void* dialog, int action)
 {
     if (action == DIALOG_FIELD_SHOW) {
-        ImportTable.api.link->string_copy(g_row.title.text, g_record.title);
+        ImportTable.api.link->string_copy(g_row.title.text, g_boosterRecord.title);
         g_row.title.size = 256;
     }
     return 0;
@@ -157,7 +157,7 @@ static int BoosterTitleField(void* control, void* dialog, int action)
 static int BoosterDescriptionField(void* control, void* dialog, int action)
 {
     if (action == DIALOG_FIELD_SHOW) {
-        ImportTable.api.link->string_copy(g_row.description.text, g_record.description);
+        ImportTable.api.link->string_copy(g_row.description.text, g_boosterRecord.description);
         g_row.description.size = 256;
     }
     return 0;
@@ -169,11 +169,11 @@ static int BoosterCachePathField(void* control, void* dialog, int action)
 {
     switch (action) {
     case DIALOG_FIELD_SHOW:
-        ImportTable.api.link->string_copy(g_row.cachePath.text, g_record.cachePath);
+        ImportTable.api.link->string_copy(g_row.cachePath.text, g_boosterRecord.cachePath);
         g_row.cachePath.size = 260;
         break;
     case DIALOG_FIELD_STORE:
-        ImportTable.api.link->string_copy(g_record.cachePath, g_row.cachePath.text);
+        ImportTable.api.link->string_copy(g_boosterRecord.cachePath, g_row.cachePath.text);
         break;
     }
     return 0;
@@ -185,11 +185,11 @@ static int BoosterSourcePathField(void* control, void* dialog, int action)
 {
     switch (action) {
     case DIALOG_FIELD_SHOW:
-        ImportTable.api.link->string_copy(g_row.sourcePath.text, g_record.sourcePath);
+        ImportTable.api.link->string_copy(g_row.sourcePath.text, g_boosterRecord.sourcePath);
         g_row.sourcePath.size = 260;
         break;
     case DIALOG_FIELD_STORE:
-        ImportTable.api.link->string_copy(g_record.sourcePath, g_row.sourcePath.text);
+        ImportTable.api.link->string_copy(g_boosterRecord.sourcePath, g_row.sourcePath.text);
         break;
     }
     return 0;

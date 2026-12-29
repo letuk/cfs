@@ -2,6 +2,9 @@
 #include "database/database.h"
 #include "module/functions.h"
 
+// GLOBAL: FE 0x20745d00
+char g_textureDirectory[256];
+
 // Reads the texture files of the scenery: bitmaps, the headerless 256 x 256
 // textures of older versions (*.R8), palettes and haze tables.
 

@@ -42,9 +42,9 @@ struct ScanObject {
 #pragma pack(pop)
 
 // File offset within SceneryFile of the current seed section.
-// GLOBAL: FE 0x20740a69
+// Retail: 0x20740a69
 int g_seedSectionMember;
-// GLOBAL: FE 0x20740a6d
+// Retail: 0x20740a6d
 int g_seedLevel;
 
 // Returns to the file of the scan if a search has used the file list or if the file
@@ -52,7 +52,6 @@ int g_seedLevel;
 // the next file.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20733c58
-// FUNCTION: FE 0x20733c58
 static int ResumeScan()
 {
     if (g_scanInterrupted) {
@@ -71,7 +70,6 @@ static int ResumeScan()
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20733caa
-// FUNCTION: FE 0x20733caa
 bool SkipLatitudeBand()
 {
     const BOUNDBOX& bounds = ImportTable.global.state->far_scan_bound;
@@ -86,7 +84,6 @@ bool SkipLatitudeBand()
 // EAX holds the offset.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20734731
-// FUNCTION: FE 0x20734731
 static void SetScanSection(int offset)
 {
     g_sectionOffset = offset;
@@ -96,7 +93,6 @@ static void SetScanSection(int offset)
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20734741
-// FUNCTION: FE 0x20734741
 static void SkipObject()
 {
     int header;
@@ -361,7 +357,6 @@ static ScanStep RunScanStep(void* buffer, int size, int* used, char** path, int*
 // stack in retail, so that EBX, ESI and EDI return shifted by one register.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20733ce5
-// FUNCTION: FE 0x20733ce5
 int ReadScenery(void* buffer, int size, int* used, char** path)
 {
     int result;

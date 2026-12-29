@@ -7,20 +7,19 @@ struct VariationHeader {
     int priority;
 };
 
-// GLOBAL: FE 0x20740137
+// Retail: 0x20740137
 unsigned short g_latitudeDivisor = 0x989d;
 
-// GLOBAL: FE 0x20740a15
+// Retail: 0x20740a15
 int g_variationPriority;
 
-// GLOBAL: FE 0x20740a19
+// Retail: 0x20740a19
 short g_variation;
 
 static unsigned ReadVariationSample();
 
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x20735269
-// FUNCTION: FE 0x20735269
 int GetMagneticVariation(const LATLONALT* position)
 {
     EnterCriticalSection(&g_databaseLock);
@@ -53,7 +52,6 @@ int GetMagneticVariation(const LATLONALT* position)
 // filter of COMBATFS.EXE then continues with the largest quotient. The sample replaces the column count in the record buffer.
 // Retail is hand-written assembly.
 // Original: FE.DLL 0x2073538b
-// FUNCTION: FE 0x2073538b
 static unsigned ReadVariationSample()
 {
     VariationHeader* header = (VariationHeader*)&g_record;

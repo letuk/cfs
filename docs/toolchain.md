@@ -256,6 +256,25 @@ object outside the archive displaced `__defaultmatherr` and the following
 uninitialized data by eight bytes. The SDK and VC5 libraries remain unchanged.
 SIM1 uses its original libraries and linker settings.
 
+## Assembler
+
+FE.DLL contains [hand-written assembler](modules/FE.md#assembler-part). It is built
+with MASM 6.11 and `/coff /Cx /Zd`. The VC5 linker accepts its objects. It also accepts
+those of MASM 8.00, but reports LNK1000 for objects of MASM 10 and 14.
+
+The build expects `ML.EXE` and `ML.ERR` in the ignored `tools/masm` directory. With the
+contents of the MASM 6.11 disks in `../_tools/masm611`, unpack them without running
+the setup program:
+
+```powershell
+New-Item -ItemType Directory -Force tools/masm
+.venv/Scripts/python scripts/build/unpack_kwaj.py '../_tools/masm611/DISK1/BIN/ML.EX$' tools/masm/ML.EXE
+.venv/Scripts/python scripts/build/unpack_kwaj.py '../_tools/masm611/DISK1/BIN/ML.ER$' tools/masm/ML.ERR
+```
+
+`ML.EXE` has 388,608 bytes and the SHA-256
+`94595b9ccc09dbcaf6b877aa11a35576f78de2ab0eb39546abfde430b79dce2f`.
+
 ## Local setup
 
 From the project directory, create the virtual environment and install the
