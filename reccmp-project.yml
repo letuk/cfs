@@ -55,6 +55,11 @@ targets:
     source-root: src/modules/WINMSG
     hash:
       sha256: e77802b8d70ca159d952a20bb09806b581517536ed0d56b36c5433e26479e585
+  ACONTAIN:
+    filename: ACONTAIN.DLL
+    source-root: src/modules/ACONTAIN
+    hash:
+      sha256: a4c080b55b4c3188645ec3d1b3b399f8b7610988b3c6abbd604d53c7220e1549
   BF109E:
     filename: BF109e.gau
     source-root: src/gauges

@@ -131,17 +131,7 @@ OBJECTS= \
     app_window_input.obj
 
 !include ..\..\scripts\build\common.mak
-
-$(LINKER): $(VCROOT)\BIN\LINK.EXE
-    if not exist linker mkdir linker
-    copy /y $** $@
-
-linker\MSVCRT.DLL: $(VCROOT)\REDIST\MSVCRT.DLL
-    if not exist linker mkdir linker
-    copy /y $** $@
-
-linker\LINK.EXE.local: $(LINKER)
-    type nul > $@
+!include ..\..\scripts\build\linker.mak
 
 # Keep the VC5 thunk sort and the verified hint/name order independent.
 NAME_ORDER=$(BUILD)\COMBATFS.names.toml

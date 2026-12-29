@@ -17,6 +17,7 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/modules/BOOSTER](../src/modules/BOOSTER) | Hard disk cache for the scenery files of a CD-ROM |
 | [src/modules/CHAIN](../src/modules/CHAIN) | Event chains and asynchronous calls. C and C++ source |
 | [src/modules/WINMSG](../src/modules/WINMSG) | Window with text messages. C source |
+| [src/modules/ACONTAIN](../src/modules/ACONTAIN) | Installed aircraft, their visual models and the preview in dialogs. C source |
 | [src/gauges/BF109e](../src/gauges/BF109e) | Instruments of the Bf 109 E panel |
 | [src/gauges/FW190a](../src/gauges/FW190a) | Instruments of the Fw 190 A panel |
 | [src/gauges/P47d](../src/gauges/P47d) | Instruments of the P-47 D panel |
