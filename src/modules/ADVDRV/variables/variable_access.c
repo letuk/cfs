@@ -1,5 +1,5 @@
 #include <math.h>
-#include <stdio.h> // Not used. The number of declarations affects the order of additions in retail.
+#include <stdio.h> // Not used, see module/system_headers.h.
 #include <fs6/navigation.h>
 #include "variables/variable_access.h"
 #include "adventure/program.h"
@@ -9,6 +9,7 @@
 #include "positions/coordinates.h"
 #include "sound/sound.h"
 #include "variables/variables.h"
+#include "module/system_headers.h"
 
 #define DEGREES_PER_SHORT (360.0 / 65536.0)
 #define DEGREES_PER_UNIT (360.0 / 4294967296.0)

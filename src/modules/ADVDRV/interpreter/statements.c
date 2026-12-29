@@ -9,6 +9,7 @@
 #include "sound/sound.h"
 #include "triggers/triggers.h"
 #include "weather/weather.h"
+#include "module/system_headers.h"
 
 #define IDS_CONSOLE_TITLE 0x2330
 #define IDS_PILOT_DIRECTORY 0x9002

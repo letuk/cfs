@@ -70,19 +70,17 @@ sorted by altitude and moves the others when it inserts or removes one.
 
 ## Current comparison
 
-The report of 2026-12-29 covers 302 functions, 298 of them with 100%. These four differ in the code,
+The report of 2026-12-29 covers 302 functions, 300 of them with 100%. These two differ in the code,
 but not in their effect:
 
 | Function | Match | Difference |
 | --- | --- | --- |
-| `NextStatement` (0x20612340) | 94% | Order of the operands of an addition |
-| `GetRadioFrequency` (0x20614300) | 98% | Order of the additions |
 | `GetAdfBearing` (0x20614890) | 50% | Order of the integer operations |
 | `WalkProgram` (0x20618750) | 65% | Retail pushes the argument before it loads the function |
 
 The build also links the objects without the debug directory into `build/tests/ADVDRV`. In this image
-all functions and variables are at the retail addresses, and the 298 functions have the retail bytes.
-The sections `.data` and `.idata` are identical. In the whole file 44940 of 45056 bytes are equal.
+all functions and variables are at the retail addresses, and the 300 functions have the retail bytes.
+The sections `.data` and `.idata` are identical. In the whole file 44961 of 45056 bytes are equal.
 
 ```powershell
 .venv/Scripts/python scripts/comparison/compare_bytes.py "original/Combat Flight Simulator/modules/ADVDRV.DLL" build/tests/ADVDRV/ADVDRV.DLL build/reports/ADVDRV.json --symbols-from build/ADVDRV/ADVDRV.DLL --file --differences
@@ -99,8 +97,13 @@ Evidence for the source structure:
 - The numbers of the weather layers are `static`. Only this gives the 32-bit loads of retail.
 - `weather.c` and `wave_cache.c` begin with 8 bytes in `.bss` that no code uses. `g_unusedA30` and
   `g_unusedA88` stand for them with a guessed type.
-- The order of floating-point additions in `variable_access.c` depends on the number of
-  declarations in the unit. The included headers are therefore part of the match.
+- VC5 orders the operands of commutative operations by the numbers of its symbols, so the number of
+  declarations in front of a function matters. `statements.c` and `variable_access.c` match with
+  about 1700 to 2500 declarations more than they need. The original probably included a large common
+  header. `module/system_headers.h` stands for it with a guessed selection of files.
+- `GetAdfBearing` has the retail code if it uses a local pointer to the state, adds the heading in a
+  second statement, and has about 1040 to 1530 additional declarations in front of it. In this range
+  `GetAdfFrequency` differs, so the original must have distributed them in another way.
 - `ElevationAngle` contains the only inline assembly, an `fpatan` that VC5 does not generate from
   this form of the source. It keeps a frame pointer only there.
 
