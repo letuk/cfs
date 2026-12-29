@@ -74,8 +74,19 @@ The report of 2026-12-29 covers all 302 functions with 100%.
 
 The build also links the objects without the debug directory into `build/tests/ADVDRV`. In this image
 all functions and variables have the retail bytes at the retail addresses. The sections `.text`,
-`.data`, `.idata` and `.reloc` are equal. In the whole file 24 of 45056 bytes differ: the timestamps,
-the checksum and the virtual size of `.data`.
+`.data`, `.idata` and `.reloc` are equal. In the whole file 24 of 45056 bytes differ. None of them
+belongs to code or data:
+
+| Bytes | Field | Retail | Rebuilt |
+| --- | --- | --- | --- |
+| 4 | Timestamp in the COFF header | 0x36155270 | Time of the link |
+| 16 | Timestamps of the export directory and of three resource directories | 0x36154ddf | Time of the link |
+| 3 | Checksum of the file | 0x13042 | 0, not set by the linker |
+| 1 | Virtual size of `.reloc` | 0xf78 | 0xf72 |
+
+The retail header is 19 minutes newer than the timestamps inside the file. A tool probably changed
+the header after the link and set the checksum. The project does not patch binaries, so these
+fields stay different.
 
 ```powershell
 .venv/Scripts/python scripts/comparison/compare_bytes.py "original/Combat Flight Simulator/modules/ADVDRV.DLL" build/tests/ADVDRV/ADVDRV.DLL build/reports/ADVDRV.json --symbols-from build/ADVDRV/ADVDRV.DLL --file --differences
