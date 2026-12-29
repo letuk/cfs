@@ -1,4 +1,4 @@
-param([ValidateSet('COMBATFS', 'SIM1', 'MAIN', 'FE', 'NUMERIC', 'FLIGHT', 'UTIL')][string]$Target)
+param([ValidateSet('COMBATFS', 'SIM1', 'MAIN', 'FE', 'NUMERIC', 'FLIGHT', 'UTIL', 'BF109E')][string]$Target)
 
 $ErrorActionPreference = 'Stop'
 $reccmp = Join-Path $PSScriptRoot '.venv/Scripts'
@@ -6,7 +6,7 @@ $build = Join-Path $PSScriptRoot 'build'
 $reports = Join-Path $build 'reports'
 $original = Join-Path $PSScriptRoot 'original/Combat Flight Simulator'
 
-$targets = [ordered]@{ COMBATFS = 'COMBATFS.EXE'; SIM1 = 'SIM1.sim'; MAIN = 'MAIN.DLL'; FE = 'FE.DLL'; NUMERIC = 'NUMERIC.DLL'; FLIGHT = 'FLIGHT.DLL'; UTIL = 'UTIL.DLL' }
+$targets = [ordered]@{ COMBATFS = 'COMBATFS.EXE'; SIM1 = 'SIM1.sim'; MAIN = 'MAIN.DLL'; FE = 'FE.DLL'; NUMERIC = 'NUMERIC.DLL'; FLIGHT = 'FLIGHT.DLL'; UTIL = 'UTIL.DLL'; BF109E = 'BF109e.gau' }
 $selected = if ($Target) { $Target.ToUpperInvariant() } else { $targets.Keys }
 foreach ($name in $selected) {
     foreach ($file in $targets[$name], "$name.pdb") {
@@ -23,7 +23,7 @@ foreach ($name in 'FE', 'NUMERIC', 'UTIL') {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
-& "$reccmp/reccmp-project.exe" -C $PSScriptRoot detect --what original --search-path $original (Join-Path $original 'sim') (Join-Path $original 'modules')
+& "$reccmp/reccmp-project.exe" -C $PSScriptRoot detect --what original --search-path $original (Join-Path $original 'sim') (Join-Path $original 'modules') (Join-Path $original 'gauges')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $paths = foreach ($name in $targets.Keys) {

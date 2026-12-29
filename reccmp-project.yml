@@ -40,3 +40,8 @@ targets:
       - build/UTIL/assembler.csv
     hash:
       sha256: aa5de6695bfed959946d71afa4d553b8df839f945c2fd7194926063d6793e010
+  BF109E:
+    filename: BF109e.gau
+    source-root: src/gauges/BF109e.gau
+    hash:
+      sha256: 99e144fbfba00d35bac51c5a8326a765172ed5541284b0bd31432f043246936f

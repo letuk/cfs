@@ -14,6 +14,7 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/modules/NUMERIC](../src/modules/NUMERIC) | Conversion between values and text. MASM and C source |
 | [src/modules/FLIGHT](../src/modules/FLIGHT) | Flight files, their dialogs and the conversion of old situation files |
 | [src/modules/UTIL](../src/modules/UTIL) | Positions, dialog fields, profile variables, file lists, messages and compression. MASM and C source |
+| [src/gauges/BF109e.gau](../src/gauges/BF109e.gau) | Instruments of the Bf 109 E panel |
 | [scripts/build](../scripts/build) | VC5 environment, module makefiles and dependency scanning |
 | [scripts/analysis](../scripts/analysis) | Ghidra export, PDB extraction, PE inspection and library identification |
 | [scripts/comparison](../scripts/comparison) | Annotation audits, byte comparison and single-unit matching |
@@ -34,6 +35,9 @@ layout to check the offsets of its partial state view.
 
 `<fs6/module_calls.inc>` has the MASM macros for calls of other modules, which FE,
 NUMERIC and UTIL share.
+
+`<fs6/gauges.h>` describes the elements, headers and services that gauge modules share with
+PANELS.DLL.
 
 Place private headers next to their sources. Use quoted local includes within
 a subsystem and module-relative includes such as `"memory/record_array.h"`

@@ -15,7 +15,8 @@
       { "name": "modules/FE.DLL", "sha1": "92dfa5fc99e03da7e697c5bc1e7a41c336a58710", "crc32": "42c0dad2", "size": 76288 },
       { "name": "modules/NUMERIC.DLL", "sha1": "a6cca779d76056a74b3ab3c1b305f4bbc90b97cd", "crc32": "153783d2", "size": 23040 },
       { "name": "modules/FLIGHT.DLL", "sha1": "b191a0c91b5c57c3a7f8a2dd75aa64df5984e331", "crc32": "588a917a", "size": 49664 },
-      { "name": "modules/UTIL.DLL", "sha1": "b88b8c1950227fee32db752b90f8647e9ad8e5c7", "crc32": "dc012d6b", "size": 29696 }
+      { "name": "modules/UTIL.DLL", "sha1": "b88b8c1950227fee32db752b90f8647e9ad8e5c7", "crc32": "dc012d6b", "size": 29696 },
+      { "name": "gauges/BF109e.gau", "sha1": "f4d82c4a01eee21f692c25353d9e19f73b6b5cbd", "crc32": "98cbb31a", "size": 1725440 }
     ]
   },
   "project": "Combat Flight Simulator reconstruction",
@@ -25,5 +26,5 @@
   "approach": "Matching decompilation to C, C++ and MASM, compared per function with reccmp",
   "started": "2026-12-04",
   "maintainers": [{ "name": "letuk", "link": "https://github.com/letuk" }],
-  "notes": "Work covers COMBATFS.EXE, SIM1.sim, MAIN.DLL, FE.DLL, NUMERIC.DLL, FLIGHT.DLL and UTIL.DLL. The rebuilt binaries are incomplete and serve for comparison. original.sha1 is the hash of COMBATFS.EXE. The repository contains no original game resources; the build extracts them from the user's own installation."
+  "notes": "Work covers COMBATFS.EXE, SIM1.sim, MAIN.DLL, FE.DLL, NUMERIC.DLL, FLIGHT.DLL, UTIL.DLL and BF109e.gau. The rebuilt binaries are incomplete and serve for comparison. original.sha1 is the hash of COMBATFS.EXE. The repository contains no original game resources; the build extracts them from the user's own installation."
 }

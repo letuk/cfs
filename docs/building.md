@@ -4,7 +4,7 @@ Follow [toolchain setup](toolchain.md) first. Run commands from the
 repository root in PowerShell. Keep the retail images at these paths under
 `original/Combat Flight Simulator/`: `COMBATFS.EXE`, `sim/SIM1.sim`,
 `modules/MAIN.DLL`, `modules/FE.DLL`, `modules/NUMERIC.DLL`,
-`modules/FLIGHT.DLL` and `modules/UTIL.DLL`.
+`modules/FLIGHT.DLL`, `modules/UTIL.DLL` and `gauges/BF109e.gau`.
 
 | Command | Effect |
 | --- | --- |
@@ -19,6 +19,7 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\build.cmd FLIGHT` | Build only the saved flight module |
 | `.\build.cmd UTIL` | Build only the utility module |
 | `.\build.cmd UTIL_reference` | Build UTIL with the [C++ version](modules/UTIL.md#readable-reference) of its assembler part |
+| `.\build.cmd BF109E` | Build only the gauges of the Bf 109 E |
 | `.\build.cmd clean` | Remove the contents of build, including reports |
 | `.\build.cmd rebuild` | Clean and build all targets |
 | `.\report.ps1` | Generate HTML and JSON comparisons for all targets |

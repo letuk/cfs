@@ -91,6 +91,8 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="Output directory")
     parser.add_argument("--resource", nargs=3, action="append", default=[],
                         metavar=("KIND", "ID", "FILE"), help="KIND is bitmap, icon or cursor")
+    parser.add_argument("--all-bitmaps", action="store_true",
+                        help="Write every numbered bitmap as <ID>.bmp")
     parser.add_argument("--trailer", nargs=3, action="append", default=[],
                         metavar=("TYPE", "ID", "FILE"))
     args = parser.parse_args()
@@ -101,5 +103,8 @@ if __name__ == "__main__":
         data = (bitmap_file(image.payload(kind, int(ident))) if kind == BITMAP
                 else group_file(image, kind, int(ident)))
         (args.output / file).write_bytes(data)
+    if args.all_bitmaps:
+        for ident in image.children(image.children(image.root)[BITMAP]):
+            (args.output / f"{ident}.bmp").write_bytes(bitmap_file(image.payload(BITMAP, ident)))
     for kind, ident, file in args.trailer:
         (args.output / file).write_bytes(image.trailer(int(kind), int(ident)))
