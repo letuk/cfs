@@ -78,8 +78,8 @@ int MoveLibraryRecord(unsigned from, unsigned to, void* records, unsigned size);
 int IsDuplicateAreaPath(char* path, unsigned count, AreaRow* rows, unsigned skip); // 0x2073bf90
 int AreaPathExists(char* path); // 0x2073c1c0
 int BoosterInformationExists(char* path); // 0x2073c480
-int CreateSceneryDirectory(char* path); // 0x2073c4c0
-int CreateTextureDirectory(char* path); // 0x2073c500
+int SceneryDirectoryExists(char* path); // 0x2073c4c0
+int TextureDirectoryExists(char* path); // 0x2073c500
 int IsSceneryDirectory(char* path); // 0x2073c7d0
 int IsBglPath(char* path); // 0x2073c8f0
 int IsLibraryDriveValid(const char* path); // 0x2073c930

@@ -901,22 +901,22 @@ int BoosterInformationExists(char* path)
 
 // Original: FE.DLL 0x2073c4c0
 // FUNCTION: FE 0x2073c4c0
-int CreateSceneryDirectory(char* path)
+int SceneryDirectoryExists(char* path)
 {
     char directory[261];
 
     ImportTable.api.link->file_path_make(directory, NULL, path, s_sceneryName);
-    return ImportTable.utilities.link->createPath(directory);
+    return ImportTable.utilities.link->directoryExists(directory);
 }
 
 // Original: FE.DLL 0x2073c500
 // FUNCTION: FE 0x2073c500
-int CreateTextureDirectory(char* path)
+int TextureDirectoryExists(char* path)
 {
     char directory[261];
 
     ImportTable.api.link->file_path_make(directory, NULL, path, s_textureName);
-    return ImportTable.utilities.link->createPath(directory);
+    return ImportTable.utilities.link->directoryExists(directory);
 }
 
 // Area path without its SCENERY directory to file path.

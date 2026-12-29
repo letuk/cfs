@@ -79,7 +79,7 @@ UtilityLinkage STRUCT
     writeDialogFields DD ? ; +80h
     findFiles DD ? ; +84h
     unknown88 DD 2 DUP (?)
-    createPath DD ? ; +90h
+    directoryExists DD ? ; +90h
     message DD ? ; +94h
     showProgress DD ? ; +98h
     closeProgress DD ? ; +9ch

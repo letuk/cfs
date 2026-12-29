@@ -46,3 +46,12 @@ For focused x86 disassembly or raw-data inspection without rerunning Ghidra:
 The start is inclusive and the end exclusive. The script reuses the pinned
 reccmp image reader and Capstone dependency, and labels direct IAT operands
 with the imported API names.
+
+`disassemble_module.py` writes a listing of all code of a module and the list of its
+entries, which it finds through Linkage, calls and pointers. `match_object.py` reads the
+list to find the ends of functions. `--functions` adds the entries of a Ghidra export:
+
+```powershell
+.venv/Scripts/python.exe scripts/analysis/disassemble_module.py `
+  'original/Combat Flight Simulator/modules/UTIL.DLL' analysis/UTIL --functions analysis/UTIL.c
+```

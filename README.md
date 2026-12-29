@@ -16,7 +16,7 @@ if ($LASTEXITCODE -eq 0) { .\report.ps1 }
 
 Open `build/reports/<target>.html` to inspect function matches and assembly
 differences. The targets are COMBATFS, SIM1, MAIN, FE,
-NUMERIC and FLIGHT.
+NUMERIC, FLIGHT and UTIL.
 
 ## Project guide
 
@@ -29,3 +29,4 @@ NUMERIC and FLIGHT.
 - [FE scenery database and library module](docs/modules/FE.md)
 - [NUMERIC text conversion module](docs/modules/NUMERIC.md)
 - [FLIGHT saved flight module](docs/modules/FLIGHT.md)
+- [UTIL utility module](docs/modules/UTIL.md)

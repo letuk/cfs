@@ -3,8 +3,8 @@
 Follow [toolchain setup](toolchain.md) first. Run commands from the
 repository root in PowerShell. Keep the retail images at these paths under
 `original/Combat Flight Simulator/`: `COMBATFS.EXE`, `sim/SIM1.sim`,
-`modules/MAIN.DLL`, `modules/FE.DLL`, `modules/NUMERIC.DLL` and
-`modules/FLIGHT.DLL`.
+`modules/MAIN.DLL`, `modules/FE.DLL`, `modules/NUMERIC.DLL`,
+`modules/FLIGHT.DLL` and `modules/UTIL.DLL`.
 
 | Command | Effect |
 | --- | --- |
@@ -17,12 +17,15 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\build.cmd NUMERIC` | Build only the text conversion module |
 | `.\build.cmd NUMERIC_reference` | Build NUMERIC with the [C++ version](modules/NUMERIC.md#readable-reference) of its assembler part |
 | `.\build.cmd FLIGHT` | Build only the saved flight module |
+| `.\build.cmd UTIL` | Build only the utility module |
+| `.\build.cmd UTIL_reference` | Build UTIL with the [C++ version](modules/UTIL.md#readable-reference) of its assembler part |
 | `.\build.cmd clean` | Remove the contents of build, including reports |
 | `.\build.cmd rebuild` | Clean and build all targets |
 | `.\report.ps1` | Generate HTML and JSON comparisons for all targets |
 | `.\report.ps1 -Target SIM1` | Generate only the SIM1 comparison |
 
-`report.ps1` has no reports for FE_reference and NUMERIC_reference.
+`report.ps1` has no reports for FE_reference, NUMERIC_reference and
+UTIL_reference.
 
 Each module builds in `build/<target>/` using the pinned Python environment
 and VC5 NMAKE. The dependency scanner follows project includes and generates

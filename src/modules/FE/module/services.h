@@ -46,7 +46,7 @@ typedef struct UtilityLinkage {
     int (*writeDialogFields)(DialogField* fields, int count, void* dialog); // +0x80, variables to dialog, retail target 0x20aa2fa4
     int (*findFiles)(FoundFile** files, unsigned* count, const char*, const char*, int); // +0x84, returns an allocated list of records of 0x108 bytes, retail target 0x20aa2120
     void* unknown88[2];
-    int (*createPath)(const char* path); // +0x90, retail target 0x20aa2310
+    int (*directoryExists)(const char* path); // +0x90, retail target 0x20aa2310
     int (*message)(int buttons, int icon, const char*, const char*, const char*, const char*, const char*, const char*); // +0x94, up to six texts or string IDs, retail target 0x20aa37c0
     int (*showProgress)(ProgressMessage** progress, const char*, const char*, const char*, const char*, const char*, const char*, const char*); // +0x98, modeless message, retail target 0x20aa3850
     int (*closeProgress)(ProgressMessage** progress); // +0x9c, retail target 0x20aa38f0

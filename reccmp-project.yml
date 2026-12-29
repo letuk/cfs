@@ -33,3 +33,10 @@ targets:
     source-root: src/modules/FLIGHT
     hash:
       sha256: ea63deb21267c8d73ca7058d232553667206954cf3d9db110c37e5e9bb0ac703
+  UTIL:
+    filename: UTIL.DLL
+    source-root: src/modules/UTIL
+    data-sources:
+      - build/UTIL/assembler.csv
+    hash:
+      sha256: aa5de6695bfed959946d71afa4d553b8df839f945c2fd7194926063d6793e010

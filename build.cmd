@@ -13,6 +13,8 @@ if /i "%~1"=="FE_reference" goto reference
 if /i "%~1"=="NUMERIC" goto numeric
 if /i "%~1"=="NUMERIC_reference" goto numeric_reference
 if /i "%~1"=="FLIGHT" goto flight
+if /i "%~1"=="UTIL" goto util
+if /i "%~1"=="UTIL_reference" goto util_reference
 if /i "%~1"=="COMBATFS" goto exe
 if not "%~1"=="" if /i not "%~1"=="rebuild" goto usage
 :exe
@@ -38,6 +40,12 @@ call :module NUMERIC_reference NUMERIC.DLL || exit /b 1
 if /i "%~1"=="NUMERIC_reference" exit /b 0
 :flight
 call :module FLIGHT FLIGHT.DLL || exit /b 1
+if /i "%~1"=="FLIGHT" exit /b 0
+:util
+call :module UTIL UTIL.DLL || exit /b 1
+if /i "%~1"=="UTIL" exit /b 0
+:util_reference
+call :module UTIL_reference UTIL.DLL || exit /b 1
 exit /b 0
 
 :module
@@ -63,5 +71,5 @@ where pwsh.exe >nul 2>nul && set "shell=pwsh.exe"
 exit /b %errorlevel%
 
 :usage
-echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|clean^|rebuild] 1>&2
+echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|UTIL^|UTIL_reference^|clean^|rebuild] 1>&2
 exit /b 1

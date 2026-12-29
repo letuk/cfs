@@ -133,11 +133,11 @@ static int ValidateEditBooster(BoosterEditor* dialog)
         error = -1;
         dialog->row->cachePath.status = DIALOG_ERROR_PATH;
     }
-    if (!CreateSceneryDirectory(dialog->row->cachePath.text)) {
+    if (!SceneryDirectoryExists(dialog->row->cachePath.text)) {
         error = -1;
         dialog->row->cachePath.status = DIALOG_ERROR_PATH;
     }
-    if (!CreateTextureDirectory(dialog->row->cachePath.text)) {
+    if (!TextureDirectoryExists(dialog->row->cachePath.text)) {
         error = -1;
         dialog->row->cachePath.status = DIALOG_ERROR_PATH;
     }
@@ -303,11 +303,11 @@ static int ValidateAddBooster(BoosterEditor* dialog)
         error = -1;
         dialog->row->cachePath.status = DIALOG_ERROR_PATH;
     }
-    if (!CreateSceneryDirectory(dialog->row->cachePath.text)) {
+    if (!SceneryDirectoryExists(dialog->row->cachePath.text)) {
         error = -1;
         dialog->row->cachePath.status = DIALOG_ERROR_PATH;
     }
-    if (!CreateTextureDirectory(dialog->row->cachePath.text)) {
+    if (!TextureDirectoryExists(dialog->row->cachePath.text)) {
         error = -1;
         dialog->row->cachePath.status = DIALOG_ERROR_PATH;
     }
@@ -328,11 +328,11 @@ static int ValidateAddBooster(BoosterEditor* dialog)
         error = -1;
         dialog->row->sourcePath.status = DIALOG_ERROR_PATH;
     }
-    if (!CreateSceneryDirectory(dialog->row->sourcePath.text)) {
+    if (!SceneryDirectoryExists(dialog->row->sourcePath.text)) {
         error = -1;
         dialog->row->sourcePath.status = DIALOG_ERROR_PATH;
     }
-    if (!CreateTextureDirectory(dialog->row->sourcePath.text)) {
+    if (!TextureDirectoryExists(dialog->row->sourcePath.text)) {
         error = -1;
         dialog->row->sourcePath.status = DIALOG_ERROR_PATH;
     }

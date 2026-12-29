@@ -13,6 +13,7 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/modules/FE](../src/modules/FE) | Scenery database, station and facility search, boosters, texture files and the scenery library dialogs. MASM and C source |
 | [src/modules/NUMERIC](../src/modules/NUMERIC) | Conversion between values and text. MASM and C source |
 | [src/modules/FLIGHT](../src/modules/FLIGHT) | Flight files, their dialogs and the conversion of old situation files |
+| [src/modules/UTIL](../src/modules/UTIL) | Positions, dialog fields, profile variables, file lists, messages and compression. MASM and C source |
 | [scripts/build](../scripts/build) | VC5 environment, module makefiles and dependency scanning |
 | [scripts/analysis](../scripts/analysis) | Ghidra export, PDB extraction, PE inspection and library identification |
 | [scripts/comparison](../scripts/comparison) | Annotation audits, byte comparison and single-unit matching |
@@ -31,8 +32,8 @@ and loader bookkeeping remain private. Provider headers retain declaration
 sets where they affect VC5 scheduling. SIM1 uses the PDB-derived GLOBAL
 layout to check the offsets of its partial state view.
 
-`<fs6/module_calls.inc>` has the MASM macros for calls of other modules, which FE and
-NUMERIC share.
+`<fs6/module_calls.inc>` has the MASM macros for calls of other modules, which FE,
+NUMERIC and UTIL share.
 
 Place private headers next to their sources. Use quoted local includes within
 a subsystem and module-relative includes such as `"memory/record_array.h"`
