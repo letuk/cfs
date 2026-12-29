@@ -14,6 +14,7 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/modules/NUMERIC](../src/modules/NUMERIC) | Conversion between values and text. MASM and C source |
 | [src/modules/FLIGHT](../src/modules/FLIGHT) | Flight files, their dialogs and the conversion of old situation files |
 | [src/modules/UTIL](../src/modules/UTIL) | Positions, dialog fields, profile variables, file lists, messages and compression. MASM and C source |
+| [src/modules/BOOSTER](../src/modules/BOOSTER) | Hard disk cache for the scenery files of a CD-ROM |
 | [src/gauges/BF109e](../src/gauges/BF109e) | Instruments of the Bf 109 E panel |
 | [src/gauges/FW190a](../src/gauges/FW190a) | Instruments of the Fw 190 A panel |
 | [src/gauges/P47d](../src/gauges/P47d) | Instruments of the P-47 D panel |

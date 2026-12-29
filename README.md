@@ -16,7 +16,7 @@ if ($LASTEXITCODE -eq 0) { .\report.ps1 }
 
 Open `build/reports/<target>.html` to inspect function matches and assembly
 differences. The targets are COMBATFS, SIM1, MAIN, FE,
-NUMERIC, FLIGHT, UTIL, BF109E, FW190A, P47D and P51D.
+NUMERIC, FLIGHT, UTIL, BOOSTER, BF109E, FW190A, P47D and P51D.
 
 ## Project guide
 
@@ -30,4 +30,5 @@ NUMERIC, FLIGHT, UTIL, BF109E, FW190A, P47D and P51D.
 - [NUMERIC text conversion module](docs/modules/NUMERIC.md)
 - [FLIGHT saved flight module](docs/modules/FLIGHT.md)
 - [UTIL utility module](docs/modules/UTIL.md)
+- [BOOSTER scenery cache module](docs/modules/BOOSTER.md)
 - [Gauge modules](docs/modules/GAUGES.md)

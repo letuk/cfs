@@ -40,6 +40,11 @@ targets:
       - build/UTIL/assembler.csv
     hash:
       sha256: aa5de6695bfed959946d71afa4d553b8df839f945c2fd7194926063d6793e010
+  BOOSTER:
+    filename: BOOSTER.DLL
+    source-root: src/modules/BOOSTER
+    hash:
+      sha256: 80bfcda24c17398e9c0bc4ed0ae235c9f4394efe1fe00d3af8c316e721f8807d
   BF109E:
     filename: BF109e.gau
     source-root: src/gauges
