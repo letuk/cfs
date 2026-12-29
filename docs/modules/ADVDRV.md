@@ -85,8 +85,9 @@ belongs to code or data:
 | 1 | Virtual size of `.reloc` | 0xf78 | 0xf72 |
 
 The retail header is 19 minutes newer than the timestamps inside the file. A tool probably changed
-the header after the link and set the checksum. The project does not patch binaries, so these
-fields stay different.
+the header after the link and set the checksum. The linker option `/release` also sets it, but the
+file then grows to 48128 bytes with other section offsets, so retail did not use it. The project
+does not patch binaries, so these fields stay different.
 
 ```powershell
 .venv/Scripts/python scripts/comparison/compare_bytes.py "original/Combat Flight Simulator/modules/ADVDRV.DLL" build/tests/ADVDRV/ADVDRV.DLL build/reports/ADVDRV.json --symbols-from build/ADVDRV/ADVDRV.DLL --file --differences
