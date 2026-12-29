@@ -20,20 +20,24 @@ is 1998-10-02 22:23:44 UTC. It exports the 56-byte `ImportTable` (0x206c4000) an
 
 ## Current comparison
 
-The report of 2026-12-29 covers all 36 functions with 95.63%, 30 of them with 100%.
+The report of 2026-12-29 covers all 36 functions with 95.99%, 30 of them with 100%.
 The only other known entries are the import jumps and the exception handling stubs from
 0x206c2f10.
 
 | Function | reccmp | Difference |
 | --- | ---: | --- |
-| `ModuleDeinit`, `StopBooster`, `QueueCopy`, `CopyThread`, `CopyFileToCache` | 57.58-82.09% | Inlined members of `PriorityQueue` |
+| `ModuleDeinit`, `StopBooster`, `QueueCopy`, `CopyThread`, `CopyFileToCache` | 57.58-88.31% | Inlined members of `PriorityQueue` |
 | `UpdateGrid` | 81.03% | Order in which the coordinates are read |
 
 - Retail keeps the addresses of `m_count` and `m_items` in registers of their own and
-  reads the bit fields again. This build addresses all members through the object. The
-  class of the original was therefore organized differently. Accessors, nested and base
-  classes, volatile members, untyped storage and a member with a callback do not
-  reproduce it. The number of declarations has no influence.
+  reads the bit fields again. This build addresses most members through the object, so the
+  class of the original was organized differently. Other compiler options, base classes,
+  volatile members, a callback for the loop and the number of declarations do not help.
+- A class of its own for `m_items` raises `ModuleDeinit` (92% in `match_object.py`), but lowers
+  `ModuleInit` and `CopyFileToCache`. References to the members in `Insert` raise
+  `QueueCopy` (76%), but have no other purpose. Neither is used.
+- `UpdateGrid` matches the order of the loads if the coordinates are added instead of
+  combined with OR. Retail has OR instructions, so the source keeps the OR.
 - `IsInRange` counts as equal in reccmp, but ESI and EDI are swapped.
 
 ## Source layout

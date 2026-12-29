@@ -17,9 +17,9 @@ public:
 
     ~PriorityQueue()
     {
-        if (m_allocated) {
+        if (Allocated()) {
             ++m_items;
-            if (m_ownsItems) {
+            if (OwnsItems()) {
                 while (m_count--)
                     delete m_items[m_count];
             }
@@ -61,7 +61,7 @@ public:
     // Without ownership the items themselves are lost.
     void Clear()
     {
-        if (m_ownsItems) {
+        if (OwnsItems()) {
             while (m_count > 0)
                 delete m_items[m_count--];
         } else {
@@ -69,6 +69,8 @@ public:
         }
     }
 
+    int Allocated() const { return m_allocated; }
+    int OwnsItems() const { return m_ownsItems; }
     unsigned Count() const { return m_count; }
     T* Item(unsigned index) const { return m_items[index]; }
 
