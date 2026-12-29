@@ -1,0 +1,122 @@
+# ADVDRV adventure module
+
+ADVDRV.DLL runs adventures, lessons and challenges. These are programs in the language APL, compiled
+to byte code. The retail module is an x86 PE DLL based at `0x20610000` with module ID 21 and the
+priority 0. Its COFF timestamp is 1998-10-02 22:23:44 UTC. It exports the 88-byte `ImportTable`
+(0x2061a000) and the 60-byte `Linkage` (0x2061a058). Its only resource is the version block.
+
+It imports FS6API, GLOBAL, the module 38 with the missions, CHAIN, the module 7 with the recorded
+demos, FLIGHT, MAIN, the module 39 for sounds, UTIL and WINMSG.
+
+| Offset | `Linkage` | Purpose |
+| --- | --- | --- |
+| +0x18 | `IsAdventureRunning` | Tells whether a program runs, and its file type |
+| +0x1c | `LoadAdventure` | Loads and starts a program |
+| +0x20 | `StartAdventure` | Lets the loaded program run |
+| +0x24 | `StopAdventure` | Stops and frees the program |
+| +0x28 | `SelectAdventure` | Dialog for adventures |
+| +0x2c | `SelectAdventureAtStart` | The same dialog at the start of the simulator |
+| +0x30 | `SelectLesson` | Dialog for lessons |
+| +0x34 | `IgnoreFlightLoad` | Keeps the program when the next flight loads |
+| +0x38 | `ListAdventures` | Lists the files of a type |
+
+The names of statements, operators, variables and notifications are inferred from their effect.
+The original names of the language are only known where the module contains them as text.
+
+## Program files
+
+A file begins with a header of 0x200 bytes: signature, title, description, version, checksum and the
+offsets of the following parts. The checksum covers everything behind the header.
+
+| Signature | Version |
+| --- | --- |
+| `FS6 Adventure` | 1.0 |
+| `FS6X Adventure` | 6.1 |
+| `WWII Adventure` | 6.2 |
+
+The code follows the header, then the numeric variables of the program as doubles, then a table of
+strings. Offsets in the code count from the start of the file. Operands are not aligned.
+
+## Interpreter
+
+`RunFrame` runs on an event chain of CHAIN. In each frame it checks for a crash, a stall and the
+triggers, then executes a limited number of statements. A program waits for a time, a key, the end
+of a message or the end of a sound.
+
+- `statements.c` holds the 46 statements 0 to 0x2d, among them jumps, `FOR`, messages, sounds,
+  videos, weather, flights and missions. An unknown statement ends the program.
+- `expressions.c` evaluates expressions in postfix notation with a stack of 100 doubles. The
+  operators 2 to 8 load operands, 9 to 0x31 calculate, and 0x33 to 0x3f read the values of another
+  aircraft in the mission.
+- `variables.c` maps the numbers of the 182 variables of the simulator to functions that read and
+  write them. Most use an offset into GLOBAL. Variables without a function for writing are read-only.
+
+Handlers for keys, crashes, stalls and triggers interrupt the program like a subroutine. Triggers
+are conditions with two targets. They react to the value, to a change between true and false, or to
+any change. The entry `MAX_EVENTS` in the section `[APL]` limits their number to 200 by default.
+
+## Sounds
+
+Sounds are searched next to the program, in the wave directory, in the cache and in the directory
+from the entry `WAVE` in `[APL]`. If `CACHE_WAV_FILES` is set, which is the default,
+`UpdateWaveCache` walks through the code when a program loads, copies its missing sounds from the CD
+and deletes the copies at the end. `wave_cache.c` therefore knows the length of every statement.
+
+## Weather
+
+The seven weather statements fill the local weather area in GLOBAL: area, course, clouds, winds,
+temperatures, pressure and visibility. Layers have numbers from the program. The module keeps them
+sorted by altitude and moves the others when it inserts or removes one.
+
+## Current comparison
+
+The report of 2026-12-29 covers 302 functions, 298 of them with 100%. These four differ in the code,
+but not in their effect:
+
+| Function | Match | Difference |
+| --- | --- | --- |
+| `NextStatement` (0x20612340) | 94% | Order of the operands of an addition |
+| `GetRadioFrequency` (0x20614300) | 98% | Order of the additions |
+| `GetAdfBearing` (0x20614890) | 50% | Order of the integer operations |
+| `WalkProgram` (0x20618750) | 65% | Retail pushes the argument before it loads the function |
+
+The build also links the objects without the debug directory into `build/tests/ADVDRV`. In this image
+all functions and variables are at the retail addresses, and the 298 functions have the retail bytes.
+The sections `.data` and `.idata` are identical. In the whole file 44940 of 45056 bytes are equal.
+
+```powershell
+.venv/Scripts/python scripts/comparison/compare_bytes.py "original/Combat Flight Simulator/modules/ADVDRV.DLL" build/tests/ADVDRV/ADVDRV.DLL build/reports/ADVDRV.json --symbols-from build/ADVDRV/ADVDRV.DLL --file --differences
+```
+
+Evidence for the source structure:
+
+- `EndProgram` and `StopOperator` have the same code but separate addresses, so retail was linked
+  without merging them (`/OPT:NOICF`).
+- The variables from 0x2061baa0 have no initial value in the source. `shared_state.c` defines them,
+  and `ADVDRV.common` sets their order as for
+  [COMBATFS](../building.md#combatfs-link-order). In the original they were probably spread over the
+  units that use them.
+- The numbers of the weather layers are `static`. Only this gives the 32-bit loads of retail.
+- `weather.c` and `wave_cache.c` begin with 8 bytes in `.bss` that no code uses. `g_unusedA30` and
+  `g_unusedA88` stand for them with a guessed type.
+- The order of floating-point additions in `variable_access.c` depends on the number of
+  declarations in the unit. The included headers are therefore part of the match.
+- `ElevationAngle` contains the only inline assembly, an `fpatan` that VC5 does not generate from
+  this form of the source. It keeps a frame pointer only there.
+
+## Retail defects
+
+The reconstruction keeps them.
+
+- `Push` and `Pop` continue after they stopped the program because of the stack.
+- `SetCloudLayer`, `SetWindLayer` and `SetTemperatureLayer` use uninitialized values if a program
+  switches the layer off with the byte in front of its data.
+- `RemoveCloudLayer`, `RemoveWindLayer` and `RemoveTemperatureLayer` compare with the new numbers
+  after they moved a layer down. The layer then stays in both places.
+- `SetWindLayer` does not take over the bottom of the old low layer when it moves up.
+- `SetTemperatureLayer` never stores the number of the highest layer.
+- `GetWeatherAltitude` compares an unsigned value with -9999. An empty layer thus has an altitude.
+- `WalkProgram` does not check the statement. The table has no entry for the statement 15.
+- `AddTrigger` does not check whether the allocation failed.
+- `RemoveTriggerOfKind` is empty, so a trigger cannot be removed by its condition.
+- `GroundDistance` shifts the altitude of the ground by 24 bits. Other code uses 8 bits.

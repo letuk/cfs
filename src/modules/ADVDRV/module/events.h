@@ -1,0 +1,39 @@
+#ifndef ADVDRV_EVENTS_H
+#define ADVDRV_EVENTS_H
+
+// Events that the interpreter sends to the application. The names are inferred from the
+// variables of the programs that send them.
+typedef enum SimulatorEvent {
+    EVENT_PARKING_BRAKES_OFF = 0x10034,
+    EVENT_SET_FLAPS = 0x100a2, // 0 to 16383
+    EVENT_SET_GEAR = 0x100a4,
+    EVENT_SET_ELEVATOR_TRIM = 0x100aa, // -16384 to 16384
+    EVENT_SET_COM = 0x100ab, // Four decimal digits of four bits each
+    EVENT_SET_NAV1 = 0x100ac,
+    EVENT_SET_NAV2 = 0x100ad,
+    EVENT_SET_TRANSPONDER = 0x100b3,
+    EVENT_SET_OBI1 = 0x100b4, // Degrees
+    EVENT_SET_OBI2 = 0x100b5,
+    EVENT_PARKING_BRAKES_ON = 0x100d8,
+    EVENT_AUTOPILOT_OFF = 0x100ff,
+    EVENT_AUTOPILOT_ON = 0x10100,
+    EVENT_ATTITUDE_HOLD_ON = 0x1010c,
+    EVENT_APPROACH_HOLD_ON = 0x1010d,
+    EVENT_GLIDE_SLOPE_HOLD_ON = 0x1010e,
+    EVENT_HEADING_LOCK_ON = 0x1010f,
+    EVENT_ALTITUDE_LOCK_ON = 0x10110,
+    EVENT_WING_LEVELER_ON = 0x10111,
+    EVENT_BACK_COURSE_HOLD_ON = 0x10112,
+    EVENT_NAV1_LOCK_ON = 0x10113,
+    EVENT_ATTITUDE_HOLD_OFF = 0x10114,
+    EVENT_APPROACH_HOLD_OFF = 0x10115,
+    EVENT_GLIDE_SLOPE_HOLD_OFF = 0x10116,
+    EVENT_HEADING_LOCK_OFF = 0x10117,
+    EVENT_ALTITUDE_LOCK_OFF = 0x10118,
+    EVENT_WING_LEVELER_OFF = 0x10119,
+    EVENT_BACK_COURSE_HOLD_OFF = 0x1011a,
+    EVENT_NAV1_LOCK_OFF = 0x1011b,
+    EVENT_SET_THROTTLE1 = 0x1011c // The other engines follow. -16384 to 16383
+} SimulatorEvent;
+
+#endif

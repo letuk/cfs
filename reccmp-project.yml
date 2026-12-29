@@ -60,6 +60,11 @@ targets:
     source-root: src/modules/ACONTAIN
     hash:
       sha256: a4c080b55b4c3188645ec3d1b3b399f8b7610988b3c6abbd604d53c7220e1549
+  ADVDRV:
+    filename: ADVDRV.DLL
+    source-root: src/modules/ADVDRV
+    hash:
+      sha256: 524a77f6940140f59d3c2dab61fd9b15ce6465cd016018dca525eea1516cfbf6
   BF109E:
     filename: BF109e.gau
     source-root: src/gauges
