@@ -42,6 +42,21 @@ targets:
       sha256: aa5de6695bfed959946d71afa4d553b8df839f945c2fd7194926063d6793e010
   BF109E:
     filename: BF109e.gau
-    source-root: src/gauges/BF109e.gau
+    source-root: src/gauges
     hash:
       sha256: 99e144fbfba00d35bac51c5a8326a765172ed5541284b0bd31432f043246936f
+  FW190A:
+    filename: FW190a.gau
+    source-root: src/gauges
+    hash:
+      sha256: 05f8f4741206018b7c890865579cf294293d1b1d8211ad399414528c1bf0a7e5
+  P47D:
+    filename: P47d.gau
+    source-root: src/gauges
+    hash:
+      sha256: ecb6a9d50717c3ff7ff3c9ab64af3294d8e4ff0a98bc39db1419d1b52f23e332
+  P51D:
+    filename: P51d.gau
+    source-root: src/gauges
+    hash:
+      sha256: 45d365d82d6cc6c45857aa3ccaf216871cfd4cf35ce0ccfa9a0fe562310dcd53

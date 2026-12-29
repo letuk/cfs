@@ -2,7 +2,7 @@
 #define FS6_GAUGES_H
 
 // Interface between the panel system (PANELS.DLL, module 15) and gauge modules.
-// The layouts are verified against the data of BF109e.gau (header version 650).
+// The layouts are verified against the data of the retail gauge modules (header version 650).
 // Type, member and constant names follow the public Flight Simulator panel SDK,
 // whose later versions append members to several of these structures.
 #include <windows.h>
@@ -31,31 +31,51 @@ typedef enum GAUGE_TOKEN {
     CLOCK_HOUR = 0x03,
     CLOCK_MINUTE = 0x04,
     AIRSPEED = 0x3d,
+    VERTICAL_SPEED = 0x41,
     TURN_COORDINATOR_BALL_POS = 0x45,
     DELTA_HEADING_RATE = 0x46,
     ALT_FROM_BAROMETRIC_PRESSURE = 0x4a,
     ATTITUDE_INDICATOR_PITCH_DEGREES = 0x4e,
     ATTITUDE_INDICATOR_BANK_DEGREES = 0x50,
     PLANE_HEADING_DEGREES_GYRO = 0x54,
+    FUEL_QUANTITY_CENTER = 0x131,
+    FUEL_TANK_SELECTOR = 0x133,
     FLAPS_HANDLE_POS = 0x148,
+    FLAPS_POS_RIGHT = 0x14a,
+    GEAR_POS_NOSE = 0x14c,
     GEAR_POS_LEFT = 0x14d,
     GEAR_POS_RIGHT = 0x14e,
+    FUEL_QUANTITY_CENTER2 = 0x181,
     TOTAL_FUEL_QUANTITY_GALLONS = 0x182,
     SELECTED_FUEL_QUANTITY_GALLONS = 0x183,
     RECIP_ENGINE1_ENGINE_RPM = 0x186,
     RECIP_ENGINE1_MANIFOLD_PRESSURE = 0x187,
     RECIP_ENGINE1_THROTTLE_LEVER_POS = 0x188,
+    RECIP_ENGINE1_MIXTURE_LEVER_POS = 0x189,
     RECIP_ENGINE1_PROP_LEVER_POS = 0x18a,
     RECIP_ENGINE1_LEFT_MAGNETO = 0x18f,
     RECIP_ENGINE1_RIGHT_MAGNETO = 0x190,
     RECIP_ENGINE1_STARTER = 0x191,
+    RECIP_ENGINE1_CHT_DEGR = 0x19f,
     RECIP_ENGINE1_OIL_TEMP_DEGR = 0x1a0,
     RECIP_ENGINE1_RADIATOR_DEGR = 0x1a1,
     RECIP_ENGINE1_OIL_PRESS_PSF = 0x1a2,
     RECIP_ENGINE1_FUEL_PRESSURE_PSF = 0x1a9
 } GAUGE_TOKEN;
 
-// The panel system stores all numeric variables as doubles.
+// Values of FUEL_TANK_SELECTOR and of the event that sets it.
+typedef enum FUEL_TANK {
+    FUEL_TANK_SELECTOR_OFF = 0,
+    FUEL_TANK_SELECTOR_ALL = 1,
+    FUEL_TANK_SELECTOR_LEFT = 2,
+    FUEL_TANK_SELECTOR_RIGHT = 3,
+    FUEL_TANK_SELECTOR_LEFT_AUX = 4,
+    FUEL_TANK_SELECTOR_CENTER = 6,
+    FUEL_TANK_SELECTOR_CENTER2 = 7,
+    FUEL_TANK_SELECTOR_CENTER3 = 8
+} FUEL_TANK;
+
+// The panel system stores numeric variables as doubles, enumerations as integers.
 typedef union UNIVERSAL_VAR {
     double n;
     int b;

@@ -14,7 +14,11 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/modules/NUMERIC](../src/modules/NUMERIC) | Conversion between values and text. MASM and C source |
 | [src/modules/FLIGHT](../src/modules/FLIGHT) | Flight files, their dialogs and the conversion of old situation files |
 | [src/modules/UTIL](../src/modules/UTIL) | Positions, dialog fields, profile variables, file lists, messages and compression. MASM and C source |
-| [src/gauges/BF109e.gau](../src/gauges/BF109e.gau) | Instruments of the Bf 109 E panel |
+| [src/gauges/BF109e](../src/gauges/BF109e) | Instruments of the Bf 109 E panel |
+| [src/gauges/FW190a](../src/gauges/FW190a) | Instruments of the Fw 190 A panel |
+| [src/gauges/P47d](../src/gauges/P47d) | Instruments of the P-47 D panel |
+| [src/gauges/P51d](../src/gauges/P51d) | Instruments of the P-51 D panel |
+| [src/gauges/common](../src/gauges/common) | Parts that all gauge modules share |
 | [scripts/build](../scripts/build) | VC5 environment, module makefiles and dependency scanning |
 | [scripts/analysis](../scripts/analysis) | Ghidra export, PDB extraction, PE inspection and library identification |
 | [scripts/comparison](../scripts/comparison) | Annotation audits, byte comparison and single-unit matching |

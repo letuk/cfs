@@ -1,0 +1,33 @@
+#undef GAUGEHDR_VAR_NAME
+#define GAUGEHDR_VAR_NAME flaps_gauge
+
+extern GAUGEHDR GAUGEHDR_VAR_NAME;
+extern ELEMENT_HEADER* flaps_elements;
+extern MOUSERECT flaps_mouse[];
+
+// GLOBAL: P51D 0x20fc4588
+char flaps_name[] = "Flaps\0";
+
+// GLOBAL: P51D 0x20fc4590
+GAUGE_HEADER(36, flaps_name, &flaps_elements, flaps_mouse, 0)
+
+// GLOBAL: P51D 0x20fc4600
+MAKE_ICON(flaps_position, BMP_FLAPS_POSITION_0, 0, 0,
+    IMAGE_USE_ERASE | IMAGE_USE_TRANSPARENCY, 0, 0, 0,
+    FLAPS_HANDLE_POS, 0, ICON_SWITCH_TYPE_SET_CUR_USING_RANGE, 5, 16384, 0)
+
+// GLOBAL: P51D 0x20fc4688
+ELEMENT_HEADER* flaps_positions[] = { &flaps_position.header, 0 };
+
+// GLOBAL: P51D 0x20fc4690
+MAKE_STATIC(flaps_background, BMP_FLAPS_BACKGROUND, flaps_positions, 0,
+    IMAGE_USE_TRANSPARENCY | IMAGE_NO_STATIC_BLENDING, 0, 0, 0)
+
+// GLOBAL: P51D 0x20fc46ec
+ELEMENT_HEADER* flaps_elements = &flaps_background.header;
+
+// GLOBAL: P51D 0x20fc46f0
+MOUSE_BEGIN(flaps_mouse, HELPID_P51_FLAPS, 0, 0)
+    MOUSE_CHILD_EVENT(0, 0, 36, 38, CURSOR_DOWNARROW, MOUSE_LEFTSINGLE, KEY_FLAPS_DECR)
+    MOUSE_CHILD_EVENT(0, 38, 36, 38, CURSOR_UPARROW, MOUSE_LEFTSINGLE, KEY_FLAPS_INCR)
+MOUSE_END

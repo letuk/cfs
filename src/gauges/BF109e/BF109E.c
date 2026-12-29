@@ -3,23 +3,11 @@
 #include <windows.h>
 #include <string.h>
 #include <fs6/gauges.h>
-#include "help_ids.h"
-#include "key_events.h"
+#include "../common/help_ids.h"
+#include "../common/key_events.h"
 #include "resources/resource.h"
 
-// Original: BF109e.gau 0x20b01000
-// FUNCTION: BF109E 0x20b01000
-BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
-{
-    switch (reason) {
-    case DLL_PROCESS_ATTACH:
-        DisableThreadLibraryCalls(instance);
-        break;
-    case DLL_PROCESS_DETACH:
-        break;
-    }
-    return TRUE;
-}
+#include "../common/entry_point.c"
 
 #include "gauges/airspeed.c"
 #include "gauges/altimeter.c"
@@ -41,22 +29,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
 #include "gauges/turn_indicator.c"
 #include "gauges/thrust_controls.c"
 
-// GLOBAL: BF109E 0x20b06cf4
-int g_moduleUsers;
-
-// Original: BF109e.gau 0x20b01a50
-// FUNCTION: BF109E 0x20b01a50
-void ModuleInit(void)
-{
-    ++g_moduleUsers;
-}
-
-// Original: BF109e.gau 0x20b01a60
-// FUNCTION: BF109E 0x20b01a60
-void ModuleDeinit(void)
-{
-    --g_moduleUsers;
-}
+#include "../common/module_users.c"
 
 // GLOBAL: BF109E 0x20b06c58
 GAUGESLINKAGE Linkage = {
@@ -85,4 +58,4 @@ GAUGESLINKAGE Linkage = {
     }
 };
 
-#include "gauge_routines.c"
+#include "../common/gauge_routines.c"
