@@ -1,0 +1,31 @@
+// Original: ANALYSIS.DLL .rsrc
+#include <winver.h>
+
+LANGUAGE 9, 1
+
+1 VERSIONINFO
+ FILEVERSION 1,0,0,5020
+ PRODUCTVERSION 1,0,0,5020
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0
+ FILEOS VOS_DOS_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "Microsoft Corporation\0"
+            VALUE "FileDescription", "Combat Simulator Module\0"
+            VALUE "FileVersion", "1.0.5020\0"
+            VALUE "LegalCopyright", "Copyright © 1983-1998 Microsoft Corporation. All Rights Reserved.\0"
+            VALUE "ProductName", "Microsoft Combat Flight Simulator\0"
+            VALUE "ProductVersion", "1.0.5020\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

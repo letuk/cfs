@@ -5,7 +5,7 @@ repository root in PowerShell. Keep the retail images at these paths under
 `original/Combat Flight Simulator/`: `COMBATFS.EXE`, `sim/SIM1.sim`,
 `modules/MAIN.DLL`, `modules/FE.DLL`, `modules/NUMERIC.DLL`,
 `modules/FLIGHT.DLL`, `modules/UTIL.DLL`, `modules/BOOSTER.DLL`, `modules/CHAIN.DLL`,
-`modules/WINMSG.DLL`, `modules/ACONTAIN.DLL`, `modules/ADVDRV.DLL`, `gauges/BF109e.gau`, `gauges/FW190a.gau`, `gauges/P47d.gau` and `gauges/P51d.gau`.
+`modules/WINMSG.DLL`, `modules/ACONTAIN.DLL`, `modules/ADVDRV.DLL`, `modules/ANALYSIS.DLL`, `gauges/BF109e.gau`, `gauges/FW190a.gau`, `gauges/P47d.gau` and `gauges/P51d.gau`.
 
 | Command | Effect |
 | --- | --- |
@@ -25,14 +25,16 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\build.cmd WINMSG` | Build only the message window module |
 | `.\build.cmd ACONTAIN` | Build only the aircraft container module |
 | `.\build.cmd ADVDRV` | Build only the adventure module |
+| `.\build.cmd ANALYSIS` | Build only the flight analysis module |
+| `.\build.cmd ANALYSIS_reference` | Build ANALYSIS with the [C++ version](modules/ANALYSIS.md#readable-reference) of its assembler part |
 | `.\build.cmd BF109E` | Build only the gauges of the Bf 109 E. FW190A, P47D and P51D work the same way |
 | `.\build.cmd clean` | Remove the contents of build, including reports |
 | `.\build.cmd rebuild` | Clean and build all targets |
 | `.\report.ps1` | Compare all targets and write the overview |
 | `.\report.ps1 -Target SIM1,FE` | Compare only these targets and update the overview |
 
-`report.ps1` has no reports for FE_reference, NUMERIC_reference and
-UTIL_reference.
+`report.ps1` has no reports for FE_reference, NUMERIC_reference,
+UTIL_reference and ANALYSIS_reference.
 
 Each module builds in `build/<target>/` using the pinned Python environment
 and VC5 NMAKE. The dependency scanner follows project includes and generates
@@ -67,7 +69,7 @@ operands; they do not distinguish relocation differences from code changes.
 .venv/Scripts/python scripts/comparison/compare_bytes.py "original/Combat Flight Simulator/sim/SIM1.sim" build/SIM1/SIM1.sim build/reports/SIM1.json
 ```
 
-COMBATFS, ACONTAIN and ADVDRV also link the same objects without the debug directory into
+COMBATFS, ACONTAIN, ADVDRV and ANALYSIS also link the same objects without the debug directory into
 `build/tests/<target>`. Use this image for retail data addresses and raw
 byte counts. The command below checks that the code sections and symbols
 in both maps agree before using the PDB build's addresses and sizes.
@@ -156,7 +158,7 @@ order. All use the module's normal compiler options. VC5 LINK then allocates
 these symbols after regular zero-initialized data with size-dependent
 alignment. Naming them in `/ORDER` moved them ahead of that data in tests.
 The split is a reconstruction technique. The retail object boundaries are
-unknown. ADVDRV uses the same method with `ADVDRV.common`.
+unknown. ADVDRV and ANALYSIS use the same method with `ADVDRV.common` and `ANALYSIS.common`.
 
 `COMBATFS.order` ends at `__CxxFrameHandler`. VC5 resolves the legacy
 `strcmpi` and `strupr` names through `OLDNAMES.LIB` before searching the

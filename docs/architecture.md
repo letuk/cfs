@@ -19,6 +19,7 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/modules/WINMSG](../src/modules/WINMSG) | Window with text messages. C source |
 | [src/modules/ACONTAIN](../src/modules/ACONTAIN) | Installed aircraft, their visual models and the preview in dialogs. C source |
 | [src/modules/ADVDRV](../src/modules/ADVDRV) | Interpreter for adventures, lessons and challenges. C source |
+| [src/modules/ANALYSIS](../src/modules/ANALYSIS) | Recording and graphs of landings, courses and maneuvers. MASM and C source |
 | [src/gauges/BF109e](../src/gauges/BF109e) | Instruments of the Bf 109 E panel |
 | [src/gauges/FW190a](../src/gauges/FW190a) | Instruments of the Fw 190 A panel |
 | [src/gauges/P47d](../src/gauges/P47d) | Instruments of the P-47 D panel |
@@ -43,7 +44,7 @@ sets where they affect VC5 scheduling. SIM1 uses the PDB-derived GLOBAL
 layout to check the offsets of its partial state view.
 
 `<fs6/module_calls.inc>` has the MASM macros for calls of other modules, which FE,
-NUMERIC and UTIL share.
+NUMERIC, UTIL and ANALYSIS share.
 
 `<fs6/gauges.h>` describes the elements, headers and services that gauge modules share with
 PANELS.DLL.
