@@ -14,3 +14,8 @@ targets:
     source-root: src/modules/MAIN
     hash:
       sha256: 17f1c764646c213d17133c9e7bd7877857293779ae71d2e2254d057796e7f26d
+  FE:
+    filename: FE.DLL
+    source-root: src/modules/FE
+    hash:
+      sha256: d57b19a48e5dc96b068684d193859e4a2fa6c87fde53a0074b8383d01fbd2689

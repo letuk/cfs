@@ -2,8 +2,8 @@
 
 Follow [toolchain setup](toolchain.md) first. Run commands from the
 repository root in PowerShell. Keep the retail images at these paths under
-`original/Combat Flight Simulator/`: `COMBATFS.EXE`, `sim/SIM1.sim` and
-`modules/MAIN.DLL`.
+`original/Combat Flight Simulator/`: `COMBATFS.EXE`, `sim/SIM1.sim`,
+`modules/MAIN.DLL` and `modules/FE.DLL`.
 
 | Command | Effect |
 | --- | --- |
@@ -11,6 +11,7 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\build.cmd COMBATFS` | Build only the host |
 | `.\build.cmd SIM1` | Build only the simulator module |
 | `.\build.cmd MAIN` | Build only the command and dialog module |
+| `.\build.cmd FE` | Build only the scenery database module |
 | `.\build.cmd clean` | Remove the contents of build, including reports |
 | `.\build.cmd rebuild` | Clean and build all targets |
 | `.\report.ps1` | Generate HTML and JSON comparisons for all targets |

@@ -15,7 +15,7 @@ if ($LASTEXITCODE -eq 0) { .\report.ps1 }
 ```
 
 Open `build/reports/<target>.html` to inspect function matches and assembly
-differences. The targets are COMBATFS, SIM1 and MAIN.
+differences. The targets are COMBATFS, SIM1, MAIN and FE.
 
 ## Project guide
 
@@ -25,3 +25,4 @@ differences. The targets are COMBATFS, SIM1 and MAIN.
 - [COMBATFS host and module services](docs/modules/COMBATFS.md)
 - [SIM1 flight dynamics](docs/modules/SIM1.md)
 - [MAIN command and dialog module](docs/modules/MAIN.md)
+- [FE scenery database and library module](docs/modules/FE.md)

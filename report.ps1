@@ -1,4 +1,4 @@
-param([ValidateSet('COMBATFS', 'SIM1', 'MAIN')][string]$Target)
+param([ValidateSet('COMBATFS', 'SIM1', 'MAIN', 'FE')][string]$Target)
 
 $ErrorActionPreference = 'Stop'
 $reccmp = Join-Path $PSScriptRoot '.venv/Scripts'
@@ -6,7 +6,7 @@ $build = Join-Path $PSScriptRoot 'build'
 $reports = Join-Path $build 'reports'
 $original = Join-Path $PSScriptRoot 'original/Combat Flight Simulator'
 
-$targets = [ordered]@{ COMBATFS = 'COMBATFS.EXE'; SIM1 = 'SIM1.sim'; MAIN = 'MAIN.DLL' }
+$targets = [ordered]@{ COMBATFS = 'COMBATFS.EXE'; SIM1 = 'SIM1.sim'; MAIN = 'MAIN.DLL'; FE = 'FE.DLL' }
 $selected = if ($Target) { $Target.ToUpperInvariant() } else { $targets.Keys }
 foreach ($name in $selected) {
     foreach ($file in $targets[$name], "$name.pdb") {
