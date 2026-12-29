@@ -25,8 +25,8 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\build.cmd BF109E` | Build only the gauges of the Bf 109 E. FW190A, P47D and P51D work the same way |
 | `.\build.cmd clean` | Remove the contents of build, including reports |
 | `.\build.cmd rebuild` | Clean and build all targets |
-| `.\report.ps1` | Generate HTML and JSON comparisons for all targets |
-| `.\report.ps1 -Target SIM1` | Generate only the SIM1 comparison |
+| `.\report.ps1` | Compare all targets and write the overview |
+| `.\report.ps1 -Target SIM1,FE` | Compare only these targets and update the overview |
 
 `report.ps1` has no reports for FE_reference, NUMERIC_reference and
 UTIL_reference.
@@ -44,7 +44,10 @@ from the VC5 media. Its order file uses `*directplay_storage.obj` to place
 the compiler-generated local functions together. The final entries order
 import thunks and CRT code. The separate imports response file controls IAT order.
 
-Reports are in `build/reports/<target>.html` and `build/reports/<target>.json`.
+`build/reports/index.html` lists all targets with their scores and links to
+`<target>.html` with the assembly differences. `OVERVIEW.md` has the same table
+as text, `<target>.json` the data and `<target>.log` the output of reccmp.
+The targets come from [reccmp-project.yml](../reccmp-project.yml).
 Scores measure the discovered comparison set. Check individual matches at
 the original addresses when reviewing a change. The reports do not measure
 the fraction of the full binary reconstructed.

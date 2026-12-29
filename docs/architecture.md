@@ -59,7 +59,7 @@ across subsystems. Never reach into another binary's private source tree.
 3. Create a makefile in `scripts/build/` following SIM1.mak. Set SOURCE
    relative to the module output directory. List one object per line in
    link order. Each compiled unit needs a unique stem within its module.
-4. Register the target in [build.cmd](../build.cmd) and [report.ps1](../report.ps1).
-   Include its original directory in discovery. Document results in `docs/modules/`.
+4. Register the target in [build.cmd](../build.cmd). The report takes it from
+   reccmp-project.yml. Document results in `docs/modules/`.
 5. Check the focused build, the default build and the before/after scores
    of all existing modules. Verify shared ABI changes in both C and C++.

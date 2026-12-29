@@ -14,9 +14,10 @@ from the repository root in PowerShell.
 if ($LASTEXITCODE -eq 0) { .\report.ps1 }
 ```
 
-Open `build/reports/<target>.html` to inspect function matches and assembly
-differences. The targets are COMBATFS, SIM1, MAIN, FE,
-NUMERIC, FLIGHT, UTIL, BOOSTER, CHAIN, BF109E, FW190A, P47D and P51D.
+Open `build/reports/index.html` for an overview of all targets. It links to the
+function matches and assembly differences of each one.
+The targets are COMBATFS, SIM1, MAIN, FE, NUMERIC, FLIGHT, UTIL, BOOSTER,
+CHAIN, BF109E, FW190A, P47D and P51D.
 
 ## Project guide
 
