@@ -4,7 +4,7 @@ import re
 import sys
 
 FUNCTION = re.compile(r"^; FUNCTION: (\w+) (0x[0-9a-f]+)\n(\w+) PROC\b(.*)", re.M)
-GLOBAL = re.compile(r"^; GLOBAL: (\w+) (0x[0-9a-f]+)\n(\w+) ", re.M)
+GLOBAL = re.compile(r"^; GLOBAL: (\w+) (0x[0-9a-f]+)\n(?:COMM (?:C )?)?(\w+)[ :]", re.M)
 CONTINUATION = re.compile(r"\\\n\s*")
 PARAMETER = re.compile(r"\w+:DWORD\b")
 

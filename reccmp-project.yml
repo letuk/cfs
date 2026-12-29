@@ -14,6 +14,13 @@ targets:
     source-root: src/modules/MAIN
     hash:
       sha256: 17f1c764646c213d17133c9e7bd7877857293779ae71d2e2254d057796e7f26d
+  NUMERIC:
+    filename: NUMERIC.DLL
+    source-root: src/modules/NUMERIC
+    data-sources:
+      - build/NUMERIC/assembler.csv
+    hash:
+      sha256: b45442b64056e1a2a7fe4eb1bc3e3ea03a5fc86c20552805be5b3835d064c118
   FE:
     filename: FE.DLL
     source-root: src/modules/FE

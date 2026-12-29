@@ -23,6 +23,8 @@ def includes(path):
             header = path.parent / local
             if not header.is_file():
                 header = source / local
+            if path.suffix in ASSEMBLER and not header.is_file():
+                header = SDK / local
         if not header.is_file():
             raise FileNotFoundError(f"{path}: missing {local or public}")
         result.append(header.resolve())

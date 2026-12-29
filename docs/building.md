@@ -3,7 +3,7 @@
 Follow [toolchain setup](toolchain.md) first. Run commands from the
 repository root in PowerShell. Keep the retail images at these paths under
 `original/Combat Flight Simulator/`: `COMBATFS.EXE`, `sim/SIM1.sim`,
-`modules/MAIN.DLL` and `modules/FE.DLL`.
+`modules/MAIN.DLL`, `modules/FE.DLL` and `modules/NUMERIC.DLL`.
 
 | Command | Effect |
 | --- | --- |
@@ -13,12 +13,14 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\build.cmd MAIN` | Build only the command and dialog module |
 | `.\build.cmd FE` | Build only the scenery database module |
 | `.\build.cmd FE_reference` | Build FE with the [C++ version](modules/FE.md#readable-reference) of its assembler part |
+| `.\build.cmd NUMERIC` | Build only the text conversion module |
+| `.\build.cmd NUMERIC_reference` | Build NUMERIC with the [C++ version](modules/NUMERIC.md#readable-reference) of its assembler part |
 | `.\build.cmd clean` | Remove the contents of build, including reports |
 | `.\build.cmd rebuild` | Clean and build all targets |
 | `.\report.ps1` | Generate HTML and JSON comparisons for all targets |
 | `.\report.ps1 -Target SIM1` | Generate only the SIM1 comparison |
 
-`report.ps1` has no report for FE_reference.
+`report.ps1` has no reports for FE_reference and NUMERIC_reference.
 
 Each module builds in `build/<target>/` using the pinned Python environment
 and VC5 NMAKE. The dependency scanner follows project includes and generates
@@ -111,6 +113,14 @@ instructions.
 `--diff` prints the differences, `--function` selects one function and `--data`
 checks initialized globals. Run it with `--help` for all options. The reccmp
 report remains the reference for scores.
+
+`scripts/comparison/match_assembler.py` does the same for one assembler source. It
+compares all code and initialized data bytes, with addresses resolved through the
+annotations, and reports IDENTICAL or the differing ranges:
+
+```powershell
+.venv/Scripts/python scripts/comparison/match_assembler.py NUMERIC src/modules/NUMERIC/parsing/value_parser.asm
+```
 
 ### COMBATFS link order
 

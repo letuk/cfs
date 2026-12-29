@@ -1,4 +1,4 @@
-param([ValidateSet('COMBATFS', 'SIM1', 'MAIN', 'FE')][string]$Target)
+param([ValidateSet('COMBATFS', 'SIM1', 'MAIN', 'FE', 'NUMERIC')][string]$Target)
 
 $ErrorActionPreference = 'Stop'
 $reccmp = Join-Path $PSScriptRoot '.venv/Scripts'
@@ -6,7 +6,7 @@ $build = Join-Path $PSScriptRoot 'build'
 $reports = Join-Path $build 'reports'
 $original = Join-Path $PSScriptRoot 'original/Combat Flight Simulator'
 
-$targets = [ordered]@{ COMBATFS = 'COMBATFS.EXE'; SIM1 = 'SIM1.sim'; MAIN = 'MAIN.DLL'; FE = 'FE.DLL' }
+$targets = [ordered]@{ COMBATFS = 'COMBATFS.EXE'; SIM1 = 'SIM1.sim'; MAIN = 'MAIN.DLL'; FE = 'FE.DLL'; NUMERIC = 'NUMERIC.DLL' }
 $selected = if ($Target) { $Target.ToUpperInvariant() } else { $targets.Keys }
 foreach ($name in $selected) {
     foreach ($file in $targets[$name], "$name.pdb") {
@@ -17,8 +17,9 @@ foreach ($name in $selected) {
 }
 
 # reccmp reads annotations from C and C++ only.
-if (Test-Path -LiteralPath (Join-Path $build 'FE') -PathType Container) {
-    & "$reccmp/python.exe" (Join-Path $PSScriptRoot 'scripts/comparison/assembler_symbols.py') FE (Join-Path $PSScriptRoot 'src/modules/FE') (Join-Path $build 'FE/assembler.csv')
+foreach ($name in 'FE', 'NUMERIC') {
+    if (!(Test-Path -LiteralPath (Join-Path $build $name) -PathType Container)) { continue }
+    & "$reccmp/python.exe" (Join-Path $PSScriptRoot 'scripts/comparison/assembler_symbols.py') $name (Join-Path $PSScriptRoot "src/modules/$name") (Join-Path $build "$name/assembler.csv")
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 

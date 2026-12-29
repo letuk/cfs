@@ -55,7 +55,8 @@ Alignment and padding show three objects:
 | boosters/booster_cache.asm | 0x20736070 | Boosters |
 | textures/texture_strings.asm | 0x20736820 | Texture decompression |
 
-`module/common.inc` is the common head, `module/macros.inc` has the call macros,
+`module/common.inc` is the common head, `module/macros.inc` has the call macros, which it
+shares with NUMERIC through `include/fs6/module_calls.inc`,
 `module/services.inc` the callback tables and `database/structures.inc` the shared
 structures. The three `*_definitions.inc` files hold records and constants of the
 subsystems. File names, the split into includes, macros, labels and comments are
