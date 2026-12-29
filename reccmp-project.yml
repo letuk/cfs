@@ -28,3 +28,8 @@ targets:
       - build/FE/assembler.csv
     hash:
       sha256: d57b19a48e5dc96b068684d193859e4a2fa6c87fde53a0074b8383d01fbd2689
+  FLIGHT:
+    filename: FLIGHT.DLL
+    source-root: src/modules/FLIGHT
+    hash:
+      sha256: ea63deb21267c8d73ca7058d232553667206954cf3d9db110c37e5e9bb0ac703

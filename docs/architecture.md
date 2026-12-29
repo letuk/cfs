@@ -12,6 +12,7 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/modules/MAIN](../src/modules/MAIN) | Menu commands, settings dialogs, clock, weather, logbook and navigation radios |
 | [src/modules/FE](../src/modules/FE) | Scenery database, station and facility search, boosters, texture files and the scenery library dialogs. MASM and C source |
 | [src/modules/NUMERIC](../src/modules/NUMERIC) | Conversion between values and text. MASM and C source |
+| [src/modules/FLIGHT](../src/modules/FLIGHT) | Flight files, their dialogs and the conversion of old situation files |
 | [scripts/build](../scripts/build) | VC5 environment, module makefiles and dependency scanning |
 | [scripts/analysis](../scripts/analysis) | Ghidra export, PDB extraction, PE inspection and library identification |
 | [scripts/comparison](../scripts/comparison) | Annotation audits, byte comparison and single-unit matching |

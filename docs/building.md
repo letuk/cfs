@@ -3,7 +3,8 @@
 Follow [toolchain setup](toolchain.md) first. Run commands from the
 repository root in PowerShell. Keep the retail images at these paths under
 `original/Combat Flight Simulator/`: `COMBATFS.EXE`, `sim/SIM1.sim`,
-`modules/MAIN.DLL`, `modules/FE.DLL` and `modules/NUMERIC.DLL`.
+`modules/MAIN.DLL`, `modules/FE.DLL`, `modules/NUMERIC.DLL` and
+`modules/FLIGHT.DLL`.
 
 | Command | Effect |
 | --- | --- |
@@ -15,6 +16,7 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\build.cmd FE_reference` | Build FE with the [C++ version](modules/FE.md#readable-reference) of its assembler part |
 | `.\build.cmd NUMERIC` | Build only the text conversion module |
 | `.\build.cmd NUMERIC_reference` | Build NUMERIC with the [C++ version](modules/NUMERIC.md#readable-reference) of its assembler part |
+| `.\build.cmd FLIGHT` | Build only the saved flight module |
 | `.\build.cmd clean` | Remove the contents of build, including reports |
 | `.\build.cmd rebuild` | Clean and build all targets |
 | `.\report.ps1` | Generate HTML and JSON comparisons for all targets |
