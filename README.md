@@ -17,7 +17,7 @@ if ($LASTEXITCODE -eq 0) { .\report.ps1 }
 Open `build/reports/index.html` for an overview of all targets. It links to the
 function matches and assembly differences of each one.
 The targets are COMBATFS, SIM1, MAIN, FE, NUMERIC, FLIGHT, UTIL, BOOSTER,
-CHAIN, BF109E, FW190A, P47D and P51D.
+CHAIN, WINMSG, BF109E, FW190A, P47D and P51D.
 
 ## Project guide
 
@@ -33,4 +33,5 @@ CHAIN, BF109E, FW190A, P47D and P51D.
 - [UTIL utility module](docs/modules/UTIL.md)
 - [BOOSTER scenery cache module](docs/modules/BOOSTER.md)
 - [CHAIN event module](docs/modules/CHAIN.md)
+- [WINMSG message window module](docs/modules/WINMSG.md)
 - [Gauge modules](docs/modules/GAUGES.md)

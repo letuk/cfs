@@ -18,6 +18,7 @@
       { "name": "modules/UTIL.DLL", "sha1": "b88b8c1950227fee32db752b90f8647e9ad8e5c7", "crc32": "dc012d6b", "size": 29696 },
       { "name": "modules/BOOSTER.DLL", "sha1": "01315db43084e37fd6af1a7fa688efbaa0ac7120", "crc32": "1dc39365", "size": 13824 },
       { "name": "modules/CHAIN.DLL", "sha1": "a25e414aae04db5ea4e040377618efa5140b3654", "crc32": "45c5b10c", "size": 7680 },
+      { "name": "modules/WINMSG.DLL", "sha1": "a0cacccc24470b6c72d5337b6a7e2e4b0754cf77", "crc32": "1dd59bb1", "size": 8704 },
       { "name": "gauges/BF109e.gau", "sha1": "f4d82c4a01eee21f692c25353d9e19f73b6b5cbd", "crc32": "98cbb31a", "size": 1725440 },
       { "name": "gauges/FW190a.gau", "sha1": "2967dd72b0e5975eab5d4e4263a2ec031d4672f5", "crc32": "bdca9408", "size": 795648 },
       { "name": "gauges/P47d.gau", "sha1": "592437a7b4fc24cbd8b9ae7414d319893e16b714", "crc32": "78449b45", "size": 986624 },
@@ -31,5 +32,5 @@
   "approach": "Matching decompilation to C, C++ and MASM, compared per function with reccmp",
   "started": "2026-12-04",
   "maintainers": [{ "name": "letuk", "link": "https://github.com/letuk" }],
-  "notes": "Work covers COMBATFS.EXE, SIM1.sim, MAIN.DLL, FE.DLL, NUMERIC.DLL, FLIGHT.DLL, UTIL.DLL, BOOSTER.DLL, CHAIN.DLL, BF109e.gau, FW190a.gau, P47d.gau and P51d.gau. The rebuilt binaries are incomplete and serve for comparison. original.sha1 is the hash of COMBATFS.EXE. The repository contains no original game resources; the build extracts them from the user's own installation."
+  "notes": "Work covers COMBATFS.EXE, SIM1.sim, MAIN.DLL, FE.DLL, NUMERIC.DLL, FLIGHT.DLL, UTIL.DLL, BOOSTER.DLL, CHAIN.DLL, WINMSG.DLL, BF109e.gau, FW190a.gau, P47d.gau and P51d.gau. The rebuilt binaries are incomplete and serve for comparison. original.sha1 is the hash of COMBATFS.EXE. The repository contains no original game resources; the build extracts them from the user's own installation."
 }
