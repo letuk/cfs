@@ -45,6 +45,11 @@ targets:
     source-root: src/modules/BOOSTER
     hash:
       sha256: 80bfcda24c17398e9c0bc4ed0ae235c9f4394efe1fe00d3af8c316e721f8807d
+  CHAIN:
+    filename: CHAIN.DLL
+    source-root: src/modules/CHAIN
+    hash:
+      sha256: cfe57cd5dcef77fa4c9d2bd3ba50b87b69bbe6d01398b75b7234fdac96b69508
   BF109E:
     filename: BF109e.gau
     source-root: src/gauges

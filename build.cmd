@@ -16,6 +16,7 @@ if /i "%~1"=="FLIGHT" goto flight
 if /i "%~1"=="UTIL" goto util
 if /i "%~1"=="UTIL_reference" goto util_reference
 if /i "%~1"=="BOOSTER" goto booster
+if /i "%~1"=="CHAIN" goto chain
 if /i "%~1"=="BF109E" goto bf109e
 if /i "%~1"=="FW190A" goto fw190a
 if /i "%~1"=="P47D" goto p47d
@@ -55,6 +56,9 @@ if /i "%~1"=="UTIL_reference" exit /b 0
 :booster
 call :module BOOSTER BOOSTER.DLL || exit /b 1
 if /i "%~1"=="BOOSTER" exit /b 0
+:chain
+call :module CHAIN CHAIN.DLL || exit /b 1
+if /i "%~1"=="CHAIN" exit /b 0
 :bf109e
 call :module BF109E BF109e.gau || exit /b 1
 if /i "%~1"=="BF109E" exit /b 0
@@ -91,5 +95,5 @@ where pwsh.exe >nul 2>nul && set "shell=pwsh.exe"
 exit /b %errorlevel%
 
 :usage
-echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|UTIL^|UTIL_reference^|BOOSTER^|BF109E^|FW190A^|P47D^|P51D^|clean^|rebuild] 1>&2
+echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|UTIL^|UTIL_reference^|BOOSTER^|CHAIN^|BF109E^|FW190A^|P47D^|P51D^|clean^|rebuild] 1>&2
 exit /b 1
