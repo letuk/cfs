@@ -55,9 +55,11 @@ unsigned char* SkipEdge(unsigned char* code);
 unsigned char* SkipChange(unsigned char* code);
 unsigned char* SkipSound(unsigned char* code);
 
+typedef unsigned char* (*SkipFunction)(unsigned char* code);
+
 // In the order of g_statements
 // GLOBAL: ADVDRV 0x2061b338
-unsigned char* (*g_skipOperands[])(unsigned char* code) = {
+SkipFunction g_skipOperands[] = {
     SkipNothing, SkipTarget, SkipIf, SkipFourExpressions, SkipNext, SkipTarget, SkipNothing, SkipTargetList,
     SkipTargetList, SkipTwoExpressions, SkipTarget, SkipTarget, SkipExpressionAndTarget, SkipPrintItems,
     SkipSound, 0, SkipPrintItems, SkipWait, SkipNothing, SkipNothing, SkipNothing, SkipNothing,
@@ -363,6 +365,12 @@ unsigned char* SkipSound(unsigned char* code)
     return SkipText(code);
 }
 
+// Reconstruction-only inline helper.
+__inline SkipFunction GetSkipFunction(unsigned char statement)
+{
+    return g_skipOperands[statement];
+}
+
 // Retail does not check the statement. An unknown one calls whatever follows the table.
 // Original: ADVDRV.DLL 0x20618750
 // FUNCTION: ADVDRV 0x20618750
@@ -370,10 +378,13 @@ void WalkProgram(void)
 {
     unsigned char* next = g_program;
 
-    while ((unsigned)(next - g_program) < g_header.variablesOffset) {
-        unsigned char statement = *next++;
+    if ((unsigned)(next - g_program) < g_header.variablesOffset) {
+        do {
+            unsigned char statement = *next++;
+            SkipFunction skip = GetSkipFunction(statement);
 
-        next = g_skipOperands[statement](next);
+            next = skip(next);
+        } while ((unsigned)(next - g_program) < g_header.variablesOffset);
     }
 }
 

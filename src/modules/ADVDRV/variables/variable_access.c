@@ -260,7 +260,7 @@ double GetAdfFrequency(const Variable* variable)
 
     frequency = ImportTable.global.state->adf_500_hz ? ((ImportTable.global.state->adf_ext_freq >> 8) & 15) * 1000.0 : 0.0;
     code = ImportTable.global.state->adf_freq;
-    frequency += ((code >> 8) & 15) * 100.0 + ((code >> 4) & 15) * 10.0 + (code & 15);
+    frequency += ((code >> 8) & 15) * 100.0 + (((code >> 4) & 15) * 10.0 + (code & 15));
     if (ImportTable.global.state->adf_500_hz)
         frequency += (ImportTable.global.state->adf_ext_freq & 15) * 0.1;
     return frequency;
@@ -433,10 +433,10 @@ double GetAdfAltitude(const Variable* variable)
 // FUNCTION: ADVDRV 0x20614890
 double GetAdfBearing(const Variable* variable)
 {
-    unsigned bearing = ImportTable.global.state->adf_needle << 16;
+    const GLOBAL* state = ImportTable.global.state;
+    unsigned bearing = (state->adf_needle << 16) - (state->magvar << 16);
 
-    bearing -= ImportTable.global.state->magvar << 16;
-    bearing += ImportTable.global.state->plane0time.heading;
+    bearing += state->plane0time.heading;
     return bearing * DEGREES_PER_UNIT;
 }
 
@@ -491,7 +491,8 @@ double GetTransponderCode(const Variable* variable)
 {
     unsigned code = FIELD(unsigned short);
 
-    return (code & 15) + ((code >> 12) & 15) * 1000.0 + ((code >> 4) & 15) * 10.0 + ((code >> 8) & 15) * 100.0;
+    return ((code >> 8) & 15) * 100.0 +
+        (((code >> 4) & 15) * 10.0 + (code & 15) + ((code >> 12) & 15) * 1000.0);
 }
 
 // Magnetic direction of the movement during the last seconds, or the heading if the
