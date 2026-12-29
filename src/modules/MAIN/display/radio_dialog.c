@@ -53,64 +53,64 @@ unsigned short g_adfExtension = 0x0c86;
 
 // Selects the gauge that is hidden when VOR 2 and ADF are both visible.
 // GLOBAL: MAIN 0x20952688
-unsigned char g_keepAdfGauge;
+static unsigned char g_keepAdfGauge = 0;
 
 // GLOBAL: MAIN 0x20952690
-unsigned short g_nav1Course;
+static unsigned short g_nav1Course = 0;
 
 // GLOBAL: MAIN 0x20952694
-unsigned char g_nav1Code;
+static unsigned char g_nav1Code = 0;
 
 // GLOBAL: MAIN 0x2095269c
-unsigned short g_nav2Course;
+static unsigned short g_nav2Course = 0;
 
 // GLOBAL: MAIN 0x209526a0
-unsigned short g_localizerConflict;
+static unsigned short g_localizerConflict = 0;
 
 // GLOBAL: MAIN 0x209526a8
-char g_nav1FrequencyText[8];
+static char g_nav1FrequencyText[8] = { 0 };
 
 // GLOBAL: MAIN 0x209526b8
-char g_nav1CourseText[4];
+static char g_nav1CourseText[4] = { 0 };
 
 // GLOBAL: MAIN 0x209526c0
-char g_nav1LatitudeText[21];
+static char g_nav1LatitudeText[21] = { 0 };
 
 // GLOBAL: MAIN 0x209526d8
-char g_nav1LongitudeText[21];
+static char g_nav1LongitudeText[21] = { 0 };
 
 // GLOBAL: MAIN 0x209526f0
-char g_nav2FrequencyText[8];
+static char g_nav2FrequencyText[8] = { 0 };
 
 // GLOBAL: MAIN 0x20952700
-char g_nav2CourseText[4];
+static char g_nav2CourseText[4] = { 0 };
 
 // GLOBAL: MAIN 0x20952708
-char g_nav2LatitudeText[21];
+static char g_nav2LatitudeText[21] = { 0 };
 
 // GLOBAL: MAIN 0x20952720
-char g_nav2LongitudeText[21];
+static char g_nav2LongitudeText[21] = { 0 };
 
 // GLOBAL: MAIN 0x20952738
-char g_transponderText[6];
+static char g_transponderText[6] = { 0 };
 
 // GLOBAL: MAIN 0x20952740
-char g_adfFrequencyText[7];
+static char g_adfFrequencyText[7] = { 0 };
 
 // GLOBAL: MAIN 0x20952748
-char g_adfLatitudeText[21];
+static char g_adfLatitudeText[21] = { 0 };
 
 // GLOBAL: MAIN 0x20952760
-char g_adfLongitudeText[21];
+static char g_adfLongitudeText[21] = { 0 };
 
 // GLOBAL: MAIN 0x20952778
-LATLONALT g_nav1Position;
+static LATLONALT g_nav1Position = { 0 };
 
 // GLOBAL: MAIN 0x20952790
-LATLONALT g_nav2Position;
+static LATLONALT g_nav2Position = { 0 };
 
 // GLOBAL: MAIN 0x209527a8
-LATLONALT g_adfPosition;
+static LATLONALT g_adfPosition = { 0 };
 
 // GLOBAL: MAIN 0x2094f468
 RadioDialog g_radioDialog = {

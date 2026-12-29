@@ -94,13 +94,13 @@ static int CopyArea(AreaDialog* dialog);
 // GLOBAL: MAIN 0x20951fa8
 AreaPosition g_areaPositions[AREA_COUNT];
 // GLOBAL: MAIN 0x20952030
-int g_areaActive[AREA_COUNT];
+static int g_areaActive[AREA_COUNT] = { 0 };
 // GLOBAL: MAIN 0x20952040
-AreaWeather g_areaWeather[AREA_COUNT];
+static AreaWeather g_areaWeather[AREA_COUNT] = { 0 };
 // GLOBAL: MAIN 0x20952198
-char g_areaNames[AREA_COUNT][30];
+static char g_areaNames[AREA_COUNT][30] = { 0 };
 // GLOBAL: MAIN 0x209521f4
-unsigned short g_globalAreaCourse;
+static unsigned short g_globalAreaCourse = 0;
 
 // GLOBAL: MAIN 0x20956600
 char g_areaNameTexts[AREA_COUNT][30];

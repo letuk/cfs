@@ -2,22 +2,19 @@ TARGET=MAIN
 IMAGE=MAIN.DLL
 SOURCE=..\..\src\modules\MAIN
 # Retail has no unused import thunks and shares identical external functions
-# such as AcceptDialog, as LINK 5.0 does with /OPT:REF. The cumulus transfer
-# routines are unreferenced assembler in retail and have to be requested.
+# such as AcceptDialog, as LINK 5.0 does with /OPT:REF.
 LINK_OPT=/opt:ref
-LDFLAGS=/dll /entry:DllMain@12 /base:0x20930000 \
-    /include:?TransferCumulus@@YGXAAUCumulusTransfer@@@Z \
-    /include:?ImportCumulus@@YGGG_N@Z
+LDFLAGS=/dll /entry:DllMain@12 /base:0x20930000
 LIBS=main.res msvcrt.lib kernel32.lib user32.lib gdi32.lib
 LIB_DEPS=main.res
 
-# Objects follow the retail address order of the subsystems.
+# Objects follow the retail address order. Nine of them are assembler.
 OBJECTS= \
     linkage.obj \
     entry.obj \
     lifecycle.obj \
     application_dialogs.obj \
-    axis_indicator.obj \
+    axis_lines.obj \
     atc_dialog.obj \
     text_tokens.obj \
     checklist_window.obj \
@@ -29,14 +26,9 @@ OBJECTS= \
     aircraft_dialog.obj \
     sky_dialog.obj \
     area_dialog.obj \
-    efis.obj \
-    sky.obj \
-    sky_data.obj \
-    daylight.obj \
-    cloud_seeds.obj \
-    cloud_layers.obj \
-    cloud_motion.obj \
-    cloud_texture.obj \
+    efis_path.obj \
+    sky_clouds.obj \
+    textured_clouds.obj \
     command_dispatch.obj \
     main_menu.obj \
     menu_state.obj \
@@ -44,24 +36,21 @@ OBJECTS= \
     preferences.obj \
     logbook.obj \
     logbook_dialog.obj \
-    logbook_read.obj \
-    logbook_fields.obj \
+    flight_time.obj \
+    flight_log.obj \
     view_dialog.obj \
     radio_dialog.obj \
     performance_modes.obj \
     preferences_dialog.obj \
     hardware_dialog.obj \
+    smoke_model.obj \
     display_smoke.obj \
     startup.obj \
     frame_timing.obj \
+    system_clock.obj \
+    clock_advance.obj \
     spot_view_dialog.obj \
-    navigation_events.obj \
-    station_search.obj \
-    radio_instruments.obj \
-    station_geometry.obj \
-    vor_reception.obj \
-    adf_marker.obj \
-    station_queries.obj \
+    radio_navigation.obj \
     weather_dialog.obj \
     weather_fields.obj \
     weather_validation.obj \

@@ -112,12 +112,15 @@ typedef struct StationOffset {
     int north;
 } StationOffset;
 
-// navigation_events.cpp
+// The functions and variables below are in radio_navigation.asm. The C++ version of the
+// functions is in reference/navigation.
+
+// Receivers
 extern VOR_INFO_STRUCTURE g_nav1;
 extern VOR_INFO_STRUCTURE g_nav2;
 extern ADF_INFO_STRUCTURE g_adf;
 
-// station_search.cpp
+// Station search
 extern MarkerBeacon g_markers[MAX_MARKERS + 1];
 extern SearchArea g_vorArea;
 extern SearchArea g_adfArea;
@@ -131,25 +134,25 @@ void SearchMarkerBeacons(void); // 0x209443c2
 void UpdateMagneticVariation(void); // 0x2094470f
 void SearchCommunicationStation(void); // 0x20944760
 
-// radio_instruments.cpp
+// Instruments
 extern short g_nav1Deviation;
 extern short g_nav2Deviation;
 void UpdateNav1(void); // 0x20944883
 void UpdateNav2(void); // 0x20944dd2
 
-// station_geometry.cpp
+// Geometry
 extern int g_stationDistance;
 unsigned short GetStationSlope(const LATLONALT* station, const LATLONALT* aircraft); // 0x2094528f
 unsigned MeasureStationOffset(const LATLONALT* station, const LATLONALT* aircraft, StationOffset* offset); // 0x20945372
 
-// vor_reception.cpp
+// Reception
 void CheckVorReception(int distance, VOR_INFO_STRUCTURE* station, int height); // 0x209454f7
 
-// adf_marker.cpp
+// ADF and marker beacons
 void UpdateAdfNeedle(void); // 0x2094572e
 void UpdateMarkerBeacons(void); // 0x20945784
 
-// station_queries.cpp
+// Queries of other modules
 void UpdateDmeDistance(unsigned short flags, const LLA2416* transmitter); // 0x20945bf2
 
 // Reconstruction helper for the common code at 0x20944302 and 0x20945b0b. Packs

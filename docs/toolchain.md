@@ -90,6 +90,16 @@ for some counts, the source form is right and only the context differs. Look
 for natural reasons, such as the order of includes, parameter names or the
 owner of a declaration. Do not add unused declarations to the sources.
 
+### Order of variables
+
+VC5 writes `static` variables without an initializer to `.bss` in an order that depends on their names.
+The order of the declarations has no effect. An explicit `= 0` keeps the order of the declarations, and the
+variables stay in `.bss`. In C, external variables without an initializer become common variables, which the
+linker places behind `.bss`.
+
+This matters for functions that compare a pointer with the end of an array, because reccmp names the
+variable behind it. `StartSmoke` in MAIN is an example.
+
 ### Telling C from C++
 
 A module can mix C and C++ units. The same source can compile differently in

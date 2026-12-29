@@ -55,3 +55,12 @@ list to find the ends of functions. `--functions` adds the entries of a Ghidra e
 .venv/Scripts/python.exe scripts/analysis/disassemble_module.py `
   'original/Combat Flight Simulator/modules/UTIL.DLL' analysis/UTIL --functions analysis/UTIL.c
 ```
+
+`draft_assembler.py` writes a MASM draft of one assembler object. The draft assembles to the
+retail bytes and is only the starting point for readable source. It takes the names from the
+annotations of the module and the headers. `match_assembler.py` checks the source after each step:
+
+```powershell
+.venv/Scripts/python.exe scripts/analysis/draft_assembler.py MAIN `
+  --code 0x20942ff0-0x209431b0 --data 0x20950a30-0x20950a80
+```

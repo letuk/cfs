@@ -8,6 +8,7 @@ if /i "%~1"=="rebuild" if errorlevel 1 exit /b 1
 call scripts\build\environment.cmd || exit /b 1
 if /i "%~1"=="SIM1" goto sim
 if /i "%~1"=="MAIN" goto main
+if /i "%~1"=="MAIN_reference" goto main_reference
 if /i "%~1"=="FE" goto fe
 if /i "%~1"=="FE_reference" goto reference
 if /i "%~1"=="NUMERIC" goto numeric
@@ -37,6 +38,9 @@ if /i "%~1"=="SIM1" exit /b 0
 :main
 call :module MAIN MAIN.DLL || exit /b 1
 if /i "%~1"=="MAIN" exit /b 0
+:main_reference
+call :module MAIN_reference MAIN.DLL || exit /b 1
+if /i "%~1"=="MAIN_reference" exit /b 0
 :fe
 call :module FE FE.DLL || exit /b 1
 if /i "%~1"=="FE" exit /b 0
@@ -115,5 +119,5 @@ where pwsh.exe >nul 2>nul && set "shell=pwsh.exe"
 exit /b %errorlevel%
 
 :usage
-echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|UTIL^|UTIL_reference^|BOOSTER^|CHAIN^|WINMSG^|ACONTAIN^|ADVDRV^|ANALYSIS^|ANALYSIS_reference^|BF109E^|FW190A^|P47D^|P51D^|clean^|rebuild] 1>&2
+echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|MAIN_reference^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|UTIL^|UTIL_reference^|BOOSTER^|CHAIN^|WINMSG^|ACONTAIN^|ADVDRV^|ANALYSIS^|ANALYSIS_reference^|BF109E^|FW190A^|P47D^|P51D^|clean^|rebuild] 1>&2
 exit /b 1

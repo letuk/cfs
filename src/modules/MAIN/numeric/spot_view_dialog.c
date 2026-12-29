@@ -35,20 +35,20 @@ MOUSERECT g_spotRectangles[9] = {
 
 // GLOBAL.time_of_day_master before the preview forced daylight.
 // GLOBAL: MAIN 0x20956488
-volatile unsigned short g_spotSavedTimeOfDay;
+static volatile unsigned short g_spotSavedTimeOfDay = 0;
 
 // GLOBAL: MAIN 0x20956490
-AWIND g_spotWindow;
+static AWIND g_spotWindow = { 0 };
 
 // Heading of the selected view, changed by the mouse and keyboard.
 // GLOBAL: MAIN 0x20956550
-unsigned short* g_spotHeading;
+static unsigned short* g_spotHeading = 0;
 
 // GLOBAL: MAIN 0x20956558
-int g_spotMouseRegistered;
+static int g_spotMouseRegistered = 0;
 
 // GLOBAL: MAIN 0x2095655c
-int g_spotSelection;
+static int g_spotSelection = 0;
 
 // Checks the text of the zoom, distance and altitude fields that belong to the
 // mode of the selected view.

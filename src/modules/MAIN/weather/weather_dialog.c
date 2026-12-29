@@ -119,28 +119,28 @@ WeatherArea* g_weatherArea = g_weatherAreas;
 unsigned short g_presetCover[5] = { 0, 0, 2, 7, 2 };
 
 // GLOBAL: MAIN 0x20956560
-WeatherArea g_weatherAreas[3];
+WeatherArea g_weatherAreas[3] = { 0 };
 
 // GLOBAL: MAIN 0x209565b8
-unsigned short g_cloudBottoms[4];
+unsigned short g_cloudBottoms[4] = { 0 };
 
 // GLOBAL: MAIN 0x209565c8
-unsigned short* g_cloudBottom;
+unsigned short* g_cloudBottom = 0;
 
 // GLOBAL: MAIN 0x209565cc
-int g_simpleMode;
+static int g_simpleMode = 0;
 
 // GLOBAL: MAIN 0x209565d0
-int g_originalWind;
+static int g_originalWind = 0;
 
 // GLOBAL: MAIN 0x209565d4
-int g_originalClouds;
+static int g_originalClouds = 0;
 
 // GLOBAL: MAIN 0x209565d8
-unsigned short g_temperatureRange;
+unsigned short g_temperatureRange = 0;
 
 // GLOBAL: MAIN 0x209565dc
-int g_saveWeather;
+static int g_saveWeather = 0;
 
 static int LoadSimpleWeather(void);
 static int StoreSimpleWeather(void);

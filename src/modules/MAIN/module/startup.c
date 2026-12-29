@@ -25,7 +25,7 @@ typedef enum OpeningScreenTarget {
 } OpeningScreenTarget;
 
 // GLOBAL: MAIN 0x20956480
-int g_menuDelayFrames;
+static int g_menuDelayFrames = 0;
 
 static void DelayMenus(void);
 

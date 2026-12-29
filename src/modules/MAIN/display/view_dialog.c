@@ -35,23 +35,23 @@ MOUSERECT g_previewRectangles[9] = {
 
 // GLOBAL.time_of_day_master before the preview forced daylight.
 // GLOBAL: MAIN 0x209524f0
-volatile unsigned short g_previewSavedTimeOfDay;
+static volatile unsigned short g_previewSavedTimeOfDay = 0;
 
 // GLOBAL: MAIN 0x209524f8
-AWIND g_previewWindow;
+static AWIND g_previewWindow = { 0 };
 
 // GLOBAL: MAIN 0x209525b8
-AWIND g_previewMapWindow;
+static AWIND g_previewMapWindow = { 0 };
 
 // Heading of the selected view, changed by the mouse and keyboard.
 // GLOBAL: MAIN 0x20952678
-unsigned short* g_previewSpotHeading;
+static unsigned short* g_previewSpotHeading = 0;
 
 // GLOBAL: MAIN 0x2095267c
-int g_previewMouseRegistered;
+static int g_previewMouseRegistered = 0;
 
 // GLOBAL: MAIN 0x20952680
-int g_previewSelection;
+static int g_previewSelection = 0;
 
 // Checks the text of the zoom, distance and altitude fields that belong to the
 // mode of the selected view.

@@ -13,6 +13,7 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\build.cmd COMBATFS` | Build only the host |
 | `.\build.cmd SIM1` | Build only the simulator module |
 | `.\build.cmd MAIN` | Build only the command and dialog module |
+| `.\build.cmd MAIN_reference` | Build MAIN with the [C and C++ version](modules/MAIN.md#readable-reference) of its assembler part |
 | `.\build.cmd FE` | Build only the scenery database module |
 | `.\build.cmd FE_reference` | Build FE with the [C++ version](modules/FE.md#readable-reference) of its assembler part |
 | `.\build.cmd NUMERIC` | Build only the text conversion module |
@@ -33,8 +34,8 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\report.ps1` | Compare all targets and write the overview |
 | `.\report.ps1 -Target SIM1,FE` | Compare only these targets and update the overview |
 
-`report.ps1` has no reports for FE_reference, NUMERIC_reference,
-UTIL_reference and ANALYSIS_reference.
+`report.ps1` has no reports for MAIN_reference, FE_reference,
+NUMERIC_reference, UTIL_reference and ANALYSIS_reference.
 
 Each module builds in `build/<target>/` using the pinned Python environment
 and VC5 NMAKE. The dependency scanner follows project includes and generates

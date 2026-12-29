@@ -280,14 +280,15 @@ int InitializeAircraftDialog(void* dialog)
     return 0;
 }
 
+// The linker folds the six functions that do nothing and keeps the lines of this one.
 // Original: MAIN.DLL 0x209346e0
+// FUNCTION: MAIN 0x209346e0
 int CancelAircraftDialog(void* dialog)
 {
     return 0;
 }
 
 // Original: MAIN.DLL 0x209346e0
-// FUNCTION: MAIN 0x209346e0
 int InitializeDemoDialog(void* dialog)
 {
     return 0;

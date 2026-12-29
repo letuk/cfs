@@ -49,54 +49,54 @@ static unsigned short g_leapMonthLengths[12] = { 31, 29, 31, 30, 31, 30, 31, 31,
 static unsigned short g_seasonStartDays[5] = { 80, 172, 264, 355, 0xffff };
 
 // GLOBAL: MAIN 0x20951c20
-static unsigned char g_minute;
+static unsigned char g_minute = 0;
 // GLOBAL: MAIN 0x20951c24
-static unsigned short g_dayOfMonth;
+static unsigned short g_dayOfMonth = 0;
 // GLOBAL: MAIN 0x20951c28
-static unsigned short g_year;
+static unsigned short g_year = 0;
 // GLOBAL: MAIN 0x20951c2c
-static unsigned long g_zuluMinute;
+static unsigned long g_zuluMinute = 0;
 // GLOBAL: MAIN 0x20951c30
-static unsigned long g_zuluHour;
+static unsigned long g_zuluHour = 0;
 // GLOBAL: MAIN 0x20951c34
-static unsigned char g_second;
+static unsigned char g_second = 0;
 // GLOBAL: MAIN 0x20951c38
-static unsigned short g_timeOfDay;
+static unsigned short g_timeOfDay = 0;
 // GLOBAL: MAIN 0x20951c3c
-static unsigned char g_month;
+static unsigned char g_month = 0;
 // GLOBAL: MAIN 0x20951c40
-static unsigned short g_timeOfDayChoice;
+static unsigned short g_timeOfDayChoice = 0;
 // GLOBAL: MAIN 0x20951c44
-static unsigned char g_useDate;
+static unsigned char g_useDate = 0;
 // GLOBAL: MAIN 0x20951c48
-static unsigned char g_useTime;
+static unsigned char g_useTime = 0;
 // GLOBAL: MAIN 0x20951c4c
-static unsigned char g_hour;
+static unsigned char g_hour = 0;
 // GLOBAL: MAIN 0x20951c50
-static int g_resetSeconds;
+static int g_resetSeconds = 0;
 // GLOBAL: MAIN 0x20951c54
-static unsigned short g_season;
+static unsigned short g_season = 0;
 // GLOBAL: MAIN 0x20951c58
-static unsigned short g_dayOfYear;
+static unsigned short g_dayOfYear = 0;
 
 // GLOBAL: MAIN 0x20951c5c
-static char g_monthText[6];
+static char g_monthText[6] = { 0 };
 // GLOBAL: MAIN 0x20951c64
-static char g_dayOfMonthText[6];
+static char g_dayOfMonthText[6] = { 0 };
 // GLOBAL: MAIN 0x20951c6c
-static char g_yearText[6];
+static char g_yearText[6] = { 0 };
 // GLOBAL: MAIN 0x20951c74
-static char g_dayOfYearText[6];
+static char g_dayOfYearText[6] = { 0 };
 // GLOBAL: MAIN 0x20951c80
-static char g_localTimeText[9];
+static char g_localTimeText[9] = { 0 };
 // GLOBAL: MAIN 0x20951c90
-static char g_hourText[6];
+static char g_hourText[6] = { 0 };
 // GLOBAL: MAIN 0x20951c98
-static char g_minuteText[6];
+static char g_minuteText[6] = { 0 };
 // GLOBAL: MAIN 0x20951ca0
-static char g_zuluHourText[6];
+static char g_zuluHourText[6] = { 0 };
 // GLOBAL: MAIN 0x20951ca8
-static char g_zuluMinuteText[6];
+static char g_zuluMinuteText[6] = { 0 };
 
 // GLOBAL: MAIN 0x2094b338
 ClockDialog g_clockDialog = {

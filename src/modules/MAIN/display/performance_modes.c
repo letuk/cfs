@@ -13,7 +13,7 @@ PerformanceMode g_performanceModes[performanceModeCount] = {
 };
 
 // GLOBAL: MAIN 0x20952bec
-int g_windowTitleResolution;
+int g_windowTitleResolution = 0;
 
 // Copies the settings of a performance mode to GLOBAL. Mode 0 keeps the current
 // ones. The cloud thickness is always turned off.

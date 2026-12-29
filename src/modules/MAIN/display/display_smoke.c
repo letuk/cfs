@@ -59,32 +59,21 @@ enum {
     SMOKE_INDEX_MASK = 0xff
 };
 
-// Retail most likely takes the model from an assembler module: the start, the shape
-// (0x20950192) and the end (0x209501fa) are separate symbols, and the functions below
-// subtract their addresses. VC5 aligns every object to 8 bytes and cannot place the
-// shape at +0x42, so the model is one object here and the differences are constants.
-// GLOBAL: MAIN 0x20950150
-SmokeModel g_smokeModel = {
-    { 0x76, 0x3a, 0x1c, 0, 0x0b, 0, 4, 0x34, 0x10, 0, 0, 6, 0x3b, 0x0c, 0x1c, 0x48,
-      0, 0x22, 0x46, 0x18, 0, 0, 0x3000, 0, 0, 0, 0, 0, 0, 0x22 },
-    0x1a, 0xa5, 4,
-    {
-        { { -0x950, 0x3000, 0 }, { -0x950, -0x3000, 0 }, { 0x950, -0x3000, 0 }, { 0x950, 0x3000, 0 } },
-        0x18, { 0 },
-        { 's', 'm', 'o', 'k', 'e', '2', ' ', ' ', '.', 'r', '8', ' ' },
-        { 0, 0x48, 0, 0x39, 0x32, 0x348, 1, 0x1e, 3,
-          0x20, 4, 0, 0, 0x7ff4, 0, 0, // Textured polygon with four points: index, u and v
-          0xa5, 0, 0, 0xa6, 0, 0x100, 0xa7, 0x100, 0x100, 0xa8, 0x100, 0,
-          0x22 }
-    }
-};
+// Template of the models, display/smoke_model.asm. Its parts are separate symbols.
+extern SmokeModel g_smokeModel;
+extern SmokeShape g_smokeModelShape;
+extern char g_smokeModelEnd[];
+
+// Reconstruction helpers for the differences of these symbols.
+#define SMOKE_MODEL_SIZE (g_smokeModelEnd - (char*)&g_smokeModel)
+#define SMOKE_SHAPE_OFFSET ((char*)&g_smokeModelShape - (char*)&g_smokeModel)
 
 // Texture of each smoke type.
 // GLOBAL: MAIN 0x20950200
 char* g_smokeTextures[] = { "smoke_bk.r8 ", "smoke_wt.r8 ", "smoke_wt.r8 ", "smoke_wt.r8 " };
 
 // GLOBAL: MAIN 0x20952bf0
-SmokeTrail g_smokeTrails[smokeTrailCount];
+static SmokeTrail g_smokeTrails[smokeTrailCount] = { 0 };
 
 // Shape of the model copy that is being changed.
 // GLOBAL: MAIN 0x209565e0
@@ -120,15 +109,15 @@ int StartSmoke(const LATLONALTPBH* position, int type, int* handle)
             }
 
             g_smokeTrails[index].capacity = smokeSegmentCount;
-            if (ImportTable.api.link->memory_alloc(1, sizeof(SmokeModel), (void**)&g_smokeTrails[index].models[0], 1))
+            if (ImportTable.api.link->memory_alloc(1, SMOKE_MODEL_SIZE, (void**)&g_smokeTrails[index].models[0], 1))
                 return -1;
-            ImportTable.api.link->memory_copy(g_smokeTrails[index].models[0], &g_smokeModel, sizeof(SmokeModel));
-            g_smokeShape = &g_smokeTrails[index].models[0]->shape;
+            ImportTable.api.link->memory_copy(g_smokeTrails[index].models[0], &g_smokeModel, SMOKE_MODEL_SIZE);
+            g_smokeShape = (SmokeShape*)((char*)g_smokeTrails[index].models[0] + SMOKE_SHAPE_OFFSET);
             ImportTable.api.link->memory_copy(g_smokeShape->textureName, g_smokeTextures[type], sizeof(g_smokeShape->textureName));
             for (i = 1; i < smokeSegmentCount; ++i) {
-                if (ImportTable.api.link->memory_alloc(1, sizeof(SmokeModel), (void**)&g_smokeTrails[index].models[i], 1))
+                if (ImportTable.api.link->memory_alloc(1, SMOKE_MODEL_SIZE, (void**)&g_smokeTrails[index].models[i], 1))
                     break;
-                ImportTable.api.link->memory_copy(g_smokeTrails[index].models[i], g_smokeTrails[index].models[0], sizeof(SmokeModel));
+                ImportTable.api.link->memory_copy(g_smokeTrails[index].models[i], g_smokeTrails[index].models[0], SMOKE_MODEL_SIZE);
             }
 
             g_smokeTrails[index].type = type;
@@ -189,7 +178,7 @@ void DrawSmoke(void)
                 g_smokeTrails[i].segments[j].lat.i ^= g_smokeTrails[i].latitudeJitter;
                 g_smokeTrails[i].segments[j].lon.hi ^= g_smokeTrails[i].longitudeJitter;
             }
-            g_smokeShape = &g_smokeTrails[i].models[j]->shape;
+            g_smokeShape = (SmokeShape*)((char*)g_smokeTrails[i].models[j] + SMOKE_SHAPE_OFFSET);
             if (!bank)
                 height = width;
             g_smokeShape->points[0].y = height / 4;

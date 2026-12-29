@@ -12,6 +12,8 @@ targets:
   MAIN:
     filename: MAIN.DLL
     source-root: src/modules/MAIN
+    data-sources:
+      - build/MAIN/assembler.csv
     hash:
       sha256: 17f1c764646c213d17133c9e7bd7877857293779ae71d2e2254d057796e7f26d
   NUMERIC:

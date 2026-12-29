@@ -61,11 +61,11 @@ DialogField g_displayFields[displayFieldCount] = {
 };
 
 // GLOBAL: MAIN 0x209527d0
-HARDWARE_SETTINGS g_hardwareSettings;
+static HARDWARE_SETTINGS g_hardwareSettings = { 0 };
 
 // Mode selected in the dialog, 0 for individual settings.
 // GLOBAL: MAIN 0x20952a70
-int g_performanceMode;
+static int g_performanceMode = 0;
 
 // Fills the dialog from GLOBAL. A performance mode replaces its settings.
 // Original: MAIN.DLL 0x20941d90

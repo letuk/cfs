@@ -25,12 +25,12 @@ def annotations(target, source):
     """Map every annotated name of the module to its retail address."""
     result = {}
     for path in source.rglob("*"):
-        if path.suffix not in (".asm", ".inc", ".c") or "reference" in path.parts:
+        if path.suffix not in (".asm", ".inc", ".c", ".cpp") or "reference" in path.parts:
             continue
         for module, address, line in ANNOTATION.findall(path.read_text(encoding="utf-8")):
             if module != target:
                 continue
-            if path.suffix == ".c":
+            if path.suffix in (".c", ".cpp"):
                 line = re.split(r"[(=;[]", line.replace("__declspec(dllexport)", ""))[0]
                 name = re.findall(r"\w+", line)[-1]
             else:
