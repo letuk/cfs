@@ -84,6 +84,13 @@ targets:
     source-root: src/modules/FACILITIES
     hash:
       sha256: 4812b2547b85b96ad465cb814e868333c1f11419b7c193dd9de0227301a4cf2f
+  SYM_MAPPER:
+    filename: SYM_MAPPER.DLL
+    source-root: src/modules/SYM_MAPPER
+    data-sources:
+      - build/SYM_MAPPER/assembler.csv
+    hash:
+      sha256: 3509a3478d5631955093bf9f87cbc6b0c67d0a1182cffe740a70fb6f07b704f5
   BF109E:
     filename: BF109e.gau
     source-root: src/gauges
