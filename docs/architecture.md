@@ -23,6 +23,7 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/modules/BGL_EDIT](../src/modules/BGL_EDIT) | Layout tool for objects, runways and buildings in scenery files |
 | [src/modules/FACILITIES](../src/modules/FACILITIES) | Database of airports and radio stations and the dialogs for it. C and C++ source |
 | [src/modules/SYM_MAPPER](../src/modules/SYM_MAPPER) | Map window with grid and airports. C and MASM source |
+| [src/modules/GLOBAL](../src/modules/GLOBAL) | Shared state of all modules with its initial values. C source |
 | [src/gauges/BF109e](../src/gauges/BF109e) | Instruments of the Bf 109 E panel |
 | [src/gauges/FW190a](../src/gauges/FW190a) | Instruments of the Fw 190 A panel |
 | [src/gauges/P47d](../src/gauges/P47d) | Instruments of the P-47 D panel |

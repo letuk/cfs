@@ -27,6 +27,7 @@ if /i "%~1"=="BGL_EDIT" goto bgl_edit
 if /i "%~1"=="FACILITIES" goto facilities
 if /i "%~1"=="SYM_MAPPER" goto sym_mapper
 if /i "%~1"=="SYM_MAPPER_reference" goto sym_mapper_reference
+if /i "%~1"=="GLOBAL" goto global
 if /i "%~1"=="BF109E" goto bf109e
 if /i "%~1"=="FW190A" goto fw190a
 if /i "%~1"=="P47D" goto p47d
@@ -99,6 +100,9 @@ if /i "%~1"=="SYM_MAPPER" exit /b 0
 :sym_mapper_reference
 call :module SYM_MAPPER_reference SYM_MAPPER.DLL || exit /b 1
 if /i "%~1"=="SYM_MAPPER_reference" exit /b 0
+:global
+call :module GLOBAL GLOBAL.DLL || exit /b 1
+if /i "%~1"=="GLOBAL" exit /b 0
 :bf109e
 call :module BF109E BF109e.gau || exit /b 1
 if /i "%~1"=="BF109E" exit /b 0
@@ -135,5 +139,5 @@ where pwsh.exe >nul 2>nul && set "shell=pwsh.exe"
 exit /b %errorlevel%
 
 :usage
-echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|MAIN_reference^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|UTIL^|UTIL_reference^|BOOSTER^|CHAIN^|WINMSG^|ACONTAIN^|ADVDRV^|ANALYSIS^|ANALYSIS_reference^|BGL_EDIT^|FACILITIES^|SYM_MAPPER^|SYM_MAPPER_reference^|BF109E^|FW190A^|P47D^|P51D^|clean^|rebuild] 1>&2
+echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|MAIN_reference^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|UTIL^|UTIL_reference^|BOOSTER^|CHAIN^|WINMSG^|ACONTAIN^|ADVDRV^|ANALYSIS^|ANALYSIS_reference^|BGL_EDIT^|FACILITIES^|SYM_MAPPER^|SYM_MAPPER_reference^|GLOBAL^|BF109E^|FW190A^|P47D^|P51D^|clean^|rebuild] 1>&2
 exit /b 1
