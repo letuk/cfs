@@ -24,6 +24,7 @@ if /i "%~1"=="ADVDRV" goto advdrv
 if /i "%~1"=="ANALYSIS" goto analysis
 if /i "%~1"=="ANALYSIS_reference" goto analysis_reference
 if /i "%~1"=="BGL_EDIT" goto bgl_edit
+if /i "%~1"=="FACILITIES" goto facilities
 if /i "%~1"=="BF109E" goto bf109e
 if /i "%~1"=="FW190A" goto fw190a
 if /i "%~1"=="P47D" goto p47d
@@ -87,6 +88,9 @@ if /i "%~1"=="ANALYSIS_reference" exit /b 0
 :bgl_edit
 call :module BGL_EDIT BGL_EDIT.DLL || exit /b 1
 if /i "%~1"=="BGL_EDIT" exit /b 0
+:facilities
+call :module FACILITIES FACILITIES.DLL || exit /b 1
+if /i "%~1"=="FACILITIES" exit /b 0
 :bf109e
 call :module BF109E BF109e.gau || exit /b 1
 if /i "%~1"=="BF109E" exit /b 0
@@ -123,5 +127,5 @@ where pwsh.exe >nul 2>nul && set "shell=pwsh.exe"
 exit /b %errorlevel%
 
 :usage
-echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|MAIN_reference^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|UTIL^|UTIL_reference^|BOOSTER^|CHAIN^|WINMSG^|ACONTAIN^|ADVDRV^|ANALYSIS^|ANALYSIS_reference^|BGL_EDIT^|BF109E^|FW190A^|P47D^|P51D^|clean^|rebuild] 1>&2
+echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|MAIN_reference^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|UTIL^|UTIL_reference^|BOOSTER^|CHAIN^|WINMSG^|ACONTAIN^|ADVDRV^|ANALYSIS^|ANALYSIS_reference^|BGL_EDIT^|FACILITIES^|BF109E^|FW190A^|P47D^|P51D^|clean^|rebuild] 1>&2
 exit /b 1

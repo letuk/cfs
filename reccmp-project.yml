@@ -79,6 +79,11 @@ targets:
     source-root: src/modules/BGL_EDIT
     hash:
       sha256: 8e814b811b91465e737dad8be68580b92edc569029c6fb488dacf421b1b03eed
+  FACILITIES:
+    filename: FACILITIES.DLL
+    source-root: src/modules/FACILITIES
+    hash:
+      sha256: 4812b2547b85b96ad465cb814e868333c1f11419b7c193dd9de0227301a4cf2f
   BF109E:
     filename: BF109e.gau
     source-root: src/gauges

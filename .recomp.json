@@ -23,6 +23,7 @@
       { "name": "modules/ADVDRV.DLL", "sha1": "8cc8d699b78168128723bab2dc190b0fd6c1b300", "crc32": "bb85e9cf", "size": 45056 },
       { "name": "modules/ANALYSIS.DLL", "sha1": "4b705458650bb989d3d96580f28a370ff6512d36", "crc32": "a95d7c10", "size": 13312 },
       { "name": "modules/BGL_EDIT.DLL", "sha1": "5d108ad124d6ab81284077a5ec20820bf79e7524", "crc32": "1b2f6a20", "size": 64512 },
+      { "name": "modules/FACILITIES.DLL", "sha1": "b92fac6eb677a7fd8ba5837873f6bdd10558e9ec", "crc32": "2de27458", "size": 30208 },
       { "name": "gauges/BF109e.gau", "sha1": "f4d82c4a01eee21f692c25353d9e19f73b6b5cbd", "crc32": "98cbb31a", "size": 1725440 },
       { "name": "gauges/FW190a.gau", "sha1": "2967dd72b0e5975eab5d4e4263a2ec031d4672f5", "crc32": "bdca9408", "size": 795648 },
       { "name": "gauges/P47d.gau", "sha1": "592437a7b4fc24cbd8b9ae7414d319893e16b714", "crc32": "78449b45", "size": 986624 },
@@ -36,5 +37,5 @@
   "approach": "Matching decompilation to C, C++ and MASM, compared per function with reccmp",
   "started": "2026-12-04",
   "maintainers": [{ "name": "letuk", "link": "https://github.com/letuk" }],
-  "notes": "Work covers COMBATFS.EXE, SIM1.sim, MAIN.DLL, FE.DLL, NUMERIC.DLL, FLIGHT.DLL, UTIL.DLL, BOOSTER.DLL, CHAIN.DLL, WINMSG.DLL, ACONTAIN.DLL, ADVDRV.DLL, ANALYSIS.DLL, BGL_EDIT.DLL, BF109e.gau, FW190a.gau, P47d.gau and P51d.gau. The rebuilt binaries are incomplete and serve for comparison. original.sha1 is the hash of COMBATFS.EXE. The repository contains no original game resources; the build extracts them from the user's own installation."
+  "notes": "Work covers COMBATFS.EXE, SIM1.sim, MAIN.DLL, FE.DLL, NUMERIC.DLL, FLIGHT.DLL, UTIL.DLL, BOOSTER.DLL, CHAIN.DLL, WINMSG.DLL, ACONTAIN.DLL, ADVDRV.DLL, ANALYSIS.DLL, BGL_EDIT.DLL, FACILITIES.DLL, BF109e.gau, FW190a.gau, P47d.gau and P51d.gau. The rebuilt binaries are incomplete and serve for comparison. original.sha1 is the hash of COMBATFS.EXE. The repository contains no original game resources; the build extracts them from the user's own installation."
 }
