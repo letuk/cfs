@@ -110,6 +110,13 @@ targets:
       - build/SLEW/assembler.csv
     hash:
       sha256: d652a4fee009c1ac82dec18a89f15556f63a790f2b7bb853b458eadcc165f282
+  REALITY:
+    filename: REALITY.DLL
+    source-root: src/modules/REALITY
+    data-sources:
+      - build/REALITY/assembler.csv
+    hash:
+      sha256: 04a6afa9b4a45f54830e0a69b9b79fdea8ba2258f24e6dac20b498f3be23035d
   BF109E:
     filename: BF109e.gau
     source-root: src/gauges

@@ -17,7 +17,7 @@ if ($LASTEXITCODE -eq 0) { .\report.ps1 }
 Open `build/reports/index.html` for an overview of all targets. It links to the
 function matches and assembly differences of each one.
 The targets are COMBATFS, SIM1, MAIN, FE, NUMERIC, FLIGHT, UTIL, BOOSTER,
-CHAIN, WINMSG, ACONTAIN, ADVDRV, ANALYSIS, BGL_EDIT, FACILITIES, SYM_MAPPER, GLOBAL, LANDME, SLEW, BF109E, FW190A, P47D and P51D.
+CHAIN, WINMSG, ACONTAIN, ADVDRV, ANALYSIS, BGL_EDIT, FACILITIES, SYM_MAPPER, GLOBAL, LANDME, SLEW, REALITY, BF109E, FW190A, P47D and P51D.
 
 ## Project guide
 
@@ -44,4 +44,5 @@ CHAIN, WINMSG, ACONTAIN, ADVDRV, ANALYSIS, BGL_EDIT, FACILITIES, SYM_MAPPER, GLO
 - [GLOBAL shared state module](docs/modules/GLOBAL.md)
 - [LANDME automatic landing module](docs/modules/LANDME.md)
 - [SLEW slew mode module](docs/modules/SLEW.md)
+- [REALITY crash and failure module](docs/modules/REALITY.md)
 - [Gauge modules](docs/modules/GAUGES.md)

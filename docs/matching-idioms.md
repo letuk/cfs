@@ -73,6 +73,8 @@ Add new findings to the section they belong to, not at the end.
 - `while ((remaining -= count) != 0) { dst += count; count = min(...); memcpy(...); }` advances at the top (FillSoundStream).
 - `remaining = i; --i; do { ...items[i]... --i; } while (--remaining);` gives a reduced index with a separate counter (FACILITIES).
 - `first = list; for (list = list->next; ...)` walks a list with the parameter: `mov eax,[arg]; mov ebx,eax` (ACONTAIN).
+- `mov ecx,[mem]; imul ecx,edi` instead of `mov ecx,edi; imul ecx,[mem]`, with `edi` stepping by a constant: the position is computed from
+  a counter (`675 * i + 41`), and the compiler reduced it. The limit in `cmp` then is start + count * step (REALITY `DrawGrid`).
 - `push arg; ...; mov ecx,[table+i*4]; call ecx`: `f = GetFunction(i); next = f(next);` with an inline function (ADVDRV).
 
 ## Statements and locals
@@ -116,6 +118,8 @@ Add new findings to the section they belong to, not at the end.
 - `360.0 * (x / 4294967296.0)` keeps two multiplications, `x / 360.0 * 4294967296.0` is folded.
 - Two statements avoid folding and reversed subtraction: `c = h * 0.5; c += x;`, `value = Pop() * 1.8; Push(value + 32.0);`.
 - A call in a local of its own changes the order on the FP stack: `c = cos(lat); width = height * c;`.
+- If a function matches but raw bytes of constant addresses differ, compare the constants in `.rdata`. Their order follows the
+  statements. `x = a - b; x /= 24;` and `x = (a - b) / 24;` give the same code, but another order (REALITY `ProjectPosition`).
 - `fcom` followed by a test of `0x41` is `<=`.
 
 ## C, C++ and units
