@@ -30,6 +30,8 @@ if /i "%~1"=="SYM_MAPPER_reference" goto sym_mapper_reference
 if /i "%~1"=="GLOBAL" goto global
 if /i "%~1"=="LANDME" goto landme
 if /i "%~1"=="LANDME_reference" goto landme_reference
+if /i "%~1"=="SLEW" goto slew
+if /i "%~1"=="SLEW_reference" goto slew_reference
 if /i "%~1"=="BF109E" goto bf109e
 if /i "%~1"=="FW190A" goto fw190a
 if /i "%~1"=="P47D" goto p47d
@@ -111,6 +113,12 @@ if /i "%~1"=="LANDME" exit /b 0
 :landme_reference
 call :module LANDME_reference LANDME.DLL || exit /b 1
 if /i "%~1"=="LANDME_reference" exit /b 0
+:slew
+call :module SLEW SLEW.DLL || exit /b 1
+if /i "%~1"=="SLEW" exit /b 0
+:slew_reference
+call :module SLEW_reference SLEW.DLL || exit /b 1
+if /i "%~1"=="SLEW_reference" exit /b 0
 :bf109e
 call :module BF109E BF109e.gau || exit /b 1
 if /i "%~1"=="BF109E" exit /b 0
@@ -147,5 +155,5 @@ where pwsh.exe >nul 2>nul && set "shell=pwsh.exe"
 exit /b %errorlevel%
 
 :usage
-echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|MAIN_reference^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|UTIL^|UTIL_reference^|BOOSTER^|CHAIN^|WINMSG^|ACONTAIN^|ADVDRV^|ANALYSIS^|ANALYSIS_reference^|BGL_EDIT^|FACILITIES^|SYM_MAPPER^|SYM_MAPPER_reference^|GLOBAL^|LANDME^|LANDME_reference^|BF109E^|FW190A^|P47D^|P51D^|clean^|rebuild] 1>&2
+echo Usage: build.cmd [COMBATFS^|SIM1^|MAIN^|MAIN_reference^|FE^|FE_reference^|NUMERIC^|NUMERIC_reference^|FLIGHT^|UTIL^|UTIL_reference^|BOOSTER^|CHAIN^|WINMSG^|ACONTAIN^|ADVDRV^|ANALYSIS^|ANALYSIS_reference^|BGL_EDIT^|FACILITIES^|SYM_MAPPER^|SYM_MAPPER_reference^|GLOBAL^|LANDME^|LANDME_reference^|SLEW^|SLEW_reference^|BF109E^|FW190A^|P47D^|P51D^|clean^|rebuild] 1>&2
 exit /b 1

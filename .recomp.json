@@ -27,6 +27,7 @@
       { "name": "modules/SYM_MAPPER.DLL", "sha1": "4401e2296e950c000f745c5711f207184ec98a63", "crc32": "c3ecf94c", "size": 25600 },
       { "name": "modules/GLOBAL.DLL", "sha1": "a0c1a8d9bc219206ada875220ae004aaa739e28c", "crc32": "7b83aea2", "size": 9216 },
       { "name": "modules/LANDME.DLL", "sha1": "35bdc6b33bc83a98d759eaf23ee906da7bb79b91", "crc32": "454783c2", "size": 10752 },
+      { "name": "modules/SLEW.DLL", "sha1": "9adba0984ab6267d6d4c424ddc0dd32bc20b5077", "crc32": "7120b9ce", "size": 6144 },
       { "name": "gauges/BF109e.gau", "sha1": "f4d82c4a01eee21f692c25353d9e19f73b6b5cbd", "crc32": "98cbb31a", "size": 1725440 },
       { "name": "gauges/FW190a.gau", "sha1": "2967dd72b0e5975eab5d4e4263a2ec031d4672f5", "crc32": "bdca9408", "size": 795648 },
       { "name": "gauges/P47d.gau", "sha1": "592437a7b4fc24cbd8b9ae7414d319893e16b714", "crc32": "78449b45", "size": 986624 },
@@ -40,5 +41,5 @@
   "approach": "Matching decompilation to C, C++ and MASM, compared per function with reccmp",
   "started": "2026-12-04",
   "maintainers": [{ "name": "letuk", "link": "https://github.com/letuk" }],
-  "notes": "Work covers COMBATFS.EXE, SIM1.sim, MAIN.DLL, FE.DLL, NUMERIC.DLL, FLIGHT.DLL, UTIL.DLL, BOOSTER.DLL, CHAIN.DLL, WINMSG.DLL, ACONTAIN.DLL, ADVDRV.DLL, ANALYSIS.DLL, BGL_EDIT.DLL, FACILITIES.DLL, SYM_MAPPER.DLL, GLOBAL.DLL, LANDME.DLL, BF109e.gau, FW190a.gau, P47d.gau and P51d.gau. The rebuilt binaries are incomplete and serve for comparison. original.sha1 is the hash of COMBATFS.EXE. The repository contains no original game resources; the build extracts them from the user's own installation."
+  "notes": "Work covers COMBATFS.EXE, SIM1.sim, MAIN.DLL, FE.DLL, NUMERIC.DLL, FLIGHT.DLL, UTIL.DLL, BOOSTER.DLL, CHAIN.DLL, WINMSG.DLL, ACONTAIN.DLL, ADVDRV.DLL, ANALYSIS.DLL, BGL_EDIT.DLL, FACILITIES.DLL, SYM_MAPPER.DLL, GLOBAL.DLL, LANDME.DLL, SLEW.DLL, BF109e.gau, FW190a.gau, P47d.gau and P51d.gau. The rebuilt binaries are incomplete and serve for comparison. original.sha1 is the hash of COMBATFS.EXE. The repository contains no original game resources; the build extracts them from the user's own installation."
 }

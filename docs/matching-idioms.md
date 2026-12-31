@@ -148,7 +148,11 @@ Add new findings to the section they belong to, not at the end.
 - Variables need `PUBLIC`, or reccmp scores identical code below 100%.
 - A new module with assembler needs `data-sources: build/<target>/assembler.csv` in `reccmp-project.yml`.
 - Retail aligns the data of most assembler objects to 16 bytes. MASM 6.11 aligns `_DATA` to 4 bytes, also with `SEGMENT PARA`. Fill the gap with
-  a commented variable (SYM_MAPPER).
+  a commented variable (SYM_MAPPER). A trailing gap before the next C object's data is filled the same way; in SLEW the
+  six bytes after the last double keep `ImportTable` at 0x20a73060.
+- `PROC USES` accepts the same register more than once. Listing the callee-saved registers and then all registers,
+  `PROC USES ebx esi edi eax ebx ecx edx esi edi`, reproduces a prologue that saves both sets in that order and the
+  matching epilogue before every `RET` (SLEW `Update`).
 
 ## reccmp annotations
 
