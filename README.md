@@ -24,6 +24,7 @@ CHAIN, WINMSG, ACONTAIN, ADVDRV, ANALYSIS, BGL_EDIT, FACILITIES, SYM_MAPPER, GLO
 - [Builds and reports](docs/building.md)
 - [Project layout and shared FS6 SDK](docs/architecture.md)
 - [Source reconstruction and Ghidra](docs/reconstruction.md)
+- [Source forms that match VC5 output](docs/matching-idioms.md)
 - [COMBATFS host and module services](docs/modules/COMBATFS.md)
 - [SIM1 flight dynamics](docs/modules/SIM1.md)
 - [MAIN command and dialog module](docs/modules/MAIN.md)

@@ -10,7 +10,8 @@ Use debug records for names and layout where available. Confirm field
 accesses, call sites and calling conventions independently. Keep the
 observed object order and compare scores by original address after
 changing headers or compiler settings. VC5 can change instruction
-scheduling when the visible declarations change.
+scheduling when the visible declarations change. [matching-idioms.md](matching-idioms.md)
+lists source forms that fixed such differences.
 
 ## Headless analysis
 
