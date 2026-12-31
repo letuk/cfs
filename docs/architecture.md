@@ -24,6 +24,7 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/modules/FACILITIES](../src/modules/FACILITIES) | Database of airports and radio stations and the dialogs for it. C and C++ source |
 | [src/modules/SYM_MAPPER](../src/modules/SYM_MAPPER) | Map window with grid and airports. C and MASM source |
 | [src/modules/GLOBAL](../src/modules/GLOBAL) | Shared state of all modules with its initial values. C source |
+| [src/modules/LANDME](../src/modules/LANDME) | Automatic landing. MASM and C source |
 | [src/gauges/BF109e](../src/gauges/BF109e) | Instruments of the Bf 109 E panel |
 | [src/gauges/FW190a](../src/gauges/FW190a) | Instruments of the Fw 190 A panel |
 | [src/gauges/P47d](../src/gauges/P47d) | Instruments of the P-47 D panel |
@@ -48,7 +49,7 @@ sets where they affect VC5 scheduling. SIM1 uses the PDB-derived GLOBAL
 layout to check the offsets of its partial state view.
 
 `<fs6/module_calls.inc>` has the MASM macros for calls of other modules, which FE,
-NUMERIC, UTIL, ANALYSIS and SYM_MAPPER share.
+NUMERIC, UTIL, ANALYSIS, SYM_MAPPER and LANDME share.
 
 `<fs6/gauges.h>` describes the elements, headers and services that gauge modules share with
 PANELS.DLL.

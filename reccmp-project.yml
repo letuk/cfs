@@ -96,6 +96,13 @@ targets:
     source-root: src/modules/GLOBAL
     hash:
       sha256: dadee7daa97d563f9b8d49423ae6280b4a36a4292f831b5acfe2a550badc47fa
+  LANDME:
+    filename: LANDME.DLL
+    source-root: src/modules/LANDME
+    data-sources:
+      - build/LANDME/assembler.csv
+    hash:
+      sha256: 43c5c4370a7e241a6b969dd2aab67efa6a91c89644a257d75bb6dcc429fc587f
   BF109E:
     filename: BF109e.gau
     source-root: src/gauges

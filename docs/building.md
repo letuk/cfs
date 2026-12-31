@@ -5,7 +5,7 @@ repository root in PowerShell. Keep the retail images at these paths under
 `original/Combat Flight Simulator/`: `COMBATFS.EXE`, `sim/SIM1.sim`,
 `modules/MAIN.DLL`, `modules/FE.DLL`, `modules/NUMERIC.DLL`,
 `modules/FLIGHT.DLL`, `modules/UTIL.DLL`, `modules/BOOSTER.DLL`, `modules/CHAIN.DLL`,
-`modules/WINMSG.DLL`, `modules/ACONTAIN.DLL`, `modules/ADVDRV.DLL`, `modules/ANALYSIS.DLL`, `modules/BGL_EDIT.DLL`, `modules/FACILITIES.DLL`, `modules/SYM_MAPPER.DLL`, `modules/GLOBAL.DLL`, `gauges/BF109e.gau`, `gauges/FW190a.gau`, `gauges/P47d.gau` and `gauges/P51d.gau`.
+`modules/WINMSG.DLL`, `modules/ACONTAIN.DLL`, `modules/ADVDRV.DLL`, `modules/ANALYSIS.DLL`, `modules/BGL_EDIT.DLL`, `modules/FACILITIES.DLL`, `modules/SYM_MAPPER.DLL`, `modules/GLOBAL.DLL`, `modules/LANDME.DLL`, `gauges/BF109e.gau`, `gauges/FW190a.gau`, `gauges/P47d.gau` and `gauges/P51d.gau`.
 
 | Command | Effect |
 | --- | --- |
@@ -31,8 +31,10 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\build.cmd FACILITIES` | Build only the airport database module |
 | `.\build.cmd SYM_MAPPER` | Build only the map module |
 | `.\build.cmd GLOBAL` | Build only the module with the shared state |
+| `.\build.cmd LANDME` | Build only the automatic landing module |
 | `.\build.cmd ANALYSIS_reference` | Build ANALYSIS with the [C++ version](modules/ANALYSIS.md#readable-reference) of its assembler part |
 | `.\build.cmd SYM_MAPPER_reference` | Build SYM_MAPPER with the [C version](modules/SYM_MAPPER.md#readable-reference) of its assembler part |
+| `.\build.cmd LANDME_reference` | Build LANDME with the [C version](modules/LANDME.md#readable-reference) of its assembler part |
 | `.\build.cmd BF109E` | Build only the gauges of the Bf 109 E. FW190A, P47D and P51D work the same way |
 | `.\build.cmd clean` | Remove the contents of build, including reports |
 | `.\build.cmd rebuild` | Clean and build all targets |
@@ -40,7 +42,7 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\report.ps1 -Target SIM1,FE` | Compare only these targets and update the overview |
 
 `report.ps1` has no reports for MAIN_reference, FE_reference,
-NUMERIC_reference, UTIL_reference, ANALYSIS_reference and SYM_MAPPER_reference.
+NUMERIC_reference, UTIL_reference, ANALYSIS_reference, SYM_MAPPER_reference and LANDME_reference.
 
 Each module builds in `build/<target>/` using the pinned Python environment
 and VC5 NMAKE. The dependency scanner follows project includes and generates
@@ -75,7 +77,7 @@ operands; they do not distinguish relocation differences from code changes.
 .venv/Scripts/python scripts/comparison/compare_bytes.py "original/Combat Flight Simulator/sim/SIM1.sim" build/SIM1/SIM1.sim build/reports/SIM1.json
 ```
 
-COMBATFS, ACONTAIN, ADVDRV, ANALYSIS, BGL_EDIT, FACILITIES, SYM_MAPPER and GLOBAL also link the same objects without the debug directory into
+COMBATFS, ACONTAIN, ADVDRV, ANALYSIS, BGL_EDIT, FACILITIES, SYM_MAPPER, GLOBAL and LANDME also link the same objects without the debug directory into
 `build/tests/<target>`. Use this image for retail data addresses and raw
 byte counts. The command below checks that the code sections and symbols
 in both maps agree before using the PDB build's addresses and sizes.
