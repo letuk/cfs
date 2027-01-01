@@ -5,7 +5,7 @@ repository root in PowerShell. Keep the retail images at these paths under
 `original/Combat Flight Simulator/`: `COMBATFS.EXE`, `sim/SIM1.sim`,
 `modules/MAIN.DLL`, `modules/FE.DLL`, `modules/NUMERIC.DLL`,
 `modules/FLIGHT.DLL`, `modules/UTIL.DLL`, `modules/BOOSTER.DLL`, `modules/CHAIN.DLL`,
-`modules/WINMSG.DLL`, `modules/ACONTAIN.DLL`, `modules/ADVDRV.DLL`, `modules/ANALYSIS.DLL`, `modules/BGL_EDIT.DLL`, `modules/FACILITIES.DLL`, `modules/SYM_MAPPER.DLL`, `modules/GLOBAL.DLL`, `modules/LANDME.DLL`, `modules/SLEW.DLL`, `modules/REALITY.DLL`, `gauges/BF109e.gau`, `gauges/FW190a.gau`, `gauges/P47d.gau` and `gauges/P51d.gau`.
+`modules/WINMSG.DLL`, `modules/ACONTAIN.DLL`, `modules/ADVDRV.DLL`, `modules/ANALYSIS.DLL`, `modules/BGL_EDIT.DLL`, `modules/FACILITIES.DLL`, `modules/SYM_MAPPER.DLL`, `modules/GLOBAL.DLL`, `modules/LANDME.DLL`, `modules/SLEW.DLL`, `modules/REALITY.DLL`, `modules/WEATHERM.DLL`, `gauges/BF109e.gau`, `gauges/FW190a.gau`, `gauges/P47d.gau` and `gauges/P51d.gau`.
 
 | Command | Effect |
 | --- | --- |
@@ -34,11 +34,13 @@ repository root in PowerShell. Keep the retail images at these paths under
 | `.\build.cmd LANDME` | Build only the automatic landing module |
 | `.\build.cmd SLEW` | Build only the slew mode module |
 | `.\build.cmd REALITY` | Build only the crash and failure module |
+| `.\build.cmd WEATHERM` | Build only the weather module |
 | `.\build.cmd ANALYSIS_reference` | Build ANALYSIS with the [C++ version](modules/ANALYSIS.md#readable-reference) of its assembler part |
 | `.\build.cmd SYM_MAPPER_reference` | Build SYM_MAPPER with the [C version](modules/SYM_MAPPER.md#readable-reference) of its assembler part |
 | `.\build.cmd LANDME_reference` | Build LANDME with the [C version](modules/LANDME.md#readable-reference) of its assembler part |
 | `.\build.cmd SLEW_reference` | Build SLEW with the [C version](modules/SLEW.md#readable-reference) of its assembler part |
 | `.\build.cmd REALITY_reference` | Build REALITY with the [C version](modules/REALITY.md#readable-reference) of its assembler part |
+| `.\build.cmd WEATHERM_reference` | Build WEATHERM with the [C version](modules/WEATHERM.md#readable-reference) of its assembler part |
 | `.\build.cmd BF109E` | Build only the gauges of the Bf 109 E. FW190A, P47D and P51D work the same way |
 | `.\build.cmd clean` | Remove the contents of build, including reports |
 | `.\build.cmd rebuild` | Clean and build all targets |
@@ -47,7 +49,7 @@ repository root in PowerShell. Keep the retail images at these paths under
 
 `report.ps1` has no reports for MAIN_reference, FE_reference,
 NUMERIC_reference, UTIL_reference, ANALYSIS_reference, SYM_MAPPER_reference,
-LANDME_reference, SLEW_reference and REALITY_reference.
+LANDME_reference, SLEW_reference, REALITY_reference and WEATHERM_reference.
 
 Each module builds in `build/<target>/` using the pinned Python environment
 and VC5 NMAKE. The dependency scanner follows project includes and generates

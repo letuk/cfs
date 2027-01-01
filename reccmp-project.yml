@@ -117,6 +117,13 @@ targets:
       - build/REALITY/assembler.csv
     hash:
       sha256: 04a6afa9b4a45f54830e0a69b9b79fdea8ba2258f24e6dac20b498f3be23035d
+  WEATHERM:
+    filename: WEATHERM.DLL
+    source-root: src/modules/WEATHERM
+    data-sources:
+      - build/WEATHERM/assembler.csv
+    hash:
+      sha256: a3ef17875e0f6cf0921d7d6db86dd54b751acb9271287e73bcc1bc431c06c349
   BF109E:
     filename: BF109e.gau
     source-root: src/gauges

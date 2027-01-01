@@ -27,6 +27,7 @@ and directory names are reconstructions unless supported by build evidence.
 | [src/modules/LANDME](../src/modules/LANDME) | Automatic landing. MASM and C source |
 | [src/modules/SLEW](../src/modules/SLEW) | Slew mode. MASM and C source |
 | [src/modules/REALITY](../src/modules/REALITY) | Crashes, failures of instruments and the crash dialog. MASM and C source |
+| [src/modules/WEATHERM](../src/modules/WEATHERM) | Global and local weather, weather blocks and the weather parts of flight files. MASM and C source |
 | [src/gauges/BF109e](../src/gauges/BF109e) | Instruments of the Bf 109 E panel |
 | [src/gauges/FW190a](../src/gauges/FW190a) | Instruments of the Fw 190 A panel |
 | [src/gauges/P47d](../src/gauges/P47d) | Instruments of the P-47 D panel |

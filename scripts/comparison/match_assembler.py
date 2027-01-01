@@ -9,10 +9,13 @@ import argparse
 import os
 from pathlib import Path
 import re
+import shutil
 import struct
 import subprocess
 import sys
 import tempfile
+import uuid
+from contextlib import contextmanager
 
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from reccmp.formats import detect_image
@@ -43,6 +46,17 @@ def undecorate(name):
     return re.sub(r"@\d+$", "", name.removeprefix("__imp_").removeprefix("_"))
 
 
+@contextmanager
+def temporary_directory(prefix):
+    """Create a normal directory; TemporaryDirectory's private DACL blocks ML.EXE."""
+    directory = Path(tempfile.gettempdir()) / (prefix + uuid.uuid4().hex)
+    directory.mkdir()
+    try:
+        yield directory
+    finally:
+        shutil.rmtree(directory, ignore_errors=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("target")
@@ -56,7 +70,7 @@ def main():
     image = detect_image(str(next((ROOT / "original").rglob(filename))))
     known = annotations(args.target, source)
 
-    with tempfile.TemporaryDirectory() as directory:
+    with temporary_directory("match_") as directory:
         output = Path(directory) / "unit.obj"
         env = dict(os.environ)
         env["PATH"] = str(ROOT / "tools/masm") + os.pathsep + env["PATH"]

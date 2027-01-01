@@ -157,6 +157,12 @@ Add new findings to the section they belong to, not at the end.
 - `PROC USES` accepts the same register more than once. Listing the callee-saved registers and then all registers,
   `PROC USES ebx esi edi eax ebx ecx edx esi edi`, reproduces a prologue that saves both sets in that order and the
   matching epilogue before every `RET` (SLEW `Update`).
+- `PROC USES eax` preserves AX across a call. WEATHERM's `InterpolateWords` keeps the mixing weight in AX for all
+  following `MixCloudType` and `BlendWeather` calls; do not treat AX as a clobbered return value when reading those
+  call chains.
+- In MASM an index on a named field is a byte offset. WEATHERM's `[edi].GLOBAL.ground_alt[1]` reads the word at
+  GLOBAL+0x21 (the second byte of the 32-bit `ground_alt`), not the next field. Check the assembled displacement
+  before reconstructing the C type.
 
 ## reccmp annotations
 
@@ -173,3 +179,8 @@ Do not repeat these attempts without a new idea.
 - `PriorityQueue` in BOOSTER and FACILITIES: many variants of the class.
 - `DrawMapGrid` in SYM_MAPPER (92%): number of declarations, runtime headers, place of `image`, forms of the comparisons. 95.7% at most.
 - The compiler of Visual Studio 97 SP3 is worse than RTM for COMBATFS, see [toolchain.md](toolchain.md#matching-settings).
+- WEATHERM weather-object functions: `CopyWeatherBlock` and `CloneWeatherItem` each have one reversed SIB byte
+  (`[eax+ecx]` versus `[ecx+eax]`), `RemoveWeatherItem` schedules `mov edi,eax` after the zero test and
+  `ApplyWeatherItems` still differs in register allocation and control-flow scheduling at 58.62%. Tried source
+  operand order, temporary local aliases, guarded offset computation, signed/unsigned index types and pointer
+  casts; no further change reproduced the bytes.

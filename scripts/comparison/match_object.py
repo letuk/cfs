@@ -18,10 +18,13 @@ from functools import cache
 import os
 from pathlib import Path
 import re
+import shutil
 import struct
 import subprocess
 import sys
 import tempfile
+import uuid
+from contextlib import contextmanager
 
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from reccmp.formats import detect_image
@@ -32,6 +35,17 @@ DECODER = Cs(CS_ARCH_X86, CS_MODE_32)
 DECODER.detail = True
 FAKE = 0x60000000  # Rebuilt symbols are placed here, far from any retail image.
 SPACING = 0x100000
+
+
+@contextmanager
+def temporary_directory(prefix):
+    """Create a normal directory; TemporaryDirectory's private DACL blocks ML.EXE."""
+    directory = Path(tempfile.gettempdir()) / (prefix + uuid.uuid4().hex)
+    directory.mkdir()
+    try:
+        yield directory
+    finally:
+        shutil.rmtree(directory, ignore_errors=True)
 
 
 def make_variable(text, name, default=""):
@@ -408,7 +422,7 @@ def main():
     total = matched = 0
     for unit in args.units:
         unit = unit.resolve()
-        with tempfile.TemporaryDirectory(prefix="match_") as directory:
+        with temporary_directory("match_") as directory:
             obj = Object(compile_unit(args.target, unit, directory, args.flag))
         compiled = list(obj.functions())
         wanted = {address: name for address, (name, path) in annotations(args.target)[0].items()
